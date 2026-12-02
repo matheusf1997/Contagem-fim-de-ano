@@ -349,7 +349,7 @@
     /* Página interna: Dias Vividos */
     .lived-form {
       max-width: 480px;
-      margin: 0 auto 28px;
+      margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -395,9 +395,9 @@
     }
 
     .lived-result-card {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto 28px;
-      padding: 28px 20px;
+      padding: 28px 22px;
       border-radius: 22px;
       background: var(--box-bg);
       border: 1px solid var(--box-border);
@@ -429,11 +429,41 @@
       line-height: 1.5;
     }
 
+    .lived-blessing {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--quote-bg);
+      border: 1px solid var(--quote-border);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .lived-blessing.active {
+      display: block;
+    }
+
+    .lived-share-bar {
+      display: none;
+      margin-top: 16px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lived-share-bar.active {
+      display: flex;
+    }
+
     .lived-error {
       color: var(--accent-rose);
       font-size: 0.88rem;
       font-weight: 600;
-      margin-top: 8px;
+      margin-bottom: 14px;
       min-height: 20px;
     }
 
@@ -683,6 +713,19 @@
         <p class="lived-meta" id="detalhes-vividos">
           Escolha uma data de nascimento acima e clique em <strong>Calcular dias</strong>.
         </p>
+
+        <p class="lived-blessing" id="mensagem-parabens"></p>
+
+        <div class="lived-share-bar" id="barra-compartilhar-vividos">
+          <button type="button" class="action-btn story-btn" id="btn-story-vividos">
+            <span>Compartilhar no Story</span>
+          </button>
+          <button type="button" class="action-btn" id="btn-copiar-vividos">
+            <span>Copiar mensagem</span>
+          </button>
+        </div>
+
+        <span class="quote-feedback" id="feedback-vividos"></span>
       </section>
     </div>
 
@@ -767,10 +810,15 @@
     const erroNascimento = document.getElementById('erro-nascimento');
     const totalDiasVividos = document.getElementById('total-dias-vividos');
     const detalhesVividos = document.getElementById('detalhes-vividos');
+    const mensagemParabens = document.getElementById('mensagem-parabens');
+    const barraCompartilharVividos = document.getElementById('barra-compartilhar-vividos');
+    const btnStoryVividos = document.getElementById('btn-story-vividos');
+    const btnCopiarVividos = document.getElementById('btn-copiar-vividos');
+    const feedbackVividos = document.getElementById('feedback-vividos');
 
     let indiceFraseAtual = null;
+    let ultimoCalculoVividos = null;
 
-    // Alternância entre as páginas internas
     navTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const alvoId = tab.getAttribute('data-target');
@@ -794,6 +842,10 @@
       return `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
     }
 
+    function montarMensagemParabens(diasFormatados) {
+      return `Parabéns, você já viveu ${diasFormatados} dias! Que Deus lhe conceda muito mais dias de vida e com bastante saúde!`;
+    }
+
     function calcularDiasVividos(valorInput) {
       if (!valorInput) {
         return { erro: 'Por favor, selecione uma data de nascimento.' };
@@ -807,7 +859,6 @@
       const [ano, mes, dia] = partes;
       const nascimento = new Date(ano, mes - 1, dia, 0, 0, 0, 0);
 
-      // Garante que datas como 31/02 não sejam ajustadas silenciosamente pelo JS
       if (
         nascimento.getFullYear() !== ano ||
         nascimento.getMonth() !== mes - 1 ||
@@ -821,7 +872,6 @@
         return { erro: 'A data de nascimento não pode ser no futuro.' };
       }
 
-      // Usa UTC no cálculo da diferença em dias para evitar distorção por mudança de horário
       const utcNascimento = Date.UTC(ano, mes - 1, dia);
       const utcHoje = Date.UTC(
         hojeMeiaNoite.getFullYear(),
@@ -831,16 +881,19 @@
 
       const dias = Math.floor((utcHoje - utcNascimento) / MS_POR_DIA);
       const anosAproximados = Math.floor(dias / 365.2425);
+      const diasFormatados = dias.toLocaleString('pt-BR');
 
       return {
         dias,
+        diasFormatados,
         anosAproximados,
         dataFormatada: formatarDataBR(ano, mes, dia),
         hojeFormatada: formatarDataBR(
           hojeMeiaNoite.getFullYear(),
           hojeMeiaNoite.getMonth() + 1,
           hojeMeiaNoite.getDate()
-        )
+        ),
+        mensagemParabens: montarMensagemParabens(diasFormatados)
       };
     }
 
@@ -851,20 +904,221 @@
         return;
       }
 
+      ultimoCalculoVividos = resultado;
       erroNascimento.textContent = '';
-      totalDiasVividos.textContent = resultado.dias.toLocaleString('pt-BR');
+      feedbackVividos.textContent = '';
+      totalDiasVividos.textContent = resultado.diasFormatados;
       detalhesVividos.innerHTML =
         `Nascimento em <strong>${resultado.dataFormatada}</strong> até hoje (<strong>${resultado.hojeFormatada}</strong>) • ` +
         `aproximadamente <strong>${resultado.anosAproximados}</strong> ${resultado.anosAproximados === 1 ? 'ano' : 'anos'}.`;
+      mensagemParabens.textContent = resultado.mensagemParabens;
+      mensagemParabens.classList.add('active');
+      barraCompartilharVividos.classList.add('active');
     }
 
-    // Define limite máximo como a data de hoje
     const hoje = new Date();
     inputDataNascimento.max = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
 
     formDiasVividos.addEventListener('submit', (event) => {
       event.preventDefault();
       exibirCalculoDiasVividos(inputDataNascimento.value);
+    });
+
+    function quebrarTextoEmLinhas(ctx, texto, larguraMaxima) {
+      const palavras = texto.split(' ');
+      const linhas = [];
+      let linhaAtual = '';
+
+      for (const palavra of palavras) {
+        const teste = linhaAtual ? `${linhaAtual} ${palavra}` : palavra;
+        if (ctx.measureText(teste).width <= larguraMaxima) {
+          linhaAtual = teste;
+        } else {
+          if (linhaAtual) linhas.push(linhaAtual);
+          linhaAtual = palavra;
+        }
+      }
+      if (linhaAtual) linhas.push(linhaAtual);
+      return linhas;
+    }
+
+    function desenharFundoStory(ctx) {
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bgGrad.addColorStop(0, '#070b14');
+      bgGrad.addColorStop(0.5, '#0f172a');
+      bgGrad.addColorStop(1, '#111827');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      const glow1 = ctx.createRadialGradient(220, 340, 20, 220, 340, 560);
+      glow1.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
+      glow1.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = glow1;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      const glow2 = ctx.createRadialGradient(860, 1520, 20, 860, 1520, 600);
+      glow2.addColorStop(0, 'rgba(251, 113, 133, 0.30)');
+      glow2.addColorStop(1, 'rgba(251, 113, 133, 0)');
+      ctx.fillStyle = glow2;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(84, 380, 912, 1160, 44);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function desenharAssinaturaStory(ctx, yBase) {
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(320, yBase - 65);
+      ctx.lineTo(760, yBase - 65);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Matheus Fernandes', 540, yBase);
+
+      ctx.fillStyle = '#fda4af';
+      ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('@mattheusf1997', 540, yBase + 52);
+    }
+
+    function gerarImagemStoryBlob(frase) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        desenharFundoStory(ctx);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('FRASE DO DIA', 540, 520);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 88px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(frase, 540, 920);
+
+        desenharAssinaturaStory(ctx, 1220);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(elTitulo.textContent, 540, 1360);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
+      });
+    }
+
+    function gerarImagemVividosStoryBlob(calculo) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        desenharFundoStory(ctx);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DIAS VIVIDOS', 540, 500);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 124px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(calculo.diasFormatados, 540, 670);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('DIAS EXATOS VIVIDOS', 540, 735);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 42px "Plus Jakarta Sans", sans-serif';
+        const linhas = quebrarTextoEmLinhas(ctx, calculo.mensagemParabens, 780);
+        let yLinha = 885;
+        for (const linha of linhas) {
+          ctx.fillText(linha, 540, yLinha);
+          yLinha += 58;
+        }
+
+        desenharAssinaturaStory(ctx, 1265);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Nascimento: ${calculo.dataFormatada}`, 540, 1395);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
+      });
+    }
+
+    function baixarBlob(blob, nomeArquivo) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = nomeArquivo;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function compartilharOuBaixarStory(blob, nomeArquivo, textoCompartilhamento, feedbackEl) {
+      const arquivo = new File([blob], nomeArquivo, { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({
+            files: [arquivo],
+            title: 'Compartilhar no Story',
+            text: textoCompartilhamento
+          });
+          feedbackEl.textContent = 'Pronto! Selecione o Instagram Stories no menu de compartilhamento.';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            feedbackEl.textContent = 'Compartilhamento cancelado.';
+            return;
+          }
+        }
+      }
+
+      baixarBlob(blob, nomeArquivo);
+      feedbackEl.textContent = 'Imagem do Story (1080x1920) baixada! Abra o Instagram e envie nos Stories.';
+    }
+
+    btnStoryVividos.addEventListener('click', async () => {
+      if (!ultimoCalculoVividos) return;
+      feedbackVividos.textContent = 'Preparando imagem para o Story...';
+      const blob = await gerarImagemVividosStoryBlob(ultimoCalculoVividos);
+      if (!blob) {
+        feedbackVividos.textContent = 'Não foi possível gerar a imagem do Story.';
+        return;
+      }
+
+      await compartilharOuBaixarStory(
+        blob,
+        'dias-vividos-story.png',
+        `${ultimoCalculoVividos.mensagemParabens} — @mattheusf1997`,
+        feedbackVividos
+      );
+    });
+
+    btnCopiarVividos.addEventListener('click', async () => {
+      if (!ultimoCalculoVividos) return;
+      const texto = `${ultimoCalculoVividos.mensagemParabens} — @mattheusf1997`;
+      try {
+        await navigator.clipboard.writeText(texto);
+        feedbackVividos.textContent = 'Mensagem copiada! Cole no seu Story do Instagram.';
+      } catch (e) {
+        feedbackVividos.textContent = `Copie manualmente: ${texto}`;
+      }
     });
 
     function obterIndiceFraseDoDia(data) {
@@ -901,83 +1155,6 @@
       }
     });
 
-    function gerarImagemStoryBlob(frase) {
-      return new Promise((resolve) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1080;
-        canvas.height = 1920;
-        const ctx = canvas.getContext('2d');
-
-        const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
-        bgGrad.addColorStop(0, '#070b14');
-        bgGrad.addColorStop(0.5, '#0f172a');
-        bgGrad.addColorStop(1, '#111827');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 1080, 1920);
-
-        const glow1 = ctx.createRadialGradient(220, 340, 20, 220, 340, 560);
-        glow1.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
-        glow1.addColorStop(1, 'rgba(251, 191, 36, 0)');
-        ctx.fillStyle = glow1;
-        ctx.fillRect(0, 0, 1080, 1920);
-
-        const glow2 = ctx.createRadialGradient(860, 1520, 20, 860, 1520, 600);
-        glow2.addColorStop(0, 'rgba(251, 113, 133, 0.30)');
-        glow2.addColorStop(1, 'rgba(251, 113, 133, 0)');
-        ctx.fillStyle = glow2;
-        ctx.fillRect(0, 0, 1080, 1920);
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(84, 420, 912, 1080, 44);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('FRASE DO DIA', 540, 560);
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '800 88px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(frase, 540, 940);
-
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(320, 1110);
-        ctx.lineTo(760, 1110);
-        ctx.stroke();
-
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Matheus Fernandes', 540, 1220);
-
-        ctx.fillStyle = '#fda4af';
-        ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('@mattheusf1997', 540, 1275);
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(elTitulo.textContent, 540, 1380);
-
-        canvas.toBlob((blob) => resolve(blob), 'image/png');
-      });
-    }
-
-    function baixarBlob(blob, nomeArquivo) {
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = nomeArquivo;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
     btnCompartilharStory.addEventListener('click', async () => {
       const frase = textoFrase.textContent;
       if (!frase) return;
@@ -989,27 +1166,12 @@
         return;
       }
 
-      const arquivo = new File([blob], 'frase-do-dia-story.png', { type: 'image/png' });
-
-      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
-        try {
-          await navigator.share({
-            files: [arquivo],
-            title: 'Frase do dia',
-            text: `${frase} — @mattheusf1997`
-          });
-          feedbackFrase.textContent = 'Pronto! Selecione o Instagram Stories no menu de compartilhamento.';
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') {
-            feedbackFrase.textContent = 'Compartilhamento cancelado.';
-            return;
-          }
-        }
-      }
-
-      baixarBlob(blob, 'frase-do-dia-story.png');
-      feedbackFrase.textContent = 'Imagem do Story (1080x1920) baixada! Abra o Instagram e envie nos Stories.';
+      await compartilharOuBaixarStory(
+        blob,
+        'frase-do-dia-story.png',
+        `${frase} — @mattheusf1997`,
+        feedbackFrase
+      );
     });
 
     function aplicarTema(tema) {
