@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva para o Fim do Ano</title>
+  <title>Contagem Regressiva e Dias Vividos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
       --title-gradient: linear-gradient(135deg, #ffffff 15%, #fde68a 55%, #fda4af 100%);
       --quote-bg: rgba(251, 191, 36, 0.08);
       --quote-border: rgba(251, 191, 36, 0.28);
+      --input-bg: rgba(15, 23, 42, 0.85);
     }
 
     [data-theme="light"] {
@@ -49,6 +50,7 @@
       --title-gradient: linear-gradient(135deg, #0f172a 15%, #b45309 60%, #be123c 100%);
       --quote-bg: rgba(217, 119, 6, 0.08);
       --quote-border: rgba(217, 119, 6, 0.26);
+      --input-bg: rgba(255, 255, 255, 0.96);
     }
 
     * {
@@ -129,7 +131,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .badge {
@@ -145,6 +147,43 @@
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.3);
       color: var(--accent-gold);
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .nav-tab {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--text-main);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
     }
 
     .action-btn {
@@ -249,7 +288,7 @@
       color: var(--text-muted);
       font-size: clamp(0.98rem, 2vw, 1.12rem);
       max-width: 560px;
-      margin: 0 auto 36px;
+      margin: 0 auto 32px;
       line-height: 1.6;
     }
 
@@ -305,6 +344,97 @@
 
     .celebration-banner.active {
       display: block;
+    }
+
+    /* Página interna: Dias Vividos */
+    .lived-form {
+      max-width: 480px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--btn-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .date-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .calc-btn {
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.22));
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .lived-result-card {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      padding: 28px 20px;
+      border-radius: 22px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+    }
+
+    .lived-days-number {
+      display: block;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .lived-days-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .lived-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .lived-error {
+      color: var(--accent-rose);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 20px;
     }
 
     .footer-info {
@@ -468,6 +598,15 @@
       </div>
     </div>
 
+    <nav class="nav-tabs" aria-label="Páginas do site">
+      <button type="button" class="nav-tab active" id="tab-contagem" data-target="pagina-contagem">
+        Contagem Regressiva
+      </button>
+      <button type="button" class="nav-tab" id="tab-dias-vividos" data-target="pagina-dias-vividos">
+        Dias Vividos
+      </button>
+    </nav>
+
     <div class="quote-box" id="caixa-frase" aria-live="polite">
       <span class="quote-label">Frase do dia</span>
       <p class="quote-text" id="texto-frase"></p>
@@ -484,37 +623,68 @@
       <span class="quote-feedback" id="feedback-frase"></span>
     </div>
 
-    <h1 id="titulo-ano">Fim do Ano</h1>
-    <p class="subtitle" id="subtitulo-contagem">
-      Contagem regressiva em tempo real até a virada do ano. Quando o ciclo termina, o contador reinicia automaticamente para o próximo ano.
-    </p>
+    <!-- Página 1: Contagem Regressiva -->
+    <div class="page-section active" id="pagina-contagem">
+      <h1 id="titulo-ano">Fim do Ano</h1>
+      <p class="subtitle" id="subtitulo-contagem">
+        Contagem regressiva em tempo real até a virada do ano. Quando o ciclo termina, o contador reinicia automaticamente para o próximo ano.
+      </p>
 
-    <div class="celebration-banner" id="banner-virada">
-      Feliz Ano Novo! O ciclo terminou e a contagem já segue rumo ao próximo fim de ano.
+      <div class="celebration-banner" id="banner-virada">
+        Feliz Ano Novo! O ciclo terminou e a contagem já segue rumo ao próximo fim de ano.
+      </div>
+
+      <section class="countdown-grid" aria-label="Tempo restante">
+        <div class="time-box">
+          <span class="number" id="dias">00</span>
+          <span class="label">Dias</span>
+        </div>
+        <div class="time-box">
+          <span class="number" id="horas">00</span>
+          <span class="label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="number" id="minutos">00</span>
+          <span class="label">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="number" id="segundos">00</span>
+          <span class="label">Segundos</span>
+        </div>
+      </section>
+
+      <p class="footer-info" id="alvo-info">
+        Próxima virada: <span id="data-alvo">31 de dezembro às 23:59:59</span>
+      </p>
     </div>
 
-    <section class="countdown-grid" aria-label="Tempo restante">
-      <div class="time-box">
-        <span class="number" id="dias">00</span>
-        <span class="label">Dias</span>
-      </div>
-      <div class="time-box">
-        <span class="number" id="horas">00</span>
-        <span class="label">Horas</span>
-      </div>
-      <div class="time-box">
-        <span class="number" id="minutos">00</span>
-        <span class="label">Minutos</span>
-      </div>
-      <div class="time-box">
-        <span class="number" id="segundos">00</span>
-        <span class="label">Segundos</span>
-      </div>
-    </section>
+    <!-- Página 2: Dias Vividos -->
+    <div class="page-section" id="pagina-dias-vividos">
+      <h1>Dias Vividos</h1>
+      <p class="subtitle">
+        Informe sua data de nascimento para descobrir quantos dias exatos você já viveu até a data de hoje.
+      </p>
 
-    <p class="footer-info" id="alvo-info">
-      Próxima virada: <span id="data-alvo">31 de dezembro às 23:59:59</span>
-    </p>
+      <form class="lived-form" id="form-dias-vividos">
+        <input
+          type="date"
+          id="data-nascimento"
+          class="date-input"
+          aria-label="Data de nascimento"
+          required
+        />
+        <button type="submit" class="calc-btn">Calcular dias</button>
+      </form>
+      <p class="lived-error" id="erro-nascimento" role="alert"></p>
+
+      <section class="lived-result-card" id="resultado-vividos" aria-live="polite">
+        <span class="lived-days-number" id="total-dias-vividos">0</span>
+        <span class="lived-days-label">Dias exatos vividos</span>
+        <p class="lived-meta" id="detalhes-vividos">
+          Escolha uma data de nascimento acima e clique em <strong>Calcular dias</strong>.
+        </p>
+      </section>
+    </div>
 
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
       <div class="author-profile">
@@ -569,6 +739,8 @@
       'Tenha Atitude'
     ];
 
+    const MS_POR_DIA = 86400000;
+
     const elDias = document.getElementById('dias');
     const elHoras = document.getElementById('horas');
     const elMinutos = document.getElementById('minutos');
@@ -587,12 +759,118 @@
     const btnTema = document.getElementById('btn-tema');
     const textoTema = document.getElementById('texto-tema');
 
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const pageSections = document.querySelectorAll('.page-section');
+
+    const formDiasVividos = document.getElementById('form-dias-vividos');
+    const inputDataNascimento = document.getElementById('data-nascimento');
+    const erroNascimento = document.getElementById('erro-nascimento');
+    const totalDiasVividos = document.getElementById('total-dias-vividos');
+    const detalhesVividos = document.getElementById('detalhes-vividos');
+
     let indiceFraseAtual = null;
+
+    // Alternância entre as páginas internas
+    navTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const alvoId = tab.getAttribute('data-target');
+
+        navTabs.forEach((t) => t.classList.remove('active'));
+        pageSections.forEach((sec) => sec.classList.remove('active'));
+
+        tab.classList.add('active');
+        const secaoAlvo = document.getElementById(alvoId);
+        if (secaoAlvo) {
+          secaoAlvo.classList.add('active');
+        }
+      });
+    });
+
+    function obterDataLocalMeiaNoite(data) {
+      return new Date(data.getFullYear(), data.getMonth(), data.getDate(), 0, 0, 0, 0);
+    }
+
+    function formatarDataBR(ano, mes, dia) {
+      return `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
+    }
+
+    function calcularDiasVividos(valorInput) {
+      if (!valorInput) {
+        return { erro: 'Por favor, selecione uma data de nascimento.' };
+      }
+
+      const partes = valorInput.split('-').map(Number);
+      if (partes.length !== 3 || partes.some(Number.isNaN)) {
+        return { erro: 'Data inválida. Verifique o campo e tente novamente.' };
+      }
+
+      const [ano, mes, dia] = partes;
+      const nascimento = new Date(ano, mes - 1, dia, 0, 0, 0, 0);
+
+      // Garante que datas como 31/02 não sejam ajustadas silenciosamente pelo JS
+      if (
+        nascimento.getFullYear() !== ano ||
+        nascimento.getMonth() !== mes - 1 ||
+        nascimento.getDate() !== dia
+      ) {
+        return { erro: 'Data inexistente. Digite uma data válida.' };
+      }
+
+      const hojeMeiaNoite = obterDataLocalMeiaNoite(new Date());
+      if (nascimento.getTime() > hojeMeiaNoite.getTime()) {
+        return { erro: 'A data de nascimento não pode ser no futuro.' };
+      }
+
+      // Usa UTC no cálculo da diferença em dias para evitar distorção por mudança de horário
+      const utcNascimento = Date.UTC(ano, mes - 1, dia);
+      const utcHoje = Date.UTC(
+        hojeMeiaNoite.getFullYear(),
+        hojeMeiaNoite.getMonth(),
+        hojeMeiaNoite.getDate()
+      );
+
+      const dias = Math.floor((utcHoje - utcNascimento) / MS_POR_DIA);
+      const anosAproximados = Math.floor(dias / 365.2425);
+
+      return {
+        dias,
+        anosAproximados,
+        dataFormatada: formatarDataBR(ano, mes, dia),
+        hojeFormatada: formatarDataBR(
+          hojeMeiaNoite.getFullYear(),
+          hojeMeiaNoite.getMonth() + 1,
+          hojeMeiaNoite.getDate()
+        )
+      };
+    }
+
+    function exibirCalculoDiasVividos(valorInput) {
+      const resultado = calcularDiasVividos(valorInput);
+      if (resultado.erro) {
+        erroNascimento.textContent = resultado.erro;
+        return;
+      }
+
+      erroNascimento.textContent = '';
+      totalDiasVividos.textContent = resultado.dias.toLocaleString('pt-BR');
+      detalhesVividos.innerHTML =
+        `Nascimento em <strong>${resultado.dataFormatada}</strong> até hoje (<strong>${resultado.hojeFormatada}</strong>) • ` +
+        `aproximadamente <strong>${resultado.anosAproximados}</strong> ${resultado.anosAproximados === 1 ? 'ano' : 'anos'}.`;
+    }
+
+    // Define limite máximo como a data de hoje
+    const hoje = new Date();
+    inputDataNascimento.max = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+
+    formDiasVividos.addEventListener('submit', (event) => {
+      event.preventDefault();
+      exibirCalculoDiasVividos(inputDataNascimento.value);
+    });
 
     function obterIndiceFraseDoDia(data) {
       const inicioAno = new Date(data.getFullYear(), 0, 0);
       const diff = (data - inicioAno) + ((inicioAno.getTimezoneOffset() - data.getTimezoneOffset()) * 60 * 1000);
-      const diaDoAno = Math.floor(diff / 86400000);
+      const diaDoAno = Math.floor(diff / MS_POR_DIA);
       return diaDoAno % FRASES_DO_DIA.length;
     }
 
@@ -630,7 +908,6 @@
         canvas.height = 1920;
         const ctx = canvas.getContext('2d');
 
-        // Fundo escuro elegante
         const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
         bgGrad.addColorStop(0, '#070b14');
         bgGrad.addColorStop(0.5, '#0f172a');
@@ -638,7 +915,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 1080, 1920);
 
-        // Brilhos decorativos
         const glow1 = ctx.createRadialGradient(220, 340, 20, 220, 340, 560);
         glow1.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
         glow1.addColorStop(1, 'rgba(251, 191, 36, 0)');
@@ -651,7 +927,6 @@
         ctx.fillStyle = glow2;
         ctx.fillRect(0, 0, 1080, 1920);
 
-        // Cartão central do Story
         ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
         ctx.lineWidth = 3;
@@ -660,18 +935,15 @@
         ctx.fill();
         ctx.stroke();
 
-        // Selo superior
         ctx.fillStyle = '#fbbf24';
         ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('FRASE DO DIA', 540, 560);
 
-        // Frase principal
         ctx.fillStyle = '#f8fafc';
         ctx.font = '800 88px "Plus Jakarta Sans", sans-serif';
         ctx.fillText(frase, 540, 940);
 
-        // Linha divisória sutil
         ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -679,7 +951,6 @@
         ctx.lineTo(760, 1110);
         ctx.stroke();
 
-        // Crédito do criador
         ctx.fillStyle = '#f8fafc';
         ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('Matheus Fernandes', 540, 1220);
