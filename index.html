@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva e Dias Vividos</title>
+  <title>Contagem Regressiva, Dias Vividos e Signos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -157,6 +157,8 @@
       border: 1px solid var(--box-border);
       gap: 4px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .nav-tab {
@@ -467,6 +469,81 @@
       min-height: 20px;
     }
 
+    /* Página interna: Signos */
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .zodiac-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--box-border);
+      background: var(--box-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .zodiac-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .zodiac-btn.active {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--accent-gold);
+    }
+
+    .zodiac-symbol {
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .zodiac-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .horoscope-card {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      padding: 24px 22px;
+      border-radius: 22px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      text-align: left;
+    }
+
+    .horoscope-sign-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .horoscope-message {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .horoscope-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .footer-info {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -573,6 +650,12 @@
       color: var(--accent-cyan);
     }
 
+    @media (max-width: 720px) {
+      .zodiac-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 640px) {
       .container {
         padding: 28px 18px 36px;
@@ -586,6 +669,10 @@
       .countdown-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+      }
+
+      .zodiac-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .time-box {
@@ -634,6 +721,9 @@
       </button>
       <button type="button" class="nav-tab" id="tab-dias-vividos" data-target="pagina-dias-vividos">
         Dias Vividos
+      </button>
+      <button type="button" class="nav-tab" id="tab-signos" data-target="pagina-signos">
+        Signos
       </button>
     </nav>
 
@@ -729,6 +819,30 @@
       </section>
     </div>
 
+    <!-- Página 3: Signos -->
+    <div class="page-section" id="pagina-signos">
+      <h1>Signos do Dia</h1>
+      <p class="subtitle">
+        Descubra o que os astros reservam para você hoje. Selecione o seu signo abaixo e confira as previsões diárias para o amor, trabalho e bem-estar.
+      </p>
+
+      <div class="zodiac-grid" id="grade-signos" role="tablist" aria-label="Escolha o signo"></div>
+
+      <section class="horoscope-card" id="cartao-horoscopo" aria-live="polite">
+        <h2 class="horoscope-sign-title" id="horoscopo-signo-titulo">Áries</h2>
+        <p class="horoscope-message" id="horoscopo-mensagem"></p>
+        <div class="horoscope-actions">
+          <button type="button" class="action-btn story-btn" id="btn-story-signo">
+            <span>Compartilhar no Story</span>
+          </button>
+          <button type="button" class="action-btn" id="btn-copiar-signo">
+            <span>Copiar horóscopo</span>
+          </button>
+        </div>
+        <span class="quote-feedback" id="feedback-signo"></span>
+      </section>
+    </div>
+
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
       <div class="author-profile">
         <img
@@ -782,6 +896,260 @@
       'Tenha Atitude'
     ];
 
+    const SIGNOS_DADOS = [
+      {
+        id: 'aries',
+        nome: 'Áries',
+        simbolo: '♈',
+        horoscopos: [
+          'A energia do dia favorece decisões rápidas no trabalho. Evite discussões desnecessárias por detalhes pequenos.',
+          'Bom momento para colocar um plano antigo em movimento. Ouça quem tem experiência antes de agir.',
+          'Sua franqueza abre portas hoje, mas meça o tom nas conversas em família.',
+          'Foco em resolver pendências práticas antes do fim da tarde. Uma pausa curta ajuda a manter a calma.',
+          'A criatividade ganha impulso em projetos que exigem iniciativa. Não deixe a pressa atrapalhar a revisão.',
+          'Dia propício para assumir a liderança em uma tarefa coletiva. Divida bem as responsabilidades.',
+          'Controle impulsos financeiros hoje. Espere até amanhã para compras de maior valor.',
+          'Uma notícia ou mensagem inesperada muda levemente seus planos da noite. Adapte-se com leveza.',
+          'Boa disposição física para atividades ao ar livre ou exercícios. Respeite seus limites.',
+          'Conversa direta resolve um mal-entendido antigo com um amigo ou colega.',
+          'Concentre-se no essencial e adie o que não é urgente. O descanso noturno será merecido.',
+          'O dia pede coragem para encerrar um ciclo que já não faz sentido.',
+          'Parcerias rendem mais quando há espaço para ouvir o outro lado.',
+          'Pequenas vitórias hoje elevam sua confiança. Comemore sem excessos.'
+        ]
+      },
+      {
+        id: 'touro',
+        nome: 'Touro',
+        simbolo: '♉',
+        horoscopos: [
+          'Estabilidade e constância são seus maiores trunfos nesta sexta-feira. Avance no seu ritmo.',
+          'Bom dia para organizar finanças, recibos e metas do mês. Clareza traz tranquilidade.',
+          'Valorize o conforto e a simplicidade no fim do dia. Evite compromissos que exijam pressa.',
+          'Uma proposta prática surge no ambiente profissional. Analise os números com atenção.',
+          'Teimosia pode travar um diálogo importante hoje. Mostre-se aberto a ajustes.',
+          'Cuidar da alimentação e do sono faz diferença direta no seu humor hoje.',
+          'Dia favorável para concluir tarefas que pedem paciência e acabamento caprichado.',
+          'No campo afetivo, gestos simples e presença valem mais que grandes promessas.',
+          'Evite emprestar objetos ou dinheiro sem combinar prazos claros.',
+          'Um ambiente calmo e bem arrumado ajuda você a pensar melhor hoje.',
+          'Reconhecimento por um esforço silencioso chega em boa hora.',
+          'Não aceite obrigações extras apenas por hábito ou culpa.',
+          'Bom momento para investir em algo durável ou útil para o dia a dia.',
+          'Encerre a semana com sensação de dever cumprido e paz interior.'
+        ]
+      },
+      {
+        id: 'gemeos',
+        nome: 'Gêmeos',
+        simbolo: '♊',
+        horoscopos: [
+          'Curiosidade e agilidade mental marcam o dia. Anote boas ideias antes que se percam.',
+          'Trocas de mensagens, reuniões e contatos movimentam a agenda. Confirme horários.',
+          'Evite prometer mais do que consegue entregar até o fim do dia.',
+          'Uma leitura, curso ou conversa traz uma perspectiva nova sobre um problema antigo.',
+          'Mantenha o foco em uma tarefa de cada vez para não dispersar energia.',
+          'Bom humor ajuda a desarmar tensões em equipe hoje.',
+          'Revise contratos, textos ou dados antes de enviar. Pequenos erros passam batidos na pressa.',
+          'Dia leve para encontros rápidos e conversas descontraídas.',
+          'Separe um tempo longe das telas à noite para desacelerar a mente.',
+          'Sua capacidade de adaptar planos salva um projeto de última hora.',
+          'Evite fofocas ou comentários precipitados; fatos importam mais que boatos.',
+          'Uma conexão antiga pode reaparecer com boas novidades.',
+          'Transforme dúvidas em perguntas objetivas e ganhe tempo.',
+          'Sexta-feira favorável para planejar o fim de semana com flexibilidade.'
+        ]
+      },
+      {
+        id: 'cancer',
+        nome: 'Câncer',
+        simbolo: '♋',
+        horoscopos: [
+          'Sensibilidade aguçada hoje. Proteja sua energia de ambientes pesados ou exigentes demais.',
+          'Assuntos ligados à casa e à família ganham prioridade nesta sexta.',
+          'Confie na intuição, mas confirme os detalhes práticos antes de decidir.',
+          'Um gesto de cuidado com alguém próximo fortalece vínculos importantes.',
+          'Não guarde mágoas em silêncio; converse com calma quando estiver pronto.',
+          'Bom momento para ajustar a rotina doméstica e deixar tudo em ordem.',
+          'Evite tomar decisões financeiras movido apenas por emoção.',
+          'Memórias podem vir à tona hoje. Use o passado como aprendizado, não como peso.',
+          'No trabalho, sua atenção às pessoas cria um clima mais colaborativo.',
+          'Reserve momentos de recolhimento para recarregar as baterias.',
+          'Limites gentis são essenciais para que você não se sobrecarregue.',
+          'Um assunto familiar pendente encontra caminho para ser resolvido.',
+          'Cozinhar ou preparar algo caseiro pode ser uma forma relaxante de encerrar o dia.',
+          'Busque companhia de quem transmite segurança e acolhimento.'
+        ]
+      },
+      {
+        id: 'leao',
+        nome: 'Leão',
+        simbolo: '♌',
+        horoscopos: [
+          'Presença forte e entusiasmo marcam o seu dia. Use isso para inspirar, não para impor.',
+          'Bom momento para apresentar ideias, liderar reuniões ou mostrar seu trabalho.',
+          'Ouça críticas construtivas sem levá-las para o lado pessoal.',
+          'Dia favorável para atividades criativas, culturais ou de expressão pessoal.',
+          'Divida os méritos com quem ajudou; generosidade fortalece sua posição.',
+          'Evite gastos por impulso para impressionar os outros.',
+          'No amor ou nas amizades, demonstre afeto com clareza e atenção real.',
+          'Mantenha a disciplina mesmo quando o ritmo do dia parecer lento.',
+          'Uma oportunidade de visibilidade surge de forma natural.',
+          'Cuide da postura e do descanso para evitar tensão nos ombros e costas.',
+          'Equilibre o desejo de estar em evidência com momentos de escuta.',
+          'Bom dia para retomar um hobby que você deixou de lado.',
+          'Decisões tomadas com firmeza e serenidade trazem melhores resultados hoje.',
+          'Termine a sexta celebrando o que já foi construído até aqui.'
+        ]
+      },
+      {
+        id: 'virgem',
+        nome: 'Virgem',
+        simbolo: '♍',
+        horoscopos: [
+          'Organização e senso prático tornam o dia produtivo. Foque no que funciona.',
+          'Excelente momento para revisar planilhas, agendas, listas e compromissos.',
+          'Evite cobrar perfeição absoluta de si mesmo ou dos outros hoje.',
+          'Pequenos ajustes na rotina trazem grande ganho de eficiência.',
+          'Cuide do estômago e da hidratação ao longo de um dia corrido.',
+          'Um detalhe que ninguém notou faz diferença positiva no seu trabalho.',
+          'Não gaste energia tentando consertar o que não está sob seu controle.',
+          'Conversas objetivas evitam desgaste desnecessário hoje.',
+          'Bom dia para organizar documentos, e-mails ou arquivos digitais.',
+          'Permita-se pausas curtas sem sentir que está perdendo tempo.',
+          'Ajuda prática a alguém próximo será muito bem-vinda nesta sexta.',
+          'Avalie custos e benefícios antes de assumir um novo compromisso.',
+          'Clareza mental chega quando você reduz distrações.',
+          'Encerre a semana deixando o básico encaminhado para segunda-feira.'
+        ]
+      },
+      {
+        id: 'libra',
+        nome: 'Libra',
+        simbolo: '♎',
+        horoscopos: [
+          'Busca por equilíbrio e harmonia guia suas escolhas nesta sexta-feira.',
+          'Bom dia para acordos, negociações e conversas que exigem diplomacia.',
+          'Não adie uma decisão indefinidamente para agradar a todos.',
+          'Estética, música e bons encontros deixam o dia mais agradável.',
+          'Em parcerias, diga o que você precisa com honestidade e respeito.',
+          'Evite ficar em cima do muro diante de uma escolha simples.',
+          'Um clima de cooperação facilita resolver pendências em grupo.',
+          'Reserve tempo para o que traz paz e beleza ao seu cotidiano.',
+          'Bom momento para reconciliar diferenças com diálogo sereno.',
+          'Mantenha o orçamento sob controle mesmo em convites de fim de semana.',
+          'Sua visão equilibrada ajuda a mediar um impasse entre outras pessoas.',
+          'Não abra mão do seu bem-estar apenas para manter a paz aparente.',
+          'Parcerias criativas ou profissionais ganham tração hoje.',
+          'Sexta-feira leve para aproveitar boa companhia sem excessos.'
+        ]
+      },
+      {
+        id: 'escorpiao',
+        nome: 'Escorpião',
+        simbolo: '♏',
+        horoscopos: [
+          'Foco intenso e percepção aguçada ajudam você a enxergar o que está nas entrelinhas.',
+          'Bom dia para investigar a fundo, resolver pendências complexas e encerrar etapas.',
+          'Evite o controle excessivo sobre situações que precisam fluir naturalmente.',
+          'Conversas profundas ganham força quando há confiança mútua.',
+          'Guarde seus planos principais até que estejam bem estruturados.',
+          'Um desapego simples abre espaço para algo mais saudável.',
+          'Não deixe o ciúme ou a desconfiança criar problemas onde não existem.',
+          'Dia favorável para reorganizar finanças compartilhadas ou dívidas.',
+          'Canalize tensões acumuladas em exercício físico ou trabalho focado.',
+          'Sua determinação chama atenção positiva de quem observa seus resultados.',
+          'Escolha bem com quem dividir seus pensamentos mais íntimos hoje.',
+          'Verdades ditas com calma têm mais impacto que confrontos duros.',
+          'Bom momento para fechar um ciclo e virar a página com maturidade.',
+          'Busque um fim de noite tranquilo para restaurar sua energia.'
+        ]
+      },
+      {
+        id: 'sagitario',
+        nome: 'Sagitário',
+        simbolo: '♐',
+        horoscopos: [
+          'Vontade de ampliar horizontes, aprender algo novo e sair da rotina marca o dia.',
+          'Bom momento para planejar viagens, estudos ou projetos de médio prazo.',
+          'Otimismo é ótimo, mas confira prazos e detalhes práticos antes de avançar.',
+          'Conversas amplas e trocas culturais estimulam sua mente hoje.',
+          'Evite exageros na comida, na bebida ou nos gastos da sexta à noite.',
+          'Sua honestidade motiva outras pessoas quando vem acompanhada de tato.',
+          'Não deixe compromissos importantes de lado por causa de distrações.',
+          'Um convite ou ideia fora do comum pode animar o fim de semana.',
+          'Bom dia para compartilhar conhecimento ou ensinar algo que você domina.',
+          'Mantenha a mente aberta diante de pontos de vista diferentes do seu.',
+          'Liberdade funciona melhor quando combinada com responsabilidade.',
+          'Uma mudança de rota simples melhora o andamento de uma tarefa.',
+          'Aproveite o bom humor para encerrar a semana com leveza.',
+          'Planeje o próximo passo com entusiasmo e pés no chão.'
+        ]
+      },
+      {
+        id: 'capricornio',
+        nome: 'Capricórnio',
+        simbolo: '♑',
+        horoscopos: [
+          'Senso de responsabilidade e foco em metas marcam esta sexta-feira.',
+          'Excelente dia para estruturar planos, cumprir prazos e organizar prioridades.',
+          'Lembre-se de reservar espaço para descanso mesmo quando houver muito a fazer.',
+          'Progresso constante hoje vale mais que pressa sem direção.',
+          'Em relações pessoais, mostre afeto e abertura além do dever cumprido.',
+          'Bom momento para revisar metas profissionais e financeiros com realismo.',
+          'Evite carregar sozinho problemas que podem ser divididos.',
+          'Sua seriedade transmite confiança em decisões importantes hoje.',
+          'Não deixe o cansaço endurecer suas respostas no fim da tarde.',
+          'Dia favorável para concluir entregas importantes antes do fim de semana.',
+          'Avalie se uma exigência atual realmente faz sentido a longo prazo.',
+          'Pequenas conquistas práticas sustentam seu avanço hoje.',
+          'Desligue-se um pouco das obrigações à noite para renovar o fôlego.',
+          'Solidez e paciência continuam sendo sua base mais forte.'
+        ]
+      },
+      {
+        id: 'aquario',
+        nome: 'Aquário',
+        simbolo: '♒',
+        horoscopos: [
+          'Ideias originais e vontade de inovar ganham espaço nesta sexta-feira.',
+          'Bom dia para projetos coletivos, soluções criativas e trocas fora do óbvio.',
+          'Não se isole apenas por achar que ninguém entende seu ponto de vista.',
+          'Um ajuste simples na forma de trabalhar poupa tempo e esforço.',
+          'Mantenha os pés no chão na hora de transformar conceitos em prática.',
+          'Amizades e grupos ganham destaque em conversas inspiradoras hoje.',
+          'Evite mudar de ideia sem avisar quem depende do seu retorno.',
+          'Bom momento para testar uma ferramenta, método ou abordagem diferente.',
+          'Escute o lado emocional de quem está próximo, mesmo que prefira a lógica.',
+          'Liberdade criativa floresce quando há um mínimo de estrutura.',
+          'Uma visão mais ampla ajuda a resolver um impasse do dia a dia.',
+          'Reserve tempo para algo que estimule sua curiosidade sem pressão.',
+          'Evite teimosia apenas pelo prazer de contrariar.',
+          'Encerre a sexta com mente aberta para boas surpresas.'
+        ]
+      },
+      {
+        id: 'peixes',
+        nome: 'Peixes',
+        simbolo: '♓',
+        horoscopos: [
+          'Intuição, empatia e sensibilidade acompanham você ao longo desta sexta.',
+          'Bom dia para arte, música, reflexão e atividades que acalmem a mente.',
+          'Estabeleça limites claros para não absorver o cansaço de outras pessoas.',
+          'Confira horários, valores e combinados por escrito para evitar confusão.',
+          'Um sonho ou insight traz boa inspiração para um projeto criativo.',
+          'Não fuja de uma conversa simples por receio de conflito.',
+          'Ambientes calmos e contato com água ou natureza ajudam a reequilibrar.',
+          'Evite idealizar demais uma pessoa ou situação antes de ver os fatos.',
+          'Gestos gentis hoje criam conexões sinceras e duradouras.',
+          'Divida tarefas grandes em passos pequenos para não se sentir sobrecarregado.',
+          'Acolha suas emoções sem se deixar arrastar por elas.',
+          'Bom momento para fechar a semana com compaixão por si mesmo.',
+          'Deixe espaço para o descanso e a serenidade no fim da noite.'
+        ]
+      }
+    ];
+
     const MS_POR_DIA = 86400000;
 
     const elDias = document.getElementById('dias');
@@ -816,8 +1184,69 @@
     const btnCopiarVividos = document.getElementById('btn-copiar-vividos');
     const feedbackVividos = document.getElementById('feedback-vividos');
 
+    const gradeSignos = document.getElementById('grade-signos');
+    const horoscopoSignoTitulo = document.getElementById('horoscopo-signo-titulo');
+    const horoscopoMensagem = document.getElementById('horoscopo-mensagem');
+    const btnStorySigno = document.getElementById('btn-story-signo');
+    const btnCopiarSigno = document.getElementById('btn-copiar-signo');
+    const feedbackSigno = document.getElementById('feedback-signo');
+
     let indiceFraseAtual = null;
     let ultimoCalculoVividos = null;
+    let signoSelecionadoIdx = 0;
+
+    function obterDiaDoAno(data) {
+      const inicioAno = new Date(data.getFullYear(), 0, 0);
+      const diff = (data - inicioAno) + ((inicioAno.getTimezoneOffset() - data.getTimezoneOffset()) * 60 * 1000);
+      return Math.floor(diff / MS_POR_DIA);
+    }
+
+    function obterHoroscopoAtual() {
+      const signo = SIGNOS_DADOS[signoSelecionadoIdx];
+      const total = signo.horoscopos.length;
+      const agora = new Date();
+      const diaDoAno = obterDiaDoAno(agora);
+      const indiceDoDia = ((diaDoAno % total) + total) % total;
+      return {
+        signo,
+        mensagem: signo.horoscopos[indiceDoDia]
+      };
+    }
+
+    function renderizarHoroscopoSigno() {
+      const { signo, mensagem } = obterHoroscopoAtual();
+
+      horoscopoSignoTitulo.textContent = `${signo.simbolo} ${signo.nome}`;
+      horoscopoMensagem.textContent = mensagem;
+      feedbackSigno.textContent = '';
+
+      const botoes = gradeSignos.querySelectorAll('.zodiac-btn');
+      botoes.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === signoSelecionadoIdx);
+      });
+    }
+
+    function montarGradeSignos() {
+      gradeSignos.innerHTML = '';
+      SIGNOS_DADOS.forEach((signo, idx) => {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'zodiac-btn' + (idx === 0 ? ' active' : '');
+        botao.setAttribute('role', 'tab');
+        botao.innerHTML = `
+          <span class="zodiac-symbol" aria-hidden="true">${signo.simbolo}</span>
+          <span class="zodiac-name">${signo.nome}</span>
+        `;
+        botao.addEventListener('click', () => {
+          signoSelecionadoIdx = idx;
+          renderizarHoroscopoSigno();
+        });
+        gradeSignos.appendChild(botao);
+      });
+      renderizarHoroscopoSigno();
+    }
+
+    montarGradeSignos();
 
     navTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -1058,6 +1487,43 @@
       });
     }
 
+    function gerarImagemSignoStoryBlob(signo, mensagem) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        desenharFundoStory(ctx);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('HORÓSCOPO DO DIA', 540, 500);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 72px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${signo.simbolo} ${signo.nome}`, 540, 630);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 42px "Plus Jakarta Sans", sans-serif';
+        const linhas = quebrarTextoEmLinhas(ctx, mensagem, 780);
+        let yLinha = 800;
+        for (const linha of linhas) {
+          ctx.fillText(linha, 540, yLinha);
+          yLinha += 60;
+        }
+
+        desenharAssinaturaStory(ctx, 1265);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(new Date().toLocaleDateString('pt-BR'), 540, 1395);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
+      });
+    }
+
     function baixarBlob(blob, nomeArquivo) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -1092,6 +1558,34 @@
       baixarBlob(blob, nomeArquivo);
       feedbackEl.textContent = 'Imagem do Story (1080x1920) baixada! Abra o Instagram e envie nos Stories.';
     }
+
+    btnStorySigno.addEventListener('click', async () => {
+      const { signo, mensagem } = obterHoroscopoAtual();
+      feedbackSigno.textContent = 'Preparando imagem para o Story...';
+      const blob = await gerarImagemSignoStoryBlob(signo, mensagem);
+      if (!blob) {
+        feedbackSigno.textContent = 'Não foi possível gerar a imagem do Story.';
+        return;
+      }
+
+      await compartilharOuBaixarStory(
+        blob,
+        `signo-${signo.id}-story.png`,
+        `${signo.nome}: ${mensagem} — @mattheusf1997`,
+        feedbackSigno
+      );
+    });
+
+    btnCopiarSigno.addEventListener('click', async () => {
+      const { signo, mensagem } = obterHoroscopoAtual();
+      const texto = `${signo.nome}: ${mensagem} — @mattheusf1997`;
+      try {
+        await navigator.clipboard.writeText(texto);
+        feedbackSigno.textContent = 'Horóscopo copiado! Cole no seu Story do Instagram.';
+      } catch (e) {
+        feedbackSigno.textContent = `Copie manualmente: ${texto}`;
+      }
+    });
 
     btnStoryVividos.addEventListener('click', async () => {
       if (!ultimoCalculoVividos) return;
