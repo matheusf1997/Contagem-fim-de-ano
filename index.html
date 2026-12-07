@@ -1717,8 +1717,12 @@
       const linhas = (data && Array.isArray(data.table)) ? data.table : [];
 
       if (!linhas.length) {
-        corpoTabelaSports.innerHTML = '<tr><td colspan="8">Tabela não disponível para esta temporada no momento.</td></tr>';
+        corpoTabelaSports.innerHTML = '<tr><td colspan="8">Tabela não disponível para esta liga/temporada na API gratuita.</td></tr>';
         return;
+      }
+
+      if (linhas.length <= 5) {
+        erroSports.textContent = 'A API gratuita retornou apenas os primeiros colocados para esta consulta.';
       }
 
       corpoTabelaSports.innerHTML = linhas.map((item, idx) => {
@@ -1793,7 +1797,7 @@
       }
 
       try {
-        const partidasData = await sportsDbFetch(`/eventslast.php?id=${encodeURIComponent(leagueId)}`, ignorarCache);
+        const partidasData = await sportsDbFetch(`/eventspastleague.php?id=${encodeURIComponent(leagueId)}`, ignorarCache);
         renderizarPartidasSportsTSDB(partidasData);
       } catch (errPartidas) {
         listaPartidasSports.innerHTML = `<div class="match-box"><p class="match-meta">${errPartidas.message}</p></div>`;
