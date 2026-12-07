@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva, Dias Vividos, Signos, Clima e Matheus Sports</title>
+  <title>Contagem Regressiva, Dias Vividos, Signos e Clima</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@
     }
 
     .lived-form {
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto 12px;
       display: flex;
       align-items: center;
@@ -369,7 +369,7 @@
 
     .date-input {
       flex: 1;
-      min-width: 190px;
+      min-width: 210px;
       padding: 12px 16px;
       border-radius: 14px;
       border: 1px solid var(--btn-border);
@@ -380,11 +380,6 @@
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s ease;
-    }
-
-    .season-input {
-      max-width: 120px;
-      min-width: 96px;
     }
 
     .date-input:focus {
@@ -686,80 +681,6 @@
       color: var(--text-muted);
     }
 
-    .sports-card {
-      max-width: 720px;
-      margin: 0 auto 20px;
-      padding: 20px;
-      border-radius: 22px;
-      background: var(--box-bg);
-      border: 1px solid var(--box-border);
-      text-align: left;
-    }
-
-    .sports-section-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 14px;
-    }
-
-    .sports-table-wrap {
-      overflow-x: auto;
-    }
-
-    .sports-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    .sports-table th,
-    .sports-table td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--box-border);
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    .sports-table th {
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .matches-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .match-box {
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-    }
-
-    .match-teams {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .match-score {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 4px;
-    }
-
-    .match-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
     .footer-info {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -870,10 +791,6 @@
       .zodiac-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-
-      .matches-list {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 640px) {
@@ -952,9 +869,6 @@
       </button>
       <button type="button" class="nav-tab" id="tab-clima" data-target="pagina-clima">
         Previsão do Tempo
-      </button>
-      <button type="button" class="nav-tab" id="tab-sports" data-target="pagina-sports">
-        Matheus Sports
       </button>
     </nav>
 
@@ -1132,68 +1046,6 @@
       <section class="weather-forecast-grid" id="grade-previsao-dias" aria-label="Próximos dias"></section>
     </div>
 
-    <div class="page-section" id="pagina-sports">
-      <h1>Matheus Sports</h1>
-      <p class="subtitle">
-        Acompanhe campeonatos, tabela de classificação e partidas de futebol com dados da TheSportsDB.
-      </p>
-
-      <div class="lived-form">
-        <select id="select-campeonato" class="date-input" aria-label="Selecione a competição">
-          <option value="4328">English Premier League</option>
-          <option value="4335">Spanish La Liga</option>
-          <option value="4332">Italian Serie A</option>
-          <option value="4331">German Bundesliga</option>
-          <option value="4334">French Ligue 1</option>
-          <option value="4351">Brazilian Serie A</option>
-        </select>
-        <input
-          type="text"
-          id="input-temporada-sports"
-          class="date-input season-input"
-          aria-label="Temporada"
-          value="2026"
-        />
-        <button type="button" class="calc-btn" id="btn-atualizar-sports">Atualizar</button>
-      </div>
-
-      <p class="lived-error" id="erro-sports" role="alert"></p>
-
-      <section class="sports-card" aria-live="polite">
-        <h2 class="sports-section-title" id="titulo-tabela-sports">Classificação</h2>
-        <div class="sports-table-wrap">
-          <table class="sports-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Time</th>
-                <th>PTS</th>
-                <th>J</th>
-                <th>V</th>
-                <th>E</th>
-                <th>D</th>
-                <th>SG</th>
-              </tr>
-            </thead>
-            <tbody id="corpo-tabela-sports">
-              <tr>
-                <td colspan="8">Selecione ou aguarde o carregamento da competição.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="sports-card" aria-live="polite">
-        <h2 class="sports-section-title" id="titulo-partidas-sports">Últimas Partidas</h2>
-        <div class="matches-list" id="lista-partidas-sports">
-          <div class="match-box">
-            <p class="match-meta">Nenhuma partida carregada no momento.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
       <div class="author-profile">
         <img
@@ -1239,8 +1091,6 @@
   <script>
     const WEATHERAPI_KEY = 'e7c72bb28e3b4369ba7125850260712';
     const CIDADE_PADRAO_CLIMA = 'Florianopolis';
-
-    const SPORTSDB_BASE_URL = 'https://www.thesportsdb.com/api/v1/json/123';
 
     const FRASES_DO_DIA = [
       'Tenha Fé!',
@@ -1351,20 +1201,106 @@
         nome: 'Áries',
         simbolo: '♈',
         horoscopos: [
-          'A energia do dia favorece decisões rápidas no trabalho. Evite discussões desnecessárias por detalhes pequenos.',
-          'Bom momento para colocar um plano antigo em movimento. Ouça quem tem experiência antes de agir.',
-          'Sua franqueza abre portas hoje, mas meça o tom nas conversas em família.',
-          'Foco em resolver pendências práticas antes do fim da tarde. Uma pausa curta ajuda a manter a calma.',
-          'A criatividade ganha impulso em projetos que exigem iniciativa. Não deixe a pressa atrapalhar a revisão.',
-          'Dia propício para assumir a liderança em uma tarefa coletiva. Divida bem as responsabilidades.',
-          'Controle impulsos financeiros hoje. Espere até amanhã para compras de maior valor.',
-          'Uma notícia ou mensagem inesperada muda levemente seus planos da noite. Adapte-se com leveza.',
-          'Boa disposição física para atividades ao ar livre ou exercícios. Respeite seus limites.',
-          'Conversa direta resolve um mal-entendido antigo com um amigo ou colega.',
-          'Concentre-se no essencial e adie o que não é urgente. O descanso noturno será merecido.',
-          'O dia pede coragem para encerrar um ciclo que já não faz sentido.',
-          'Parcerias rendem mais quando há espaço para ouvir o outro lado.',
-          'Pequenas vitórias hoje elevam sua confiança. Comemore sem excessos.'
+          'Áries: Hoje é dia de assumir a frente sem esperar que os outros deem o primeiro passo.',
+          'Áries: Sua velocidade para resolver problemas chama atenção, mas revise os detalhes críticos.',
+          'Áries: Um projeto parado ganha tração quando você corta a enrolação e define metas claras.',
+          'Áries: Liderar pelo exemplo funciona melhor hoje do que impor ordens em voz alta.',
+          'Áries: Aproveite a manhã para tarefas que exigem coragem e resposta rápida.',
+          'Áries: Não aceite um "não" definitivo sem antes fazer uma pergunta objetiva.',
+          'Áries: Uma decisão rápida economiza horas de discussão improdutiva no trabalho.',
+          'Áries: Canalize a impaciência em entregas curtas e bem concluídas ao longo do dia.',
+          'Áries: Bom momento para propor uma mudança prática em um processo antigo.',
+          'Áries: Mantenha o foco no que depende de você e delegue o que trava seu avanço.',
+          'Áries: Sua energia competitiva ajuda a bater metas, desde que não vire rivalidade tóxica.',
+          'Áries: Evite começar cinco coisas ao mesmo tempo; escolha duas prioridades reais.',
+          'Áries: Uma conversa franca com um colega destrava uma pendência profissional.',
+          'Áries: O dia favorece negociações diretas, sem rodeios nem promessas vagas.',
+          'Áries: Se algo sair do roteiro, improvise com calma em vez de bater de frente.',
+          'Áries: Reconhecimento chega quando você entrega consistência, não só impacto inicial.',
+          'Áries: Revise prazos e compromissos antes de aceitar novas demandas hoje.',
+          'Áries: Um desafio inesperado testa sua capacidade de reagir sem perder o rumo.',
+          'Áries: Foque em resultados concretos e deixe de lado disputas de ego.',
+          'Áries: Boa hora para encerrar uma etapa pendente e abrir espaço para o próximo passo.',
+          'Áries: Seu entusiasmo contagia a equipe quando há direção clara.',
+          'Áries: Não deixe que pequenas falhas de terceiros estraguem todo o seu ritmo.',
+          'Áries: Aja com firmeza naquilo que você já estudou e avaliou bem.',
+          'Áries: Um ajuste simples na sua agenda evita correrias no fim da tarde.',
+          'Áries: Termine o dia destacando o que avançou de verdade.',
+          'Áries: Fale o que sente com sinceridade, mas escolha palavras que construam ponte.',
+          'Áries: Ouvir sem interromper muda o tom de uma conversa importante hoje.',
+          'Áries: Evite cobrar rapidez emocional de quem processa sentimentos no próprio tempo.',
+          'Áries: Um gesto espontâneo traz leveza para uma relação que andava tensa.',
+          'Áries: No amor, presença real vale mais que grandes declarações da boca para fora.',
+          'Áries: Não transforme uma divergência pontual em julgamento definitivo.',
+          'Áries: Respeite o espaço do outro quando perceber sinais de cansaço ou saturação.',
+          'Áries: Hoje você tende a ser mais direto; avise que não há maldade na franqueza.',
+          'Áries: Bom dia para resolver mal-entendidos antigos com conversa limpa.',
+          'Áries: Compartilhe planos e dúvidas com quem caminha lado a lado com você.',
+          'Áries: Evite reagir no impulso a um comentário feito sem intenção de ferir.',
+          'Áries: Pequenas concessões hoje mantêm a harmonia sem anular sua identidade.',
+          'Áries: Mostre apreço por quem esteve ao seu lado nos dias mais corridos.',
+          'Áries: Uma saída simples ou conversa descontraída renova a sintonia com amigos.',
+          'Áries: Seja claro sobre seus limites antes que o cansaço vire irritação.',
+          'Áries: Em família, paciência extra evita discussões por motivos banais.',
+          'Áries: Aceite ajuda quando perceber que está tentando carregar tudo sozinho.',
+          'Áries: A honestidade fortalece vínculos quando vem acompanhada de empatia.',
+          'Áries: Não leve para o lado pessoal o humor oscilante de quem está próximo.',
+          'Áries: Bom momento para planejar algo divertido a dois ou em grupo.',
+          'Áries: Reconheça sua parte quando houver erro de comunicação.',
+          'Áries: Um convite inesperado pode render boas risadas e respiro mental.',
+          'Áries: Cultive escuta ativa em vez de já preparar a resposta enquanto o outro fala.',
+          'Áries: Aproximação acontece quando você baixa a guarda com segurança.',
+          'Áries: Feche o dia em paz com quem importa.',
+          'Áries: Segure compras por impulso hoje; espere pelo menos um dia antes de fechar.',
+          'Áries: Avalie o custo real de manutenção antes de adquirir algo novo.',
+          'Áries: Bom dia para organizar contas a pagar e cortar gastos invisíveis.',
+          'Áries: Não entre em apostas arriscadas só pela emoção do momento.',
+          'Áries: Defina um teto de gastos antes de sair ou abrir lojas online.',
+          'Áries: Uma escolha simples de economia hoje alivia o orçamento no fim do mês.',
+          'Áries: Cuidado com promessas de retorno rápido ou fáceis demais.',
+          'Áries: Priorize necessidades reais e adie desejos passageiros sem culpa.',
+          'Áries: Revise assinaturas, taxas e parcelas que já não fazem sentido.',
+          'Áries: Dizer "não" a compromissos caros ou cansativos protege sua energia.',
+          'Áries: Bom momento para negociar condições com calma e dados na mão.',
+          'Áries: Evite emprestar dinheiro sem combinar regras claras de devolução.',
+          'Áries: Valorize o que já funciona bem antes de trocar tudo por novidade.',
+          'Áries: Planejamento financeiro curto traz mais liberdade do que improviso.',
+          'Áries: Não use gastos para compensar estresse ou frustração do dia.',
+          'Áries: Compare opções com atenção antes de assinar qualquer contrato.',
+          'Áries: Um corte pontual hoje melhora sua margem de manobra na próxima semana.',
+          'Áries: Mantenha reserva de segurança intacta diante de imprevistos.',
+          'Áries: Escolha qualidade duradoura quando o investimento for necessário.',
+          'Áries: Foque no que gera valor real e deixe o supérfluo para depois.',
+          'Áries: Revise seu orçamento semanal com objetividade e sem julgamentos.',
+          'Áries: Evite decisões financeiras no auge da pressa ou da euforia.',
+          'Áries: A clareza sobre seus limites evita arrependimentos futuros.',
+          'Áries: Bom dia para colocar ordem em documentos e comprovantes.',
+          'Áries: Encerre o assunto financeiro do dia com consciência tranquila.',
+          'Áries: Movimento físico ajuda a liberar tensão acumulada na mente hoje.',
+          'Áries: Respeite o sinal de exaustão antes que o corpo peça pausa forçada.',
+          'Áries: Hidrate-se bem e faça refeições leves nos horários de maior correria.',
+          'Áries: Cinco minutos de respiração profunda mudam o nível de reatividade.',
+          'Áries: Diminua o ritmo à noite para que o sono venha com mais qualidade.',
+          'Áries: Observe o que desperta sua impaciência e o que esse gatilho ensina.',
+          'Áries: Caminhar ao ar livre limpa o excesso de estímulos do dia.',
+          'Áries: Cuide da postura e solte os ombros durante horas no computador ou celular.',
+          'Áries: Nem toda urgência sentida por dentro é uma emergência real lá fora.',
+          'Áries: Dedique um tempo curto a algo que acalma sua mente sem exigir desempenho.',
+          'Áries: Reconheça sua coragem sem precisar provar nada a ninguém hoje.',
+          'Áries: Evite telas logo antes de dormir para facilitar o descanso mental.',
+          'Áries: Acolha o cansaço como parte natural de quem se movimenta bastante.',
+          'Áries: Um alongamento simples no meio do dia renova a disposição.',
+          'Áries: Reflita sobre o que realmente merece sua energia nesta fase.',
+          'Áries: Seja gentil consigo mesmo quando o ritmo não sair perfeito.',
+          'Áries: Silêncio por alguns minutos ajuda a organizar pensamentos soltos.',
+          'Áries: Escolha um hábito saudável pequeno para manter hoje sem cobrança extrema.',
+          'Áries: Observe como você reage quando as coisas demoram mais que o esperado.',
+          'Áries: O equilíbrio entre força e pausa sustenta seus melhores dias.',
+          'Áries: Cuide do sono como prioridade, não como sobra de agenda.',
+          'Áries: Deixe ir o que não cabe mais na sua paz mental.',
+          'Áries: Valorize o progresso contínuo acima da perfeição instantânea.',
+          'Áries: Respire fundo e reconecte-se com o que importa agora.',
+          'Áries: Descanse bem e siga confiante para o próximo ciclo.'
         ]
       },
       {
@@ -1372,20 +1308,106 @@
         nome: 'Touro',
         simbolo: '♉',
         horoscopos: [
-          'Estabilidade e constância são seus maiores trunfos nesta sexta-feira. Avance no seu ritmo.',
-          'Bom dia para organizar finanças, recibos e metas do mês. Clareza traz tranquilidade.',
-          'Valorize o conforto e a simplicidade no fim do dia. Evite compromissos que exijam pressa.',
-          'Uma proposta prática surge no ambiente profissional. Analise os números com atenção.',
-          'Teimosia pode travar um diálogo importante hoje. Mostre-se aberto a ajustes.',
-          'Cuidar da alimentação e do sono faz diferença direta no seu humor hoje.',
-          'Dia favorável para concluir tarefas que pedem paciência e acabamento caprichado.',
-          'No campo afetivo, gestos simples e presença valem mais que grandes promessas.',
-          'Evite emprestar objetos ou dinheiro sem combinar prazos claros.',
-          'Um ambiente calmo e bem arrumado ajuda você a pensar melhor hoje.',
-          'Reconhecimento por um esforço silencioso chega em boa hora.',
-          'Não aceite obrigações extras apenas por hábito ou culpa.',
-          'Bom momento para investir em algo durável ou útil para o dia a dia.',
-          'Encerre a semana com sensação de dever cumprido e paz interior.'
+          'Touro: Sua constância hoje entrega resultados sólidos onde outros perdem o fôlego.',
+          'Touro: Bom momento para avançar em tarefas que pedem método e acabamento caprichado.',
+          'Touro: Evite mudar o plano no meio do caminho sem motivo concreto.',
+          'Touro: A paciência com processos longos vira vantagem competitiva neste dia.',
+          'Touro: Organize a mesa e a lista de prioridades antes de começar a executar.',
+          'Touro: Uma proposta prática e pé no chão merece atenção redobrada.',
+          'Touro: Não adie uma tarefa simples só porque ela parece repetitiva.',
+          'Touro: Mostre valor por meio de entregas confiáveis e dentro do combinado.',
+          'Touro: Esteja aberto a um ajuste de rota se os fatos mostrarem melhora clara.',
+          'Touro: Trabalhe no seu ritmo firme, sem se deixar arrastar por correria alheia.',
+          'Touro: Bom dia para revisar planilhas, números e detalhes técnicos.',
+          'Touro: Defenda seus critérios profissionais com calma e argumentos objetivos.',
+          'Touro: Evite assumir tarefas de outras pessoas sem clareza de prazo.',
+          'Touro: Um passo bem dado hoje vale mais que dez promessas apressadas.',
+          'Touro: Valorize ferramentas e rotinas que tornam o trabalho mais simples.',
+          'Touro: Não deixe a teimosia bloquear uma ideia boa vinda de fora.',
+          'Touro: Foque em concluir o que já começou antes de abrir novas frentes.',
+          'Touro: Sua calma ajuda a estabilizar uma equipe em dia agitado.',
+          'Touro: Confirme combinados por escrito para evitar falhas de interpretação.',
+          'Touro: Dia favorável para construir base firme em projetos de médio prazo.',
+          'Touro: Mantenha a qualidade alta sem gastar horas extras desnecessárias.',
+          'Touro: Escute conselhos práticos de quem conhece bem o terreno.',
+          'Touro: Um ritmo constante evita o pico de estresse no fim da tarde.',
+          'Touro: Celebre entregas bem-feitas com simplicidade.',
+          'Touro: Encerre o expediente sabendo que o essencial foi cumprido.',
+          'Touro: Gestos de cuidado e presença tranquila falam mais alto hoje.',
+          'Touro: Evite guardar ressentimentos em silêncio; converse quando o clima estiver calmo.',
+          'Touro: No afeto, segurança e lealdade ganham destaque neste dia.',
+          'Touro: Flexibilize um pouco o jeito de fazer as coisas para acolher o outro.',
+          'Touro: Uma refeição compartilhada ou conversa sem pressa aproxima as pessoas.',
+          'Touro: Não confunda estabilidade com acomodação dentro de uma relação.',
+          'Touro: Demonstre afeto de forma clara, sem esperar que adivinhem tudo.',
+          'Touro: Evite disputas de teimosia por detalhes pequenos no dia a dia.',
+          'Touro: Acolha quem precisa de um porto seguro e escuta paciente hoje.',
+          'Touro: Combine expectativas com antecedência para evitar mal-entendidos.',
+          'Touro: Um pedido de desculpas sincero alivia tensões mais rápido que orgulho.',
+          'Touro: Valorize amizades constantes que resistem ao tempo e à distância.',
+          'Touro: Dê espaço quando perceber que alguém está sobrecarregado.',
+          'Touro: Cultive conversas honestas sobre o que funciona e o que precisa mudar.',
+          'Touro: Pequenas atenções diárias mantêm o vínculo vivo e quente.',
+          'Touro: Evite julgar escolhas diferentes das suas sem ouvir o contexto.',
+          'Touro: A tranquilidade da sua postura ajuda a acalmar os ânimos em casa.',
+          'Touro: Não aceite migalhas de atenção quando você oferece presença inteira.',
+          'Touro: Bom momento para fortalecer laços familiares com gestos práticos.',
+          'Touro: Escute o que não está dito nas entrelinhas de uma conversa.',
+          'Touro: Respeite o tempo de adaptação de quem está passando por mudanças.',
+          'Touro: Um elogio genuíno hoje pode fazer o dia de alguém próximo.',
+          'Touro: Mantenha o diálogo aberto antes que pequenas mágoas cresçam.',
+          'Touro: A confiança se constrói na soma de atitudes coerentes.',
+          'Touro: Desfrute da boa companhia sem pressa de ir embora.',
+          'Touro: Bom dia para organizar contas, acompanhar entradas e revisar metas financeiras.',
+          'Touro: Prefira compras duráveis e úteis em vez de novidades passageiras.',
+          'Touro: Avalie bem antes de emprestar dinheiro ou assinar fiador.',
+          'Touro: Manter o orçamento sob controle traz paz mental imediata hoje.',
+          'Touro: Não se sinta obrigado a gastar só para acompanhar o ritmo dos outros.',
+          'Touro: Pesquise preços e condições com calma antes de fechar negócio.',
+          'Touro: Um ajuste simples no consumo doméstico melhora o mês inteiro.',
+          'Touro: Evite decisões financeiras movidas por cansaço ou frustração.',
+          'Touro: Reforce sua reserva financeira sempre que sobrar margem.',
+          'Touro: Estabeleça limites claros sobre o que você pode assumir agora.',
+          'Touro: Desconfie de vantagens exageradas que parecem boas demais.',
+          'Touro: Organize recibos, faturas e vencimentos para evitar multas ou esquecimentos.',
+          'Touro: Invista no que melhora sua rotina e seu bem-estar de forma real.',
+          'Touro: Diga "não" com serenidade a pedidos que invadem seu tempo ou bolso.',
+          'Touro: Reavalie gastos recorrentes que perderam sentido na prática.',
+          'Touro: A paciência financeira protege você de dívidas desnecessárias.',
+          'Touro: Planeje compras maiores com antecedência e clareza de objetivos.',
+          'Touro: Não misture dinheiro emocional com decisões racionais de compra.',
+          'Touro: Valorize o que você já conquistou com trabalho constante.',
+          'Touro: Tenha critério ao escolher onde aplicar seu tempo e recursos.',
+          'Touro: Pequenas economias diárias somam mais do que parecem.',
+          'Touro: Deixe claro o valor do seu trabalho ou da sua contribuição.',
+          'Touro: Evite comparar seu patrimônio com o padrão de outras pessoas.',
+          'Touro: Feche as contas do dia com sensação de ordem e previsibilidade.',
+          'Touro: Segurança se constrói com escolhas consistentes, não com pressa.',
+          'Touro: Conforto e descanso são partes essenciais do seu equilíbrio hoje.',
+          'Touro: Ouça os sinais do corpo sobre fome, sono e tensão muscular.',
+          'Touro: Um ambiente calmo e organizado ajuda sua mente a desacelerar.',
+          'Touro: Evite excessos à mesa que deixem o corpo pesado depois.',
+          'Touro: Contato com a natureza ou um passeio tranquilo renova as energias.',
+          'Touro: Observe onde você está segurando rigidez desnecessária na rotina.',
+          'Touro: Durma cedo o bastante para recuperar o fôlego físico e mental.',
+          'Touro: Pequenos rituais de cuidado diário fazem bem ao seu humor.',
+          'Touro: Permita-se pausas sem culpa quando a mente pedir respiro.',
+          'Touro: Solte a necessidade de controlar tudo o que acontece ao redor.',
+          'Touro: Um alongamento suave ajuda a aliviar rigidez no pescoço e nas costas.',
+          'Touro: Mantenha a hidratação em dia mesmo nos momentos de foco.',
+          'Touro: Reflita sobre o que traz paz duradoura em vez de alívio momentâneo.',
+          'Touro: Aceite mudanças graduais sem entrar em resistência automática.',
+          'Touro: Cuide da sua saúde emocional com a mesma constância que cuida do trabalho.',
+          'Touro: Reduza ruídos e excesso de informação no fim do dia.',
+          'Touro: Reconheça sua força silenciosa nos dias em que tudo parece exigir mais.',
+          'Touro: Escolha simplicidade onde a rotina estiver complicada demais.',
+          'Touro: Respire devagar e sinta os pés firmes no presente.',
+          'Touro: Honre seus limites sem precisar se justificar o tempo todo.',
+          'Touro: Um momento de silêncio ajuda a ouvir a própria intuição prática.',
+          'Touro: Cultive gratidão pelas coisas simples que sustentam seu dia.',
+          'Touro: Deixe para amanhã o que não precisa ser resolvido hoje à noite.',
+          'Touro: Paz interior também é fruto de boas escolhas cotidianas.',
+          'Touro: Descanse com tranquilidade e recupere o ritmo natural.'
         ]
       },
       {
@@ -1393,20 +1415,106 @@
         nome: 'Gêmeos',
         simbolo: '♊',
         horoscopos: [
-          'Curiosidade e agilidade mental marcam o dia. Anote boas ideias antes que se percam.',
-          'Trocas de mensagens, reuniões e contatos movimentam a agenda. Confirme horários.',
-          'Evite prometer mais do que consegue entregar até o fim do dia.',
-          'Uma leitura, curso ou conversa traz uma perspectiva nova sobre um problema antigo.',
-          'Mantenha o foco em uma tarefa de cada vez para não dispersar energia.',
-          'Bom humor ajuda a desarmar tensões em equipe hoje.',
-          'Revise contratos, textos ou dados antes de enviar. Pequenos erros passam batidos na pressa.',
-          'Dia leve para encontros rápidos e conversas descontraídas.',
-          'Separe um tempo longe das telas à noite para desacelerar a mente.',
-          'Sua capacidade de adaptar planos salva um projeto de última hora.',
-          'Evite fofocas ou comentários precipitados; fatos importam mais que boatos.',
-          'Uma conexão antiga pode reaparecer com boas novidades.',
-          'Transforme dúvidas em perguntas objetivas e ganhe tempo.',
-          'Sexta-feira favorável para planejar o fim de semana com flexibilidade.'
+          'Gêmeos: Sua mente está ágil hoje; anote boas ideias antes que se percam.',
+          'Gêmeos: Conversas, trocas de mensagens e reuniões trazem pistas úteis no trabalho.',
+          'Gêmeos: Escolha uma tarefa principal por vez para não dispersar seu talento.',
+          'Gêmeos: Revise textos, números e horários antes de enviar ou confirmar.',
+          'Gêmeos: Bom dia para resolver pendências de comunicação que estavam travadas.',
+          'Gêmeos: Sua capacidade de conectar pessoas ajuda a destravar um projeto.',
+          'Gêmeos: Evite prometer prazos apertados só para agradar no momento.',
+          'Gêmeos: Um ângulo novo resolve um problema que parecia sem saída.',
+          'Gêmeos: Organize abas, notas e pendências no meio do dia para ganhar clareza.',
+          'Gêmeos: Faça perguntas diretas para economizar idas e vindas desnecessárias.',
+          'Gêmeos: Adapte o plano com rapidez se as informações mudarem no caminho.',
+          'Gêmeos: Bom momento para estudar, pesquisar ou aprender um atalho prático.',
+          'Gêmeos: Não deixe um assunto importante pela metade por falta de foco final.',
+          'Gêmeos: Clareza por escrito evita ruídos em equipes ou parcerias.',
+          'Gêmeos: Use seu senso de humor com medida para aliviar reuniões tensas.',
+          'Gêmeos: Priorize o que gera entrega concreta antes de explorar novas ideias.',
+          'Gêmeos: Uma ligação ou conversa rápida resolve o que dez mensagens não resolveram.',
+          'Gêmeos: Mantenha registro do que foi combinado em cada conversa.',
+          'Gêmeos: Bom dia para apresentar propostas de forma simples e objetiva.',
+          'Gêmeos: Evite espalhar atenção em notificações constantes durante o foco.',
+          'Gêmeos: Transforme curiosidade em ação prática com um primeiro passo pequeno.',
+          'Gêmeos: Reavalie compromissos que ocupam agenda sem gerar resultado.',
+          'Gêmeos: Sua versatilidade brilha quando há direção definida.',
+          'Gêmeos: Feche as frentes abertas mais simples antes do fim do dia.',
+          'Gêmeos: Encerre o trabalho deixando um resumo claro do que ficou pendente.',
+          'Gêmeos: Diálogo aberto e leve ajuda a aproximar pessoas hoje.',
+          'Gêmeos: Escute até o fim antes de concluir o que o outro quis dizer.',
+          'Gêmeos: Evite comentários irônicos demais em momentos de sensibilidade.',
+          'Gêmeos: Uma conversa sincera esclarece uma dúvida que rondava a relação.',
+          'Gêmeos: Compartilhe interesses e curiosidades sem monopolizar a fala.',
+          'Gêmeos: Consistência nas atitudes dá segurança a quem gosta de você.',
+          'Gêmeos: Não espalhe boatos ou informações sem checar a fonte.',
+          'Gêmeos: Bom dia para reatar contato com alguém de quem você sente falta.',
+          'Gêmeos: Mostre interesse genuíno pelo dia da pessoa que está ao seu lado.',
+          'Gêmeos: Evite mudar de assunto quando surgir uma conversa mais profunda.',
+          'Gêmeos: Humor leve ajuda a desarmar mal-entendidos pequenos.',
+          'Gêmeos: Seja claro sobre sua disponibilidade para não gerar expectativa errada.',
+          'Gêmeos: Em família, paciência e escuta reduzem ruídos de comunicação.',
+          'Gêmeos: Um elogio específico e sincero fortalece conexões no dia a dia.',
+          'Gêmeos: Não tire conclusões precipitadas a partir de uma mensagem curta.',
+          'Gêmeos: Reserve tempo de qualidade longe do celular quando estiver acompanhado.',
+          'Gêmeos: Reconheça quando precisar de um tempo para organizar suas ideias.',
+          'Gêmeos: A transparência evita joguinhos e interpretações tortas.',
+          'Gêmeos: Bom momento para combinados leves e encontros descontraídos.',
+          'Gêmeos: Aceite opiniões diferentes sem transformar tudo em debate.',
+          'Gêmeos: Cuide do tom de voz tanto quanto da escolha das palavras.',
+          'Gêmeos: Uma pergunta atenta abre espaço para conversas mais verdadeiras.',
+          'Gêmeos: Não prometa presença onde você não conseguirá estar inteiro.',
+          'Gêmeos: A proximidade cresce quando há espaço para falar e ouvir.',
+          'Gêmeos: Termine o dia com trocas boas e mente tranquila.',
+          'Gêmeos: Cuidado com compras impulsivas motivadas por curiosidade ou tédio.',
+          'Gêmeos: Leia letras miúdas, taxas e regras antes de fechar qualquer compra.',
+          'Gêmeos: Bom dia para revisar gastos pequenos que se acumulam no dia a dia.',
+          'Gêmeos: Não decida assuntos financeiros no meio de pressa ou distração.',
+          'Gêmeos: Organize vencimentos e confirme pagamentos para evitar esquecimentos.',
+          'Gêmeos: Avalie se um curso, assinatura ou ferramenta será realmente usado.',
+          'Gêmeos: Estabeleça limites claros de orçamento antes de aceitar convites.',
+          'Gêmeos: Evite misturar ideias empolgantes com gastos precipitados.',
+          'Gêmeos: Compare opções com calma antes de escolher a mais barata ou mais rápida.',
+          'Gêmeos: Bom momento para negociar condições com clareza e objetividade.',
+          'Gêmeos: Mantenha foco no que é essencial neste mês financeiro.',
+          'Gêmeos: Não entre em compromissos financeiros confusos ou mal explicados.',
+          'Gêmeos: Um controle simples diário evita sustos no fim do mês.',
+          'Gêmeos: Diga "não" a gastos que não cabem no seu planejamento atual.',
+          'Gêmeos: Revise compras online antes de finalizar o carrinho.',
+          'Gêmeos: Valorize escolhas práticas que simplificam sua rotina.',
+          'Gêmeos: Separe dinheiro de lazer do dinheiro das contas fixas.',
+          'Gêmeos: Não se deixe levar por pressão de urgência em ofertas.',
+          'Gêmeos: Clareza nas escolhas hoje evita dor de cabeça depois.',
+          'Gêmeos: Bom dia para colocar ordem em documentos e senhas financeiras.',
+          'Gêmeos: Pense no impacto daqui a um mês antes de assumir nova parcela.',
+          'Gêmeos: Escolha qualidade onde o barato costuma sair caro.',
+          'Gêmeos: Mantenha o combinado financeiro transparente com quem divide contas.',
+          'Gêmeos: Pequenas decisões conscientes hoje protegem sua tranquilidade.',
+          'Gêmeos: Encerre os assuntos financeiros do dia com objetividade.',
+          'Gêmeos: Dê pausas nas telas para descansar a mente e os olhos hoje.',
+          'Gêmeos: Excessos de estímulos e informações podem gerar cansaço mental rápido.',
+          'Gêmeos: Movimentar o corpo ajuda a tirar pensamentos do loop.',
+          'Gêmeos: Respire fundo e desacelere o ritmo quando a mente acelerar demais.',
+          'Gêmeos: Crie um ritual simples à noite para desligar dos assuntos do dia.',
+          'Gêmeos: Observe o que você está evitando sentir quando se distrai demais.',
+          'Gêmeos: Durma com horário regular para manter a clareza mental amanhã.',
+          'Gêmeos: Beba água e faça pausas para comer com calma ao longo do dia.',
+          'Gêmeos: Um tempo de silêncio ajuda a ouvir o que realmente importa.',
+          'Gêmeos: Nem todo pensamento merece virar ação ou resposta imediata.',
+          'Gêmeos: Caminhar sem fones por alguns minutos traz respiro mental.',
+          'Gêmeos: Aceite não ter todas as respostas resolvidas no mesmo dia.',
+          'Gêmeos: Cuide da qualidade do descanso tanto quanto da produtividade.',
+          'Gêmeos: Reconheça quando a sobrecarga vem do excesso de aberturas.',
+          'Gêmeos: Escolha uma atividade tranquila para encerrar a noite com leveza.',
+          'Gêmeos: Seja gentil consigo mesmo nos dias em que a atenção oscilar.',
+          'Gêmeos: Escrever algumas linhas ajuda a organizar ideias soltas.',
+          'Gêmeos: Proteja seu sono deixando preocupações fora da cama.',
+          'Gêmeos: Observe o que traz paz real ao seu cotidiano corrido.',
+          'Gêmeos: Foco também é uma forma de cuidar da própria energia.',
+          'Gêmeos: Desacelere um passo e sinta o momento presente.',
+          'Gêmeos: Valorize o descanso sem transformar lazer em obrigação.',
+          'Gêmeos: Respire com calma antes de reagir a qualquer imprevisto.',
+          'Gêmeos: A clareza cresce quando você reduz o ruído ao redor.',
+          'Gêmeos: Tenha uma noite serena e recupere o fôlego mental.'
         ]
       },
       {
@@ -1414,20 +1522,106 @@
         nome: 'Câncer',
         simbolo: '♋',
         horoscopos: [
-          'Sensibilidade aguçada hoje. Proteja sua energia de ambientes pesados ou exigentes demais.',
-          'Assuntos ligados à casa e à família ganham prioridade nesta sexta.',
-          'Confie na intuição, mas confirme os detalhes práticos antes de decidir.',
-          'Um gesto de cuidado com alguém próximo fortalece vínculos importantes.',
-          'Não guarde mágoas em silêncio; converse com calma quando estiver pronto.',
-          'Bom momento para ajustar a rotina doméstica e deixar tudo em ordem.',
-          'Evite tomar decisões financeiras movido apenas por emoção.',
-          'Memórias podem vir à tona hoje. Use o passado como aprendizado, não como peso.',
-          'No trabalho, sua atenção às pessoas cria um clima mais colaborativo.',
-          'Reserve momentos de recolhimento para recarregar as baterias.',
-          'Limites gentis são essenciais para que você não se sobrecarregue.',
-          'Um assunto familiar pendente encontra caminho para ser resolvido.',
-          'Cozinhar ou preparar algo caseiro pode ser uma forma relaxante de encerrar o dia.',
-          'Busque companhia de quem transmite segurança e acolhimento.'
+          'Câncer: Sua intuição ajuda a perceber o clima da equipe e antecipar necessidades.',
+          'Câncer: Trabalhe com calma e foco em tarefas que exigem cuidado e atenção.',
+          'Câncer: Proteja sua concentração de pedidos urgentes que não são seus.',
+          'Câncer: Bom dia para organizar rotinas e deixar o ambiente de trabalho mais acolhedor.',
+          'Câncer: Não deixe o receio de desagradar impedir uma colocação necessária.',
+          'Câncer: Avance passo a passo em projetos que pedem constância emocional e prática.',
+          'Câncer: Confirme fatos e prazos para não depender apenas de suposições.',
+          'Câncer: Seu cuidado com os detalhes faz diferença na qualidade da entrega.',
+          'Câncer: Evite absorver tensões alheias como se fossem sua responsabilidade.',
+          'Câncer: Bom momento para resolver pendências práticas que você vinha adiando.',
+          'Câncer: Defina limites claros entre horário de trabalho e vida pessoal hoje.',
+          'Câncer: Uma conversa tranquila com a liderança ajuda a alinhar expectativas.',
+          'Câncer: Não tome críticas profissionais como ataque pessoal.',
+          'Câncer: Organize suas prioridades do dia em ordem de importância real.',
+          'Câncer: Sua sensibilidade facilita lidar com clientes ou colegas com tato.',
+          'Câncer: Foque no que está ao seu alcance e solte o que foge do controle.',
+          'Câncer: Pausas curtas evitam que o cansaço vire desgaste emocional.',
+          'Câncer: Bom dia para concluir etapas iniciadas e limpar a lista de pendências.',
+          'Câncer: Peça apoio quando precisar dividir uma carga pesada.',
+          'Câncer: Mantenha postura firme e gentil ao defender seus limites.',
+          'Câncer: Clareza nos combinados traz segurança para trabalhar melhor.',
+          'Câncer: Não adie decisões importantes por insegurança momentânea.',
+          'Câncer: Valorize o esforço silencioso que sustenta bons resultados.',
+          'Câncer: Encerre o expediente sem levar preocupações extras para casa.',
+          'Câncer: O dia rende mais quando há equilíbrio entre cuidado e foco.',
+          'Câncer: Cuidado, escuta e acolhimento marcam seus vínculos hoje.',
+          'Câncer: Expresse o que você precisa com clareza, sem esperar que adivinhem.',
+          'Câncer: Evite guardar mágoas em silêncio até transbordar depois.',
+          'Câncer: Assuntos de casa e família pedem atenção carinhosa e prática.',
+          'Câncer: No afeto, segurança emocional e reciprocidade fazem toda a diferença.',
+          'Câncer: Não se anule apenas para manter a paz aparente ao redor.',
+          'Câncer: Uma conversa serena resolve um ponto sensível sem drama.',
+          'Câncer: Ofereça colo a quem precisa, mas preserve sua própria energia.',
+          'Câncer: Evite tirar conclusões por insegurança ou suposição.',
+          'Câncer: Pequenos gestos de carinho fortalecem relações no dia a dia.',
+          'Câncer: Estabeleça limites gentis quando alguém exigir demais de você.',
+          'Câncer: Bom momento para cultivar proximidade com quem transmite confiança.',
+          'Câncer: Não leve tudo para o lado emocional quando o assunto é só prático.',
+          'Câncer: A sinceridade com ternura aproxima mais que cobranças veladas.',
+          'Câncer: Reserve tempo para estar perto de quem faz bem à sua alma.',
+          'Câncer: Escute o outro sem tentar resolver tudo na marra.',
+          'Câncer: Aceite ajuda quando estiver cansado de cuidar de todo mundo.',
+          'Câncer: A confiança se fortalece com atitudes coerentes e honestas.',
+          'Câncer: Evite cobrar respostas imediatas de quem precisa de tempo.',
+          'Câncer: Um gesto simples em casa traz aconchego para todos.',
+          'Câncer: Fale sobre seus sentimentos de forma direta e respeitosa.',
+          'Câncer: Proteja sua intimidade e escolha bem com quem se abre hoje.',
+          'Câncer: O diálogo calmo evita que mal-entendidos criem distância.',
+          'Câncer: Valorize quem retribui seu cuidado com respeito real.',
+          'Câncer: Feche a noite em clima de afeto e tranquilidade.',
+          'Câncer: Evite gastos por impulso emocional ou para aliviar tristeza e estresse.',
+          'Câncer: Bom dia para organizar contas da casa e revisar metas do mês.',
+          'Câncer: Avalie com calma antes de assumir despesas em nome de outros.',
+          'Câncer: Manter reserva financeira fortalece sua sensação de segurança.',
+          'Câncer: Compare preços e necessidades reais antes de comprar.',
+          'Câncer: Dizer "não" a gastos desnecessários hoje protege seu futuro.',
+          'Câncer: Organize recibos, boletos e compromissos financeiros com clareza.',
+          'Câncer: Não se sinta culpado por priorizar estabilidade no orçamento.',
+          'Câncer: Converse com transparência sobre dinheiro com quem divide despesas.',
+          'Câncer: Adie compras maiores se estiver se sentindo inseguro ou pressionado.',
+          'Câncer: Pequenos cortes em excessos trazem alívio real no orçamento.',
+          'Câncer: Escolha o que é útil e duradouro para a rotina e o lar.',
+          'Câncer: Evite decisões financeiras quando as emoções estiverem à flor da pele.',
+          'Câncer: Estabeleça limites claros sobre empréstimos ou favores financeiros.',
+          'Câncer: Acompanhe entradas e saídas para ter visão limpa da sua realidade.',
+          'Câncer: Não use dinheiro para compensar carência ou falta de tempo.',
+          'Câncer: Planeje com antecedência os gastos previstos para as próximas semanas.',
+          'Câncer: Valorize escolhas simples que cabem com folga no seu bolso.',
+          'Câncer: Tenha critério antes de aceitar compromissos de longo prazo.',
+          'Câncer: Clareza financeira reduz ansiedade e traz paz cotidiana.',
+          'Câncer: Bom dia para revisar assinaturas e serviços pouco utilizados.',
+          'Câncer: Confie na sua razão na hora de fazer contas e comparar opções.',
+          'Câncer: Proteja sua tranquilidade mantendo as contas em dia.',
+          'Câncer: Uma decisão prudente hoje evita aperto mais adiante.',
+          'Câncer: Encerre o dia com sensação de ordem e segurança prática.',
+          'Câncer: Proteja sua sensibilidade de ambientes pesados ou barulhentos demais.',
+          'Câncer: Cuide do sono e do descanso como prioridade real hoje.',
+          'Câncer: Um banho morno, chá ou momento calmo ajuda a acalmar o sistema nervoso.',
+          'Câncer: Observe o que o seu corpo sente antes de ignorar o cansaço.',
+          'Câncer: Não carregue o humor ou a dor de outras pessoas como seus.',
+          'Câncer: Alimentação leve e hidratação ajudam a manter o equilíbrio físico.',
+          'Câncer: Dedique um tempo a sós para recarregar sua energia emocional.',
+          'Câncer: Acolha suas emoções sem se deixar arrastar por elas.',
+          'Câncer: Um passeio tranquilo ou contato com a natureza renova o fôlego.',
+          'Câncer: Reduza telas à noite para dormir com mais serenidade.',
+          'Câncer: Reconheça o quanto você já superou com sensibilidade e força.',
+          'Câncer: Permita-se dizer "não" sem precisar dar longas explicações.',
+          'Câncer: Respire fundo e traga a atenção de volta para o agora.',
+          'Câncer: Cuide da sua paz interior com a mesma dedicação que cuida dos outros.',
+          'Câncer: Evite remoer conversas passadas que já não podem ser mudadas.',
+          'Câncer: Escolha um ritmo mais suave onde a rotina estiver pesada.',
+          'Câncer: Escrever sobre o que você sente ajuda a clarear pensamentos.',
+          'Câncer: Valorize momentos de silêncio e recolhimento sem culpa.',
+          'Câncer: Seja gentil consigo mesmo quando errar ou precisar recomeçar.',
+          'Câncer: O descanso verdadeiro começa quando você solta a autocobrança.',
+          'Câncer: Honre seus limites emocionais ao longo de todo o dia.',
+          'Câncer: Busque conforto simples que traga paz de verdade.',
+          'Câncer: Deixe ir aquilo que só pesa e não nutre mais.',
+          'Câncer: Respire com calma e confie no seu tempo de recuperação.',
+          'Câncer: Durma em paz e renove suas forças para amanhã.'
         ]
       },
       {
@@ -1435,20 +1629,106 @@
         nome: 'Leão',
         simbolo: '♌',
         horoscopos: [
-          'Presença forte e entusiasmo marcam o seu dia. Use isso para inspirar, não para impor.',
-          'Bom momento para apresentar ideias, liderar reuniões ou mostrar seu trabalho.',
-          'Ouça críticas construtivas sem levá-las para o lado pessoal.',
-          'Dia favorável para atividades criativas, culturais ou de expressão pessoal.',
-          'Divida os méritos com quem ajudou; generosidade fortalece sua posição.',
-          'Evite gastos por impulso para impressionar os outros.',
-          'No amor ou nas amizades, demonstre afeto com clareza e atenção real.',
-          'Mantenha a disciplina mesmo quando o ritmo do dia parecer lento.',
-          'Uma oportunidade de visibilidade surge de forma natural.',
-          'Cuide da postura e do descanso para evitar tensão nos ombros e costas.',
-          'Equilibre o desejo de estar em evidência com momentos de escuta.',
-          'Bom dia para retomar um hobby que você deixou de lado.',
-          'Decisões tomadas com firmeza e serenidade trazem melhores resultados hoje.',
-          'Termine a sexta celebrando o que já foi construído até aqui.'
+          'Leão: Sua presença e confiança ganham espaço hoje; use isso para inspirar.',
+          'Leão: Bom momento para apresentar ideias, liderar reuniões ou defender projetos.',
+          'Leão: Ouça opiniões diferentes sem enxergar divergência como falta de respeito.',
+          'Leão: Foque em entregas consistentes que sustentem sua credibilidade no longo prazo.',
+          'Leão: Divida os méritos com quem ajudou a construir o resultado.',
+          'Leão: Evite assumir compromissos apenas para aparecer; escolha o que importa.',
+          'Leão: Uma postura firme e serena resolve impasses com mais força que imposição.',
+          'Leão: Organize prioridades para não gastar energia em detalhes menores.',
+          'Leão: Bom dia para tomar a iniciativa em uma proposta criativa ou estratégica.',
+          'Leão: Mantenha o ritmo mesmo quando a resposta dos outros demorar a chegar.',
+          'Leão: Revise prazos e detalhes antes de apresentar seu trabalho final.',
+          'Leão: Sua generosidade profissional fortalece parcerias e abre portas.',
+          'Leão: Não deixe o orgulho impedir você de pedir ajuda ou ajustar um erro.',
+          'Leão: Foque no que gera impacto real em vez de apenas fazer barulho.',
+          'Leão: Um diálogo direto alinha expectativas com clareza e respeito.',
+          'Leão: Aproveite a clareza da manhã para resolver tarefas mais exigentes.',
+          'Leão: Evite decisões impulsivas quando estiver buscando aprovação rápida.',
+          'Leão: Liderança madura inclui saber escutar antes de decidir.',
+          'Leão: Bom momento para retomar um projeto que pede ousadia e organização.',
+          'Leão: Mantenha o foco no objetivo principal mesmo com distrações ao redor.',
+          'Leão: Reconhecimento sólido vem da soma de competência e constância.',
+          'Leão: Deixe o trabalho falar por si com clareza e simplicidade.',
+          'Leão: Ajuste a rota com inteligência se perceber caminho mais eficiente.',
+          'Leão: Feche o dia reconhecendo suas conquistas sem exageros.',
+          'Leão: O dia favorece atitude confiante com pés bem firmes.',
+          'Leão: Demonstre afeto com calor, clareza e atenção verdadeira hoje.',
+          'Leão: Dê espaço para o outro brilhar e falar sem disputar o centro.',
+          'Leão: Evite levar para o lado pessoal um comentário feito sem intenção.',
+          'Leão: Uma conversa honesta aproxima quando há vontade de ouvir de verdade.',
+          'Leão: No amor, gestos de lealdade e presença aquecem a relação.',
+          'Leão: Não transforme uma conversa simples em disputa de razão.',
+          'Leão: Elogie com sinceridade quem soma na sua rotina e nas suas escolhas.',
+          'Leão: Evite cobrar atenção constante quando alguém estiver focado ou cansado.',
+          'Leão: A humildade abre espaço para conexões mais maduras e profundas.',
+          'Leão: Combine planos com leveza e escute o que agrada a outra pessoa.',
+          'Leão: Reconheça quando errar o tom; pedir desculpas com franqueza engrandece.',
+          'Leão: Em família, paciência e afeto reduzem tensões antigas.',
+          'Leão: Cultive amizades onde haja troca mútua, não só aplauso.',
+          'Leão: Seja claro sobre suas necessidades afetivas sem fazer joguinhos.',
+          'Leão: Bom dia para um encontro alegre, criativo ou descontraído.',
+          'Leão: Não guarde mágoas sob um sorriso; converse com abertura.',
+          'Leão: Respeite o jeito de ser do outro mesmo quando for diferente do seu.',
+          'Leão: Um gesto generoso sem esperar retorno deixa o dia mais leve.',
+          'Leão: Escute com atenção quem está compartilhando algo importante.',
+          'Leão: Evite promessas grandes que você não poderá cumprir depois.',
+          'Leão: A confiança cresce quando há coerência entre fala e atitude.',
+          'Leão: Traga calor humano para conversas que estavam frias ou formais.',
+          'Leão: Aceite o carinho oferecido sem desconfiança nem resistência.',
+          'Leão: Bom momento para fortalecer vínculos com presença real.',
+          'Leão: Termine a noite com boas trocas e coração tranquilo.',
+          'Leão: Evite gastos por impulso para impressionar ou acompanhar o ritmo alheio.',
+          'Leão: Bom dia para revisar seu orçamento e alinhar prioridades financeiras.',
+          'Leão: Avalie o custo real de uma compra antes de passar o cartão.',
+          'Leão: Mantenha limites claros sobre o que cabe no mês sem aperto.',
+          'Leão: Não tome decisões financeiras apenas por empolgação momentânea.',
+          'Leão: Compare opções com calma e negocie com segurança.',
+          'Leão: Organize contas a pagar para evitar juros ou esquecimentos.',
+          'Leão: Valorize escolhas duráveis em vez de compras passageiras.',
+          'Leão: Diga "não" com tranquilidade a convites ou gastos fora da meta.',
+          'Leão: Revise assinaturas e despesas recorrentes que não agregam mais.',
+          'Leão: Não empreste dinheiro sem combinar prazos e condições com clareza.',
+          'Leão: Planejamento financeiro traz liberdade real para suas escolhas.',
+          'Leão: Evite confundir autoestima com consumo imediato.',
+          'Leão: Bom momento para organizar metas de economia para o próximo período.',
+          'Leão: Leia bem as condições antes de fechar qualquer acordo ou contrato.',
+          'Leão: Tenha critério ao investir em projetos, lazer ou novidades.',
+          'Leão: Pequenas economias hoje fortalecem sua tranquilidade à frente.',
+          'Leão: Não adie o controle financeiro por achar que dá tempo depois.',
+          'Leão: Escolha o que faz sentido para você, não para plateia.',
+          'Leão: Clareza nas contas evita tensões desnecessárias no dia a dia.',
+          'Leão: Bom dia para conferir extratos, faturas e vencimentos.',
+          'Leão: Foque no que é essencial e deixe o supérfluo para outro momento.',
+          'Leão: Decisões financeiras calmas rendem resultados melhores.',
+          'Leão: Feche o dia com visão honesta e organizada do seu bolso.',
+          'Leão: Segurança e liberdade caminham juntas quando há equilíbrio.',
+          'Leão: Cuide da postura, do pescoço e das costas durante horas de atividade.',
+          'Leão: Descanse sem sentir que precisa estar sempre produzindo ou brilhando.',
+          'Leão: Um tempo longe das telas ajuda a acalmar a mente no fim do dia.',
+          'Leão: Movimente o corpo com prazer para soltar tensões acumuladas.',
+          'Leão: Ouça os sinais de cansaço antes de chegar ao esgotamento.',
+          'Leão: Observe o que nutre sua confiança verdadeira e o que é só vaidade.',
+          'Leão: Mantenha hidratação e refeições equilibradas ao longo do dia.',
+          'Leão: Reserve um momento para um hobby criativo sem pressão de resultado.',
+          'Leão: Respire fundo e solte a necessidade de agradar a todos.',
+          'Leão: Durma com calma para restaurar energia física e mental.',
+          'Leão: Reconheça seu valor mesmo nos dias mais discretos e tranquilos.',
+          'Leão: Um passeio ao ar livre ajuda a arejar os pensamentos.',
+          'Leão: Não se cobre perfeição absoluta em tudo o que faz hoje.',
+          'Leão: Pratique escuta interna para perceber o que pede pausa agora.',
+          'Leão: Evite levar preocupações para a hora de dormir.',
+          'Leão: Seja gentil consigo mesmo quando o ritmo do dia não sair como planejado.',
+          'Leão: Um alongamento simples alivia a tensão acumulada no corpo.',
+          'Leão: Valorize a paz de estar bem consigo mesmo sem plateia.',
+          'Leão: Escolha um hábito simples de autocuidado para manter hoje.',
+          'Leão: Reflita sobre o que realmente importa nesta etapa da sua vida.',
+          'Leão: Permita-se desacelerar sem culpa.',
+          'Leão: A verdadeira força também sabe parar e descansar.',
+          'Leão: Respire devagar e recupere o centro.',
+          'Leão: Deixe para trás o que não soma à sua paz.',
+          'Leão: Descanse bem e siga com serenidade e presença.'
         ]
       },
       {
@@ -1456,20 +1736,106 @@
         nome: 'Virgem',
         simbolo: '♍',
         horoscopos: [
-          'Organização e senso prático tornam o dia produtivo. Foque no que funciona.',
-          'Excelente momento para revisar planilhas, agendas, listas e compromissos.',
-          'Evite cobrar perfeição absoluta de si mesmo ou dos outros hoje.',
-          'Pequenos ajustes na rotina trazem grande ganho de eficiência.',
-          'Cuide do estômago e da hidratação ao longo de um dia corrido.',
-          'Um detalhe que ninguém notou faz diferença positiva no seu trabalho.',
-          'Não gaste energia tentando consertar o que não está sob seu controle.',
-          'Conversas objetivas evitam desgaste desnecessário hoje.',
-          'Bom dia para organizar documentos, e-mails ou arquivos digitais.',
-          'Permita-se pausas curtas sem sentir que está perdendo tempo.',
-          'Ajuda prática a alguém próximo será muito bem-vinda nesta sexta.',
-          'Avalie custos e benefícios antes de assumir um novo compromisso.',
-          'Clareza mental chega quando você reduz distrações.',
-          'Encerre a semana deixando o básico encaminhado para segunda-feira.'
+          'Virgem: Organização e atenção aos detalhes tornam seu dia muito produtivo.',
+          'Virgem: Bom momento para revisar planilhas, agendas, listas e pendências.',
+          'Virgem: Priorize o que move o projeto adiante em vez de polir detalhes mínimos.',
+          'Virgem: Um método simples melhora sua eficiência sem exigir horas extras.',
+          'Virgem: Evite refazer o trabalho de outros quando não for necessário.',
+          'Virgem: Clareza nas instruções evita retrabalho no meio do caminho.',
+          'Virgem: Bom dia para organizar documentos, arquivos e e-mails acumulados.',
+          'Virgem: Não deixe a busca por perfeição atrasar uma entrega importante.',
+          'Virgem: Foque em uma tarefa por vez para manter precisão e calma.',
+          'Virgem: Sua capacidade analítica ajuda a identificar gargalos com facilidade.',
+          'Virgem: Estabeleça prazos realistas antes de aceitar novas demandas.',
+          'Virgem: Um ajuste pequeno na rotina poupa tempo durante toda a semana.',
+          'Virgem: Comunique o andamento das tarefas com objetividade.',
+          'Virgem: Evite assumir obrigações extras só por achar que ninguém fará tão bem.',
+          'Virgem: Bom dia para testar um checklist ou sistema mais prático.',
+          'Virgem: Mantenha o foco no que está sob seu controle direto.',
+          'Virgem: Revise números e datas com calma antes de fechar o dia.',
+          'Virgem: Pequenas melhorias contínuas geram resultados sólidos hoje.',
+          'Virgem: Não deixe que um imprevisto menor tire seu foco do principal.',
+          'Virgem: Compartilhe soluções práticas de forma clara e colaborativa.',
+          'Virgem: Faça pausas curtas para manter a atenção afiada até o fim.',
+          'Virgem: Encerre tarefas pendentes simples para aliviar a mente.',
+          'Virgem: Confie no seu preparo sem ficar revendo tudo indefinidamente.',
+          'Virgem: Organize o ponto de partida de segunda-feira antes de desligar.',
+          'Virgem: O dia rende bem quando você alia critério e praticidade.',
+          'Virgem: Demonstre cuidado por meio de atitudes práticas e palavras gentis.',
+          'Virgem: Evite corrigir ou apontar falhas o tempo todo nas conversas hoje.',
+          'Virgem: Escute sem julgar e acolha o jeito do outro fazer as coisas.',
+          'Virgem: Pequenos gestos de atenção mostram afeto sem precisar de exagero.',
+          'Virgem: Fale do que precisa com clareza, sem cobrar perfeição alheia.',
+          'Virgem: Não transforme uma observação prática em crítica dura.',
+          'Virgem: Reserve tempo de qualidade sem ficar pensando nas pendências da casa.',
+          'Virgem: Aceite ajuda mesmo quando achar que daria conta sozinho.',
+          'Virgem: Em família, paciência e leveza evitam desgastes por rotina.',
+          'Virgem: Seja franco sobre seus limites antes que o cansaço vire impaciência.',
+          'Virgem: Valorize quem está presente com lealdade no dia a dia.',
+          'Virgem: Evite analisar demais cada palavra dita em uma conversa simples.',
+          'Virgem: Um diálogo calmo resolve dúvidas antes que virem desentendimento.',
+          'Virgem: Mostre apreço por quem ajuda você na prática.',
+          'Virgem: Deixe espaço para o outro errar e aprender sem cobrança excessiva.',
+          'Virgem: Combine expectativas com antecedência para evitar confusão.',
+          'Virgem: A gentileza torna o diálogo mais aberto e seguro.',
+          'Virgem: Não carregue sozinho o peso de organizar tudo para todos.',
+          'Virgem: Reconheça o esforço das pessoas próximas, mesmo quando imperfeito.',
+          'Virgem: Uma conversa leve ajuda a tirar a tensão da semana.',
+          'Virgem: Confie mais no vínculo e menos no controle de cada detalhe.',
+          'Virgem: Seja claro ao pedir o que você precisa para ficar bem.',
+          'Virgem: O afeto cresce quando há espaço para imperfeição e acolhimento.',
+          'Virgem: Evite guardar frustrações pequenas até virarem mágoa.',
+          'Virgem: Encerre o dia em harmonia com quem caminha ao seu lado.',
+          'Virgem: Bom dia para conferir contas, planejar gastos e cortar excessos.',
+          'Virgem: Compare custo e benefício com calma antes de fazer qualquer compra.',
+          'Virgem: Evite gastar para compensar cansaço ou sobrecarga mental.',
+          'Virgem: Organize recibos, vencimentos e compromissos financeiros da semana.',
+          'Virgem: Diga "não" a despesas que não cabem no seu planejamento atual.',
+          'Virgem: Pequenas economias no dia a dia fazem diferença real no mês.',
+          'Virgem: Não adie o controle do orçamento por achar que está tudo sob controle.',
+          'Virgem: Leia condições e valores com atenção antes de assinar qualquer coisa.',
+          'Virgem: Priorize utilidade e durabilidade nas escolhas de compra.',
+          'Virgem: Estabeleça limites claros sobre o que você pode assumir financeiramente.',
+          'Virgem: Revise assinaturas, taxas e serviços que não trazem retorno real.',
+          'Virgem: Mantenha clareza nas contas compartilhadas para evitar atritos.',
+          'Virgem: Não se deixe levar por ofertas apressadas sem verificar a necessidade.',
+          'Virgem: Planeje gastos futuros com antecedência e serenidade.',
+          'Virgem: Um orçamento simples e honesto traz tranquilidade diária.',
+          'Virgem: Evite decisões financeiras quando estiver exausto ou irritado.',
+          'Virgem: Valorize o que você já economizou ou conquistou com critério.',
+          'Virgem: Tenha clareza sobre o valor do seu tempo e do seu trabalho.',
+          'Virgem: Não compre por impulso só porque há desconto ou promoção.',
+          'Virgem: Acompanhe entradas e saídas para manter visão precisa.',
+          'Virgem: Bom dia para colocar ordem em pastas e arquivos financeiros.',
+          'Virgem: Escolha o que simplifica a rotina sem pesar no bolso.',
+          'Virgem: Prudência hoje evita aperto no fim do mês.',
+          'Virgem: Feche as contas do dia com calma e objetividade.',
+          'Virgem: Equilíbrio financeiro vem da constância, não da rigidez extrema.',
+          'Virgem: Cuide da alimentação, da hidratação e do ritmo das refeições hoje.',
+          'Virgem: Descanse a mente sem ficar revisando mentalmente as tarefas.',
+          'Virgem: Observe onde a autocobrança está tirando sua paz sem necessidade.',
+          'Virgem: Pausas curtas durante o dia ajudam a manter a saúde mental.',
+          'Virgem: Evite sobrecarregar a agenda além do que o corpo aguenta.',
+          'Virgem: Um alongamento leve ou caminhada ajuda a soltar tensões físicas.',
+          'Virgem: Durma cedo para recuperar energia e clareza para o próximo dia.',
+          'Virgem: Aceite que "bom o bastante" muitas vezes é suficiente e saudável.',
+          'Virgem: Reduza estímulos e telas à noite para dormir com tranquilidade.',
+          'Virgem: Cuide do estômago e evite comer correndo no meio da pressa.',
+          'Virgem: Reconheça o quanto você já faz bem todos os dias.',
+          'Virgem: Solte a necessidade de controlar tudo o que acontece ao redor.',
+          'Virgem: Um momento de silêncio ajuda a acalmar a mente analítica.',
+          'Virgem: Permita-se lazer simples sem sentir culpa por não estar produzindo.',
+          'Virgem: Escute os sinais do corpo antes que virem cansaço intenso.',
+          'Virgem: Seja gentil consigo mesmo quando algo sair fora do plano.',
+          'Virgem: Respire fundo e solte a tensão dos ombros e da mandíbula.',
+          'Virgem: Escolha um hábito de cuidado diário para manter sem rigidez.',
+          'Virgem: Não carregue preocupações futuras para dentro da hora de dormir.',
+          'Virgem: A paz mental também pede permissão para desacelerar.',
+          'Virgem: Reflita sobre o que merece sua energia e o que pode esperar.',
+          'Virgem: Honre seus limites físicos e emocionais com respeito.',
+          'Virgem: Desligue-se das obrigações no fim do dia para renovar o fôlego.',
+          'Virgem: Respire com calma e acolha o momento presente.',
+          'Virgem: Tenha uma noite reparadora e acorde com leveza.'
         ]
       },
       {
@@ -1477,20 +1843,106 @@
         nome: 'Libra',
         simbolo: '♎',
         horoscopos: [
-          'Busca por equilíbrio e harmonia guia suas escolhas nesta sexta-feira.',
-          'Bom dia para acordos, negociações e conversas que exigem diplomacia.',
-          'Não adie uma decisão indefinidamente para agradar a todos.',
-          'Estética, música e bons encontros deixam o dia mais agradável.',
-          'Em parcerias, diga o que você precisa com honestidade e respeito.',
-          'Evite ficar em cima do muro diante de uma escolha simples.',
-          'Um clima de cooperação facilita resolver pendências em grupo.',
-          'Reserve tempo para o que traz paz e beleza ao seu cotidiano.',
-          'Bom momento para reconciliar diferenças com diálogo sereno.',
-          'Mantenha o orçamento sob controle mesmo em convites de fim de semana.',
-          'Sua visão equilibrada ajuda a mediar um impasse entre outras pessoas.',
-          'Não abra mão do seu bem-estar apenas para manter a paz aparente.',
-          'Parcerias criativas ou profissionais ganham tração hoje.',
-          'Sexta-feira leve para aproveitar boa companhia sem excessos.'
+          'Libra: Diplomacia e senso de justiça ajudam a destravar conversas no trabalho.',
+          'Libra: Bom dia para acordos, negociações e alinhamentos em equipe.',
+          'Libra: Tome uma decisão clara em vez de adiar só para agradar a todos.',
+          'Libra: Sua visão equilibrada facilita encontrar meio-termo em impasses.',
+          'Libra: Organize prioridades para não perder tempo indeciso entre opções.',
+          'Libra: Parcerias rendem mais quando os papéis de cada um ficam claros.',
+          'Libra: Bom momento para apresentar propostas com elegância e objetividade.',
+          'Libra: Não deixe de defender o seu ponto de vista por receio de atrito.',
+          'Libra: Um ambiente organizado e agradável favorece seu foco hoje.',
+          'Libra: Escute diferentes lados antes de fechar uma opinião no trabalho.',
+          'Libra: Evite assumir compromissos demais só para não dizer "não".',
+          'Libra: Revise prazos e combinados para manter o ritmo sem correria.',
+          'Libra: Cooperação genuína acelera entregas mais do que disputa.',
+          'Libra: Escolha a opção mais viável e siga em frente com confiança.',
+          'Libra: Bom dia para resolver pendências que exigem tato e boa comunicação.',
+          'Libra: Mantenha o foco no resultado prático mesmo durante longas conversas.',
+          'Libra: Não espere o cenário perfeito para tomar uma decisão necessária.',
+          'Libra: Sua escuta atenta ajuda colegas a organizarem ideias.',
+          'Libra: Defina limites claros sobre o que você pode entregar hoje.',
+          'Libra: Um passo decidido agora evita indecisão prolongada mais tarde.',
+          'Libra: Valorize rotinas que tragam ordem sem rigidez excessiva.',
+          'Libra: Confirme o que ficou acordado ao fim de cada reunião.',
+          'Libra: O dia favorece trocas construtivas e decisões maduras.',
+          'Libra: Feche as frentes abertas mais simples antes do fim do expediente.',
+          'Libra: Termine o dia com sensação de equilíbrio e dever cumprido.',
+          'Libra: Harmonia e diálogo aberto fortalecem suas relações hoje.',
+          'Libra: Fale o que você sente com honestidade, sem mascarar por educação.',
+          'Libra: Evite ceder demais só para evitar uma conversa desconfortável.',
+          'Libra: No afeto, reciprocidade e escuta atenta criam conexão real.',
+          'Libra: Um gesto gentil e atencioso melhora o clima da relação hoje.',
+          'Libra: Não guarde insatisfação em silêncio até perder a leveza.',
+          'Libra: Bom momento para conversar com calma sobre o que precisa de ajuste.',
+          'Libra: Respeite o espaço e o ritmo de quem está próximo.',
+          'Libra: Evite ficar em cima do muro quando o outro precisa de clareza sua.',
+          'Libra: Uma saída leve ou conversa agradável renova o vínculo com amigos.',
+          'Libra: Reconheça sua parte quando houver mal-entendido na conversa.',
+          'Libra: Em família, mediação serena ajuda a manter o clima tranquilo.',
+          'Libra: Seja claro sobre seus limites sem perder a gentileza.',
+          'Libra: Não assuma sozinho a responsabilidade pelo humor de todo mundo.',
+          'Libra: Bom dia para aproximar quem estava distante por falta de tempo.',
+          'Libra: Ouça o outro com atenção antes de apresentar sua solução.',
+          'Libra: A sinceridade com respeito constrói confiança duradoura.',
+          'Libra: Evite comparações que geram cobrança desnecessária na relação.',
+          'Libra: Um elogio sincero e específico aquece qualquer encontro.',
+          'Libra: Mantenha o diálogo franco sobre planos e combinados do dia.',
+          'Libra: A paz verdadeira respeita as necessidades dos dois lados.',
+          'Libra: Não adie uma conversa importante por medo de desagradar.',
+          'Libra: Valorize relações onde há troca justa e leveza.',
+          'Libra: Traga serenidade para momentos de tensão ao redor.',
+          'Libra: Feche a noite em clima de afeto e boa convivência.',
+          'Libra: Mantenha o orçamento sob controle mesmo diante de convites ou novidades.',
+          'Libra: Evite compras por impulso motivadas por estética ou pressão social.',
+          'Libra: Bom dia para revisar gastos e alinhar prioridades financeiras.',
+          'Libra: Avalie bem antes de dividir ou assumir contas de outras pessoas.',
+          'Libra: Defina um limite claro antes de sair ou abrir compras online.',
+          'Libra: Não gaste além da conta apenas para manter aparência ou agrado.',
+          'Libra: Compare opções com calma e escolha o que faz sentido de verdade.',
+          'Libra: Organize contas a pagar e vencimentos para evitar atrasos.',
+          'Libra: Diga "não" com tranquilidade a gastos que fogem do seu plano.',
+          'Libra: Converse com transparência sobre dinheiro em parcerias.',
+          'Libra: Revise assinaturas e pequenos gastos que somam no fim do mês.',
+          'Libra: Priorize o que traz estabilidade real em vez de prazer imediato.',
+          'Libra: Não tome decisões financeiras na dúvida ou sob pressa.',
+          'Libra: Planeje os gastos do fim de semana com antecedência.',
+          'Libra: Um controle financeiro simples traz paz mental no dia a dia.',
+          'Libra: Valorize escolhas equilibradas que cabem bem no seu orçamento.',
+          'Libra: Evite emprestar dinheiro sem combinar regras claras antes.',
+          'Libra: Tenha critério ao aceitar compromissos de médio ou longo prazo.',
+          'Libra: Clareza sobre seus limites protege seu bolso e sua tranquilidade.',
+          'Libra: Bom dia para colocar ordem em documentos e comprovantes.',
+          'Libra: Foque no que é essencial agora e adie o que pode esperar.',
+          'Libra: Decisões financeiras serenas evitam arrependimento depois.',
+          'Libra: Mantenha o combinado financeiro claro com quem divide despesas.',
+          'Libra: Feche as contas do dia com sensação de ordem.',
+          'Libra: Equilíbrio financeiro sustenta liberdade e sossego.',
+          'Libra: Busque momentos de beleza, calma e respiro ao longo do dia.',
+          'Libra: Evite esgotar sua energia tentando manter tudo agradável para todos.',
+          'Libra: Durma o suficiente para manter o equilíbrio emocional e mental.',
+          'Libra: Um passeio tranquilo, música calma ou contato com a natureza renovam.',
+          'Libra: Observe quando a indecisão está drenando mais energia que a escolha.',
+          'Libra: Mantenha refeições regulares e boa hidratação durante o dia.',
+          'Libra: Reduza telas à noite para descansar a mente com mais facilidade.',
+          'Libra: Reserve um tempo para você sem precisar atender pedidos externos.',
+          'Libra: Respire fundo e solte tensões acumuladas nos ombros e no peito.',
+          'Libra: Aceite não agradar a todas as pessoas o tempo todo.',
+          'Libra: Cuide da sua paz interior com a mesma atenção que dá aos outros.',
+          'Libra: Um alongamento suave ajuda a soltar o corpo no fim do dia.',
+          'Libra: Escute o que você sente antes de responder ao que pedem de você.',
+          'Libra: Permita-se pausas leves sem culpa durante a rotina corrida.',
+          'Libra: Evite levar preocupações de trabalho para a hora de descansar.',
+          'Libra: Seja gentil consigo mesmo quando precisar ajustar uma escolha.',
+          'Libra: Um pouco de silêncio ajuda a clarear pensamentos dispersos.',
+          'Libra: Escolha um hábito simples de bem-estar para manter hoje.',
+          'Libra: Reconheça o valor de estar em paz consigo mesmo.',
+          'Libra: Desacelere o ritmo quando sentir o corpo pedir descanso.',
+          'Libra: Honre seus limites sem culpa nem excesso de explicação.',
+          'Libra: Deixe ir aquilo que tira seu equilíbrio sem oferecer troca justa.',
+          'Libra: Respire devagar e reconecte-se com o presente.',
+          'Libra: A serenidade cresce quando você prioriza o essencial.',
+          'Libra: Tenha uma noite calma e recupere o equilíbrio.'
         ]
       },
       {
@@ -1498,20 +1950,106 @@
         nome: 'Escorpião',
         simbolo: '♏',
         horoscopos: [
-          'Foco intenso e percepção aguçada ajudam você a enxergar o que está nas entrelinhas.',
-          'Bom dia para investigar a fundo, resolver pendências complexas e encerrar etapas.',
-          'Evite o controle excessivo sobre situações que precisam fluir naturalmente.',
-          'Conversas profundas ganham força quando há confiança mútua.',
-          'Guarde seus planos principais até que estejam bem estruturados.',
-          'Um desapego simples abre espaço para algo mais saudável.',
-          'Não deixe o ciúme ou a desconfiança criar problemas onde não existem.',
-          'Dia favorável para reorganizar finanças compartilhadas ou dívidas.',
-          'Canalize tensões acumuladas em exercício físico ou trabalho focado.',
-          'Sua determinação chama atenção positiva de quem observa seus resultados.',
-          'Escolha bem com quem dividir seus pensamentos mais íntimos hoje.',
-          'Verdades ditas com calma têm mais impacto que confrontos duros.',
-          'Bom momento para fechar um ciclo e virar a página com maturidade.',
-          'Busque um fim de noite tranquilo para restaurar sua energia.'
+          'Escorpião: Foco profundo e percepção aguçada ajudam a resolver questões complexas.',
+          'Escorpião: Bom dia para investigar a fundo, organizar dados e fechar etapas.',
+          'Escorpião: Guarde planos estratégicos até que estejam bem maduros e estruturados.',
+          'Escorpião: Evite tentar controlar cada detalhe que foge da sua alçada.',
+          'Escorpião: Uma postura firme e discreta costuma render mais que alarde hoje.',
+          'Escorpião: Avance com determinação em tarefas que exigem concentração real.',
+          'Escorpião: Não deixe desconfiança atrapalhar uma parceria que funciona na prática.',
+          'Escorpião: Bom momento para encerrar um ciclo ou pendência antiga no trabalho.',
+          'Escorpião: Fale com clareza e objetividade quando precisar apontar um risco.',
+          'Escorpião: Priorize o que é essencial e corte distrações que drenam foco.',
+          'Escorpião: Sua capacidade de enxergar nas entrelinhas ajuda a evitar armadilhas.',
+          'Escorpião: Não reaja no impulso a provocações ou comentários ambíguos.',
+          'Escorpião: Organize informações importantes antes de tomar decisões maiores.',
+          'Escorpião: Trabalhe em silêncio no que pede construção cuidadosa.',
+          'Escorpião: Seja direto sobre prazos e condições para evitar ruídos depois.',
+          'Escorpião: Um passo firme e consciente hoje destrava um ponto difícil.',
+          'Escorpião: Evite levar disputas de poder para assuntos simples do dia a dia.',
+          'Escorpião: Confie na sua análise quando os fatos estiverem bem verificados.',
+          'Escorpião: Bom dia para limpar pendências e reorganizar prioridades.',
+          'Escorpião: Mantenha o foco na entrega final em vez de se perder em suposições.',
+          'Escorpião: Sua intensidade vira força produtiva quando tem direção clara.',
+          'Escorpião: Não assuma compromissos nebulosos ou sem respaldo claro.',
+          'Escorpião: Revise acordos e números com atenção antes de encerrar o dia.',
+          'Escorpião: Feche o expediente deixando o essencial resolvido e encaminhado.',
+          'Escorpião: O dia favorece profundidade, estratégia e serenidade.',
+          'Escorpião: Conversas verdadeiras ganham força quando há confiança e respeito mútuo.',
+          'Escorpião: Evite testar o outro ou tirar conclusões silenciosas sem conversar.',
+          'Escorpião: No afeto, lealdade, presença e franqueza constroem segurança real.',
+          'Escorpião: Diga o que você sente com calma, sem transformar em confronto.',
+          'Escorpião: Solte o controle excessivo para que a relação respire com leveza.',
+          'Escorpião: Não guarde mágoas antigas alimentando desconfiança no presente.',
+          'Escorpião: Escute com atenção antes de interpretar o silêncio de alguém.',
+          'Escorpião: Escolha bem com quem dividir seus pensamentos mais íntimos hoje.',
+          'Escorpião: Um diálogo honesto limpa o ar e fortalece vínculos maduros.',
+          'Escorpião: Evite ciúme ou cobrança onde não há base concreta.',
+          'Escorpião: Respeite o espaço e o tempo de processamento da outra pessoa.',
+          'Escorpião: Mostre afeto de forma clara, sem exigir adivinhação.',
+          'Escorpião: Em família, firmeza gentil evita mal-entendidos e desgastes.',
+          'Escorpião: Reconheça quando precisar baixar a guarda com quem merece.',
+          'Escorpião: Não transforme uma conversa simples em interrogatório.',
+          'Escorpião: A transparência saudável evita jogos e interpretações tortas.',
+          'Escorpião: Bom dia para fechar uma mágoa antiga e virar a página.',
+          'Escorpião: Valorize relações onde há reciprocidade e verdade.',
+          'Escorpião: Evite respostas duras quando o cansaço estiver alto.',
+          'Escorpião: A confiança se sustenta em atitudes consistentes ao longo do tempo.',
+          'Escorpião: Seja claro sobre seus limites emocionais sem criar muralhas.',
+          'Escorpião: Uma troca sincera pode aproximar de forma tranquila e real.',
+          'Escorpião: Não leve tudo para o lado pessoal quando o assunto for prático.',
+          'Escorpião: Cultive conexão com quem traz paz e estabilidade.',
+          'Escorpião: Encerre a noite com diálogo limpo e mente serena.',
+          'Escorpião: Bom dia para revisar finanças compartilhadas, dívidas e metas.',
+          'Escorpião: Evite decisões financeiras impulsivas ou movidas por raiva e pressa.',
+          'Escorpião: Leia contratos, taxas e condições com atenção redobrada.',
+          'Escorpião: Mantenha reserva e controle sobre o que sai do orçamento.',
+          'Escorpião: Não entre em acordos financeiros pouco claros ou apressados.',
+          'Escorpião: Organize contas a pagar para evitar juros e atrasos.',
+          'Escorpião: Corte gastos que não trazem retorno ou utilidade real.',
+          'Escorpião: Defina limites firmes antes de emprestar ou assumir dívidas alheias.',
+          'Escorpião: Avalie riscos com frieza e pé no chão antes de decidir.',
+          'Escorpião: Bom momento para renegociar condições com clareza e calma.',
+          'Escorpião: Não misture emoção intensa com escolhas de consumo ou investimento.',
+          'Escorpião: Acompanhe seus números de perto para ter autonomia real.',
+          'Escorpião: Diga "não" a compromissos financeiros que pesam demais.',
+          'Escorpião: Priorize segurança e clareza em vez de apostas arriscadas.',
+          'Escorpião: Revise assinaturas e cobranças automáticas no seu cartão ou conta.',
+          'Escorpião: Planeje os próximos passos do orçamento sem ansiedade.',
+          'Escorpião: Tenha transparência nas contas divididas com parceiros ou família.',
+          'Escorpião: Uma escolha prudente hoje protege sua tranquilidade futura.',
+          'Escorpião: Evite gastar para compensar tensão ou estresse do dia.',
+          'Escorpião: Coloque ordem em documentos e registros financeiros.',
+          'Escorpião: Foque no que fortalece sua base financeira de forma sustentável.',
+          'Escorpião: Não adie o cuidado com pendências que podem gerar juros.',
+          'Escorpião: Decisões calmas e bem informadas trazem melhores resultados.',
+          'Escorpião: Encerre o assunto financeiro do dia com clareza objetiva.',
+          'Escorpião: Autonomia financeira cresce com ordem e critério.',
+          'Escorpião: Canalize energia intensa em exercício físico ou foco produtivo.',
+          'Escorpião: Descanse a mente de pensamentos repetitivos antes de dormir.',
+          'Escorpião: Observe o que você está segurando por dentro sem necessidade.',
+          'Escorpião: Soltar um apego antigo abre espaço para leveza real.',
+          'Escorpião: Hidrate-se e faça refeições equilibradas ao longo do dia.',
+          'Escorpião: Um tempo em silêncio ajuda a decantar emoções intensas.',
+          'Escorpião: Durma o bastante para restaurar corpo e sistema nervoso.',
+          'Escorpião: Reconheça sua capacidade de recomeçar com maturidade.',
+          'Escorpião: Reduza telas e estímulos fortes no fim da noite.',
+          'Escorpião: Nem toda situação exige reação imediata ou batalha.',
+          'Escorpião: Caminhar ao ar livre ajuda a dissipar tensão acumulada.',
+          'Escorpião: Cuide da sua paz emocional escolhendo onde investir energia.',
+          'Escorpião: Respire fundo e solte o que não está sob seu controle.',
+          'Escorpião: Seja gentil consigo mesmo nos dias de maior intensidade.',
+          'Escorpião: Escrever algumas linhas ajuda a dar forma ao que você sente.',
+          'Escorpião: Priorize o sono como forma de regeneração verdadeira.',
+          'Escorpião: Observe o que traz calma genuína no fim do dia.',
+          'Escorpião: Evite remoer mágoas que já não servem ao seu presente.',
+          'Escorpião: Escolha um hábito simples para cuidar do corpo hoje.',
+          'Escorpião: A força também se expressa na capacidade de descansar.',
+          'Escorpião: Respire devagar e recupere seu eixo interior.',
+          'Escorpião: Deixe ir o que pesa e não constrói mais.',
+          'Escorpião: Honre seus limites com tranquilidade e firmeza.',
+          'Escorpião: Feche o dia em paz consigo mesmo.',
+          'Escorpião: Tenha uma noite profunda e restauradora.'
         ]
       },
       {
@@ -1519,20 +2057,106 @@
         nome: 'Sagitário',
         simbolo: '♐',
         horoscopos: [
-          'Vontade de ampliar horizontes, aprender algo novo e sair da rotina marca o dia.',
-          'Bom momento para planejar viagens, estudos ou projetos de médio prazo.',
-          'Otimismo é ótimo, mas confira prazos e detalhes práticos antes de avançar.',
-          'Conversas amplas e trocas culturais estimulam sua mente hoje.',
-          'Evite exageros na comida, na bebida ou nos gastos da sexta à noite.',
-          'Sua honestidade motiva outras pessoas quando vem acompanhada de tato.',
-          'Não deixe compromissos importantes de lado por causa de distrações.',
-          'Um convite ou ideia fora do comum pode animar o fim de semana.',
-          'Bom dia para compartilhar conhecimento ou ensinar algo que você domina.',
-          'Mantenha a mente aberta diante de pontos de vista diferentes do seu.',
-          'Liberdade funciona melhor quando combinada com responsabilidade.',
-          'Uma mudança de rota simples melhora o andamento de uma tarefa.',
-          'Aproveite o bom humor para encerrar a semana com leveza.',
-          'Planeje o próximo passo com entusiasmo e pés no chão.'
+          'Sagitário: Vontade de aprender, explorar caminhos e ampliar horizontes marca o dia.',
+          'Sagitário: Bom momento para planejar projetos de médio prazo e novas ideias.',
+          'Sagitário: Combine entusiasmo com prazos e passos práticos bem definidos.',
+          'Sagitário: Não deixe detalhes importantes passarem batidos pela pressa.',
+          'Sagitário: Compartilhar conhecimento e trocar ideias abre boas conversas.',
+          'Sagitário: Foque no que tem direção clara antes de abraçar novidades demais.',
+          'Sagitário: Uma mudança simples de abordagem destrava uma tarefa emperrada.',
+          'Sagitário: Evite prometer entregas grandes sem checar sua agenda real.',
+          'Sagitário: Bom dia para estudar, pesquisar ou buscar uma perspectiva nova.',
+          'Sagitário: Seja direto e objetivo ao alinhar expectativas com a equipe.',
+          'Sagitário: Mantenha o foco no essencial mesmo quando surgirem ideias paralelas.',
+          'Sagitário: Otimismo ajuda a resolver problemas, desde que ancorado nos fatos.',
+          'Sagitário: Revise compromissos e horários para não atropelar entregas.',
+          'Sagitário: Bom momento para propor soluções criativas e enxutas.',
+          'Sagitário: Não deixe de concluir o que começou só porque surgiu algo novo.',
+          'Sagitário: Escute experiências práticas de quem já trilhou o caminho.',
+          'Sagitário: Organize suas prioridades antes que a curiosidade espalhe o foco.',
+          'Sagitário: Clareza nos combinados evita mal-entendidos no trabalho.',
+          'Sagitário: Aproveite o bom humor para manter o clima leve nas reuniões.',
+          'Sagitário: Transforme uma boa ideia em um primeiro passo concreto hoje.',
+          'Sagitário: Evite adiar tarefas rotineiras que sustentam seus projetos.',
+          'Sagitário: Mantenha mente aberta sem abrir mão da responsabilidade.',
+          'Sagitário: Feche as frentes pendentes mais simples antes do fim do dia.',
+          'Sagitário: Encerre o expediente com visão clara do próximo passo.',
+          'Sagitário: O dia favorece expansão consciente e ação prática.',
+          'Sagitário: Conversas francas, leves e cheias de troca marcam o dia.',
+          'Sagitário: Seja sincero sem perder o tato ou a consideração pelo outro.',
+          'Sagitário: Evite promessas grandes feitas no calor do entusiasmo.',
+          'Sagitário: No afeto, liberdade com presença e verdade fortalece vínculos.',
+          'Sagitário: Escute com atenção quando o outro precisar de um espaço mais calmo.',
+          'Sagitário: Não transforme diferença de opinião em discussão desgastante.',
+          'Sagitário: Bom momento para planejar algo divertido ou diferente a dois ou em grupo.',
+          'Sagitário: Mostre presença real, não apenas disponibilidade quando der vontade.',
+          'Sagitário: Evite brincadeiras que possam soar duras em dia sensível.',
+          'Sagitário: Cultive amizades que estimulam crescimento e bom humor.',
+          'Sagitário: Seja claro sobre seus planos para não gerar expectativa errada.',
+          'Sagitário: Em família, paciência e franqueza ajudam a manter a harmonia.',
+          'Sagitário: Reconheça quando precisar de espaço e comunique isso com carinho.',
+          'Sagitário: Um convite espontâneo pode render bons momentos hoje.',
+          'Sagitário: Não fuja de conversas sérias quando elas pedirem presença sua.',
+          'Sagitário: A honestidade cria confiança quando vem acompanhada de escuta.',
+          'Sagitário: Respeite o ritmo de quem prefere ir mais devagar que você.',
+          'Sagitário: Compartilhe risadas e leveza sem perder o respeito mútuo.',
+          'Sagitário: Evite chegar atrasado ou mudar combinados em cima da hora sem avisar.',
+          'Sagitário: Bom dia para renovar laços com conversas abertas e curiosas.',
+          'Sagitário: A proximidade cresce quando há liberdade sem descuido.',
+          'Sagitário: Escute o que o outro sente antes de dar conselhos prontos.',
+          'Sagitário: Mantenha a palavra dada nas coisas simples do cotidiano.',
+          'Sagitário: Traga alegria para os encontros sem forçar o clima.',
+          'Sagitário: Encerre a noite com boas conversas e tranquilidade.',
+          'Sagitário: Evite exageros nos gastos motivados por empolgação ou passeios.',
+          'Sagitário: Bom dia para organizar metas financeiras e revisar o orçamento.',
+          'Sagitário: Pense no impacto do mês inteiro antes de aceitar despesas extras.',
+          'Sagitário: Estabeleça um limite claro antes de sair ou abrir compras online.',
+          'Sagitário: Não entre em compromissos financeiros sem ler os detalhes.',
+          'Sagitário: Compare opções com calma em vez de decidir no impulso.',
+          'Sagitário: Organize contas a pagar e vencimentos para evitar esquecimentos.',
+          'Sagitário: Diga "não" com leveza a gastos que não cabem agora.',
+          'Sagitário: Separe o dinheiro das obrigações antes de gastar com lazer.',
+          'Sagitário: Bom momento para planejar viagens ou metas com antecedência e pé no chão.',
+          'Sagitário: Evite emprestar dinheiro sem combinar prazos claros de volta.',
+          'Sagitário: Revise assinaturas e compras pequenas que somam sem você notar.',
+          'Sagitário: Liberdade financeira pede planejamento e consciência hoje.',
+          'Sagitário: Não se deixe levar por promessas fáceis ou pressa de fechar negócio.',
+          'Sagitário: Escolha experiências e itens que tenham valor real para você.',
+          'Sagitário: Mantenha controle simples sobre entradas e saídas da semana.',
+          'Sagitário: Evite gastar para compensar tédio ou ansiedade.',
+          'Sagitário: Tenha clareza sobre o que você pode bancar sem aperto.',
+          'Sagitário: Pequenas escolhas conscientes hoje protegem seus planos futuros.',
+          'Sagitário: Bom dia para colocar ordem em documentos e contas.',
+          'Sagitário: Foque no que é sustentável no orçamento atual.',
+          'Sagitário: Não adie o cuidado com parcelas ou vencimentos próximos.',
+          'Sagitário: Decisões calmas rendem mais liberdade de escolha amanhã.',
+          'Sagitário: Feche as contas do dia com objetividade.',
+          'Sagitário: Planejamento hoje é o que garante respiro depois.',
+          'Sagitário: Movimento ao ar livre ajuda a equilibrar mente e corpo hoje.',
+          'Sagitário: Evite excessos na comida, na bebida ou na agenda noturna.',
+          'Sagitário: Desacelere um pouco à noite para que o sono venha com calma.',
+          'Sagitário: Hidrate-se bem e respeite os sinais de cansaço físico.',
+          'Sagitário: Nem toda vontade precisa virar ação imediata ou gasto.',
+          'Sagitário: Um passeio curto ou mudança de cenário renova o ânimo.',
+          'Sagitário: Durma o suficiente para manter clareza e energia no dia seguinte.',
+          'Sagitário: Observe onde o excesso de otimismo ignora limites reais.',
+          'Sagitário: Reserve um momento tranquilo para refletir sem pressa.',
+          'Sagitário: Reduza telas antes de dormir para descansar melhor.',
+          'Sagitário: Reconheça sua capacidade de aprender com cada experiência.',
+          'Sagitário: Alongue o corpo após longos períodos sentado.',
+          'Sagitário: Seja gentil consigo mesmo quando errar a medida do entusiasmo.',
+          'Sagitário: Busque equilíbrio entre movimento e descanso reparador.',
+          'Sagitário: Um pouco de silêncio ajuda a aquietar a mente inquieta.',
+          'Sagitário: Escolha um hábito simples de cuidado para manter hoje.',
+          'Sagitário: Valorize o momento presente em vez de só correr para o próximo.',
+          'Sagitário: Proteja seu sono deixando preocupações de lado à noite.',
+          'Sagitário: Respire fundo e sinta o ritmo natural do seu corpo.',
+          'Sagitário: A paz também mora na simplicidade do dia a dia.',
+          'Sagitário: Honre seus limites sem culpa.',
+          'Sagitário: Deixe ir o que não soma ao seu crescimento.',
+          'Sagitário: Respire com calma e siga com confiança.',
+          'Sagitário: Feche o dia em paz e gratidão.',
+          'Sagitário: Tenha uma noite tranquila e revigorante.'
         ]
       },
       {
@@ -1540,20 +2164,106 @@
         nome: 'Capricórnio',
         simbolo: '♑',
         horoscopos: [
-          'Senso de responsabilidade e foco em metas marcam esta sexta-feira.',
-          'Excelente dia para estruturar planos, cumprir prazos e organizar prioridades.',
-          'Lembre-se de reservar espaço para descanso mesmo quando houver muito a fazer.',
-          'Progresso constante hoje vale mais que pressa sem direção.',
-          'Em relações pessoais, mostre afeto e abertura além do dever cumprido.',
-          'Bom momento para revisar metas profissionais e financeiros com realismo.',
-          'Evite carregar sozinho problemas que podem ser divididos.',
-          'Sua seriedade transmite confiança em decisões importantes hoje.',
-          'Não deixe o cansaço endurecer suas respostas no fim da tarde.',
-          'Dia favorável para concluir entregas importantes antes do fim de semana.',
-          'Avalie se uma exigência atual realmente faz sentido a longo prazo.',
-          'Pequenas conquistas práticas sustentam seu avanço hoje.',
-          'Desligue-se um pouco das obrigações à noite para renovar o fôlego.',
-          'Solidez e paciência continuam sendo sua base mais forte.'
+          'Capricórnio: Senso de responsabilidade e foco em metas marcam o seu dia.',
+          'Capricórnio: Bom momento para estruturar planos, cumprir prazos e definir prioridades.',
+          'Capricórnio: Progresso constante hoje vale mais que pressa sem direção.',
+          'Capricórnio: Não carregue sozinho tarefas que podem ser divididas com clareza.',
+          'Capricórnio: Sua seriedade e preparo transmitem confiança em decisões práticas.',
+          'Capricórnio: Revise metas de curto e médio prazo com objetividade.',
+          'Capricórnio: Evite rigidez excessiva quando um ajuste simples melhora o resultado.',
+          'Capricórnio: Bom dia para concluir entregas importantes e fechar pendências.',
+          'Capricórnio: Comunique prazos e limites com clareza desde o início.',
+          'Capricórnio: Foque no que gera resultado duradouro em vez de apagar incêndios.',
+          'Capricórnio: Avalie se uma exigência atual faz sentido de verdade.',
+          'Capricórnio: Organize sua agenda para que haja espaço de execução real.',
+          'Capricórnio: Não adie uma conversa prática que precisa ser feita hoje.',
+          'Capricórnio: Valorize processos simples que funcionam com consistência.',
+          'Capricórnio: Bom momento para alinhar expectativas com colegas ou gestores.',
+          'Capricórnio: Evite acumular demandas só por hábito ou senso de dever.',
+          'Capricórnio: Mantenha o ritmo firme sem perder o fôlego no meio da tarde.',
+          'Capricórnio: Um passo sólido hoje fortalece sua posição para a próxima semana.',
+          'Capricórnio: Confirme detalhes e números antes de finalizar entregas.',
+          'Capricórnio: Liderança tranquila e coerente ganha respeito natural.',
+          'Capricórnio: Feche o ciclo de tarefas pendentes com objetividade.',
+          'Capricórnio: Reserve um respiro curto entre compromissos pesados.',
+          'Capricórnio: Encerre o expediente sabendo o que ficou concluído e o que segue.',
+          'Capricórnio: O dia favorece construção firme e planejamento realista.',
+          'Capricórnio: Avance com método e tranquilidade.',
+          'Capricórnio: Mostre afeto e abertura além do cumprimento de obrigações hoje.',
+          'Capricórnio: Fale sobre o que você sente com clareza e simplicidade.',
+          'Capricórnio: Evite deixar o cansaço endurecer suas respostas no fim do dia.',
+          'Capricórnio: No afeto, lealdade e presença concreta criam base segura.',
+          'Capricórnio: Escute o outro sem transformar tudo em problema a resolver na hora.',
+          'Capricórnio: Permita-se momentos de leveza com quem você ama.',
+          'Capricórnio: Não cobre tanta seriedade de quem tem jeito mais espontâneo.',
+          'Capricórnio: Um gesto de atenção prática aquece relações no dia a dia.',
+          'Capricórnio: Aceite ajuda quando estiver sobrecarregado de responsabilidades.',
+          'Capricórnio: Em família, paciência e escuta fortalecem o vínculo.',
+          'Capricórnio: Seja claro sobre seus limites sem parecer frio ou distante.',
+          'Capricórnio: Reconheça o esforço e o afeto de quem caminha com você.',
+          'Capricórnio: Uma conversa honesta alivia tensões guardadas em silêncio.',
+          'Capricórnio: Evite medir relações apenas por produtividade ou cobrança.',
+          'Capricórnio: Reserve tempo para estar presente de corpo e mente com os seus.',
+          'Capricórnio: Não guarde mágoas sob postura fechada; converse com calma.',
+          'Capricórnio: Bom dia para fortalecer laços com atitudes consistentes.',
+          'Capricórnio: Aproximação acontece quando você baixa a guarda com segurança.',
+          'Capricórnio: Escute o que está por trás de um pedido ou desabafo.',
+          'Capricórnio: Evite trabalhar até tarde quando isso rouba convivência importante.',
+          'Capricórnio: A confiança cresce na soma de palavras e gestos coerentes.',
+          'Capricórnio: Mostre apreço por quem oferece apoio leal.',
+          'Capricórnio: Mantenha o diálogo aberto antes que o distanciamento cresça.',
+          'Capricórnio: Valorize momentos simples e tranquilos ao lado de quem importa.',
+          'Capricórnio: Feche a noite com afeto e serenidade.',
+          'Capricórnio: Bom dia para revisar contas, metas e planejamento financeiro.',
+          'Capricórnio: Mantenha o foco em escolhas realistas, sustentáveis e bem avaliadas.',
+          'Capricórnio: Evite gastos por impulso ou para compensar estresse de trabalho.',
+          'Capricórnio: Organize vencimentos, reservas e compromissos com clareza.',
+          'Capricórnio: Avalie o retorno real antes de assumir novos custos ou dívidas.',
+          'Capricórnio: Diga "não" com firmeza e calma a despesas fora do plano.',
+          'Capricórnio: Compare opções e prazos antes de fechar qualquer acordo.',
+          'Capricórnio: Priorize segurança e consistência no orçamento do mês.',
+          'Capricórnio: Revise gastos recorrentes que perderam sentido na prática.',
+          'Capricórnio: Não empreste dinheiro sem combinar prazos e condições claras.',
+          'Capricórnio: Planejamento financeiro traz previsibilidade e paz mental.',
+          'Capricórnio: Evite decisões apressadas em momentos de exaustão.',
+          'Capricórnio: Valorize o que você construiu com paciência e disciplina.',
+          'Capricórnio: Tenha clareza sobre seus limites antes de dizer "sim".',
+          'Capricórnio: Acompanhe entradas e saídas com regularidade e objetividade.',
+          'Capricórnio: Invista no que fortalece sua estrutura e sua qualidade de vida.',
+          'Capricórnio: Não adie o controle de pendências financeiras simples.',
+          'Capricórnio: Pequenas decisões prudentes hoje protegem seus objetivos.',
+          'Capricórnio: Mantenha transparência em acordos e contas compartilhadas.',
+          'Capricórnio: Foque no essencial e evite excessos desnecessários.',
+          'Capricórnio: Bom dia para colocar ordem em documentos e registros.',
+          'Capricórnio: Decisões financeiras firmes e calmas rendem bons frutos.',
+          'Capricórnio: Feche as contas do dia com visão clara e tranquila.',
+          'Capricórnio: Paciência e critério continuam sendo sua base mais forte.',
+          'Capricórnio: Encerre o assunto financeiro do dia com segurança.',
+          'Capricórnio: Lembre-se de reservar espaço para descanso mesmo quando houver muito a fazer.',
+          'Capricórnio: Solte tensões acumuladas nos ombros, pescoço e mandíbula hoje.',
+          'Capricórnio: Durma o suficiente para renovar energia física e clareza mental.',
+          'Capricórnio: Evite transformar o descanso em mais uma obrigação cronometrada.',
+          'Capricórnio: Ouça os sinais de exaustão antes que o corpo cobre o preço.',
+          'Capricórnio: Um passeio ao ar livre ou pausa longe das telas ajuda a desacelerar.',
+          'Capricórnio: Mantenha alimentação regular e boa hidratação durante o dia.',
+          'Capricórnio: Reconheça suas conquistas sem exigir sempre o próximo topo.',
+          'Capricórnio: Reduza o ritmo à noite para facilitar o sono reparador.',
+          'Capricórnio: Observe onde a autocobrança está pesando além do necessário.',
+          'Capricórnio: Permita-se pausas sem culpa quando a mente pedir respiro.',
+          'Capricórnio: Um alongamento simples ajuda a soltar a rigidez do dia.',
+          'Capricórnio: Nem tudo precisa ser resolvido hoje à noite.',
+          'Capricórnio: Cuide da saúde emocional com a mesma constância do trabalho.',
+          'Capricórnio: Respire fundo e solte o que não está sob seu controle.',
+          'Capricórnio: Seja gentil consigo mesmo quando o cansaço bater.',
+          'Capricórnio: Escolha um momento calmo para encerrar o ritmo acelerado.',
+          'Capricórnio: Valorize o descanso como parte essencial da sua força.',
+          'Capricórnio: Honre seus limites com serenidade e sem culpa.',
+          'Capricórnio: Um pouco de silêncio ajuda a clarear os pensamentos.',
+          'Capricórnio: Deixe para amanhã o que pode esperar sem prejuízo.',
+          'Capricórnio: Respire devagar e sinta o ritmo desacelerar.',
+          'Capricórnio: Solidez também inclui saber parar na hora certa.',
+          'Capricórnio: Feche o dia em paz consigo mesmo.',
+          'Capricórnio: Tenha uma noite tranquila e restauradora.'
         ]
       },
       {
@@ -1561,20 +2271,106 @@
         nome: 'Aquário',
         simbolo: '♒',
         horoscopos: [
-          'Ideias originais e vontade de inovar ganham espaço nesta sexta-feira.',
-          'Bom dia para projetos coletivos, soluções criativas e trocas fora do óbvio.',
-          'Não se isole apenas por achar que ninguém entende seu ponto de vista.',
-          'Um ajuste simples na forma de trabalhar poupa tempo e esforço.',
-          'Mantenha os pés no chão na hora de transformar conceitos em prática.',
-          'Amizades e grupos ganham destaque em conversas inspiradoras hoje.',
-          'Evite mudar de ideia sem avisar quem depende do seu retorno.',
-          'Bom momento para testar uma ferramenta, método ou abordagem diferente.',
-          'Escute o lado emocional de quem está próximo, mesmo que prefira a lógica.',
-          'Liberdade criativa floresce quando há um mínimo de estrutura.',
-          'Uma visão mais ampla ajuda a resolver um impasse do dia a dia.',
-          'Reserve tempo para algo que estimule sua curiosidade sem pressão.',
-          'Evite teimosia apenas pelo prazer de contrariar.',
-          'Encerre a sexta com mente aberta para boas surpresas.'
+          'Aquário: Ideias originais e vontade de melhorar processos ganham espaço hoje.',
+          'Aquário: Bom dia para projetos coletivos, trocas criativas e soluções práticas.',
+          'Aquário: Mantenha os pés no chão na hora de transformar conceitos em execução.',
+          'Aquário: Não se isole apenas por achar que ninguém entende sua visão.',
+          'Aquário: Um ajuste simples na forma de trabalhar poupa tempo e esforço.',
+          'Aquário: Explique suas ideias de maneira clara para que outros possam acompanhar.',
+          'Aquário: Bom momento para testar uma ferramenta, método ou abordagem nova.',
+          'Aquário: Evite mudar de ideia sem avisar quem depende do seu retorno.',
+          'Aquário: Priorize o que é viável agora em vez de apenas idealizar.',
+          'Aquário: Sua visão ampla ajuda a resolver um impasse cotidiano.',
+          'Aquário: Coloque prazos e passos concretos em um plano que só existia na cabeça.',
+          'Aquário: Cooperação com pessoas diferentes amplia o alcance do projeto.',
+          'Aquário: Não deixe detalhes práticos de lado por focar só no conceito.',
+          'Aquário: Bom dia para destravar tarefas repetitivas com organização inteligente.',
+          'Aquário: Ouça opiniões práticas antes de descartar uma sugestão.',
+          'Aquário: Mantenha o foco em entregas reais ao longo do dia.',
+          'Aquário: Evite teimosia só pelo prazer de contrariar o padrão.',
+          'Aquário: Organize suas notas e ideias para não perder o fio da meada.',
+          'Aquário: Clareza nos combinados evita ruídos em trabalho em grupo.',
+          'Aquário: Feche uma etapa iniciada antes de abrir novas frentes.',
+          'Aquário: Sua criatividade funciona melhor com um mínimo de estrutura.',
+          'Aquário: Compartilhe o que funciona de forma simples e direta.',
+          'Aquário: Revise horários e compromissos antes de encerrar o expediente.',
+          'Aquário: Termine o dia deixando o próximo passo bem encaminhado.',
+          'Aquário: O dia favorece inovação prática e trocas produtivas.',
+          'Aquário: Conversas inspiradoras e trocas francas marcam seus encontros hoje.',
+          'Aquário: Escute também o lado emocional de quem está próximo, não só a lógica.',
+          'Aquário: Mostre presença e afeto de forma clara para não soar distante.',
+          'Aquário: Respeite o espaço do outro sem se afastar por completo.',
+          'Aquário: No afeto, liberdade com lealdade e diálogo aberto fortalece o vínculo.',
+          'Aquário: Evite mudar planos em cima da hora sem avisar quem conta com você.',
+          'Aquário: Amizades e grupos trazem boas conversas e respiro hoje.',
+          'Aquário: Não transforme diferença de opinião em distância fria.',
+          'Aquário: Seja claro sobre o que você precisa quando quiser um tempo a sós.',
+          'Aquário: Um gesto simples de atenção aproxima mais que grandes discursos.',
+          'Aquário: Em família, paciência e escuta reduzem desentendimentos.',
+          'Aquário: Evite debates só para provar um ponto lógico.',
+          'Aquário: Reconheça quando alguém precisa de acolhimento, não só de análise.',
+          'Aquário: Combine expectativas com transparência para evitar mal-entendidos.',
+          'Aquário: Bom dia para retomar contato com amigos de longa data.',
+          'Aquário: Aceite o jeito de sentir do outro mesmo que seja diferente do seu.',
+          'Aquário: A sinceridade com respeito mantém relações leves e verdadeiras.',
+          'Aquário: Não guarde incômodos sob indiferença aparente; converse com clareza.',
+          'Aquário: Valorize vínculos que respeitam sua individualidade e oferecem troca.',
+          'Aquário: Escute até o fim antes de apresentar uma conclusão.',
+          'Aquário: Pequenas atitudes consistentes dão segurança à relação.',
+          'Aquário: Evite prometer presença se souber que vai querer espaço depois.',
+          'Aquário: Traga abertura e leveza para conversas do dia a dia.',
+          'Aquário: Cultive proximidade sem perder sua autenticidade.',
+          'Aquário: Feche a noite com boas trocas e tranquilidade.',
+          'Aquário: Evite compras impulsivas motivadas por novidades ou modismos.',
+          'Aquário: Bom dia para revisar gastos e alinhar prioridades com realismo.',
+          'Aquário: Avalie se um produto ou serviço novo será realmente útil no dia a dia.',
+          'Aquário: Mantenha controle sobre assinaturas, compras online e gastos pequenos.',
+          'Aquário: Estabeleça um limite claro antes de aceitar convites ou compras.',
+          'Aquário: Não decida assuntos financeiros na pressa ou no improviso.',
+          'Aquário: Organize contas a pagar e vencimentos para evitar esquecimentos.',
+          'Aquário: Diga "não" com tranquilidade a gastos que não cabem no mês.',
+          'Aquário: Compare preços e condições com calma antes de fechar negócio.',
+          'Aquário: Planeje compras maiores com antecedência e clareza.',
+          'Aquário: Evite emprestar dinheiro sem combinar regras claras antes.',
+          'Aquário: Liberdade de escolha cresce quando o orçamento está organizado.',
+          'Aquário: Não entre em apostas ou promessas financeiras duvidosas.',
+          'Aquário: Revise o que entra e o que sai para manter visão limpa.',
+          'Aquário: Priorize o que é essencial e sustentável para o seu bolso.',
+          'Aquário: Tenha transparência nas contas divididas com outras pessoas.',
+          'Aquário: Pequenos cortes hoje evitam aperto mais adiante.',
+          'Aquário: Não use gastos para aliviar tensão ou tédio momentâneo.',
+          'Aquário: Bom dia para colocar ordem em documentos e registros.',
+          'Aquário: Escolha qualidade e utilidade em vez de apenas novidade.',
+          'Aquário: Mantenha clareza sobre seus limites financeiros atuais.',
+          'Aquário: Decisões calmas protegem sua independência a longo prazo.',
+          'Aquário: Feche as contas do dia com objetividade.',
+          'Aquário: Controle simples e constante traz paz mental.',
+          'Aquário: Encerre o assunto financeiro do dia com tranquilidade.',
+          'Aquário: Dê pausas nas telas para descansar a mente que pensa sem parar.',
+          'Aquário: Movimente o corpo para sair do excesso de abstração mental hoje.',
+          'Aquário: Durma com horário regular para manter clareza e equilíbrio.',
+          'Aquário: Reserve um tempo para algo que estimule a mente sem exigir pressão.',
+          'Aquário: Observe o que você está evitando sentir quando se refugia só na razão.',
+          'Aquário: Hidrate-se bem e faça refeições equilibradas ao longo do dia.',
+          'Aquário: Um passeio ao ar livre ajuda a arejar ideias e desacelerar.',
+          'Aquário: Reduza estímulos e notificações à noite para dormir melhor.',
+          'Aquário: Nem toda ideia precisa virar projeto imediato; escolha o que importa.',
+          'Aquário: Escute os sinais de cansaço físico antes que a exaustão chegue.',
+          'Aquário: Um pouco de silêncio ajuda a ouvir o que você sente de verdade.',
+          'Aquário: Seja gentil consigo mesmo nos dias em que o foco oscilar.',
+          'Aquário: Alongue o corpo após longos períodos no computador.',
+          'Aquário: Permita-se descanso sem transformar lazer em tarefa.',
+          'Aquário: Respire fundo e traga a atenção para o corpo e o presente.',
+          'Aquário: Escolha um hábito simples de bem-estar para manter hoje.',
+          'Aquário: Aceite não ter todas as respostas resolvidas agora.',
+          'Aquário: Proteja seu sono deixando preocupações de lado à noite.',
+          'Aquário: Reconheça o valor de estar bem consigo mesmo.',
+          'Aquário: Desacelere um passo quando sentir sobrecarga mental.',
+          'Aquário: Honre seus limites com calma e clareza.',
+          'Aquário: Deixe ir o que não soma à sua paz interior.',
+          'Aquário: Respire devagar e recupere o equilíbrio.',
+          'Aquário: Feche o dia em paz consigo mesmo.',
+          'Aquário: Tenha uma noite tranquila e reparadora.'
         ]
       },
       {
@@ -1582,25 +2378,111 @@
         nome: 'Peixes',
         simbolo: '♓',
         horoscopos: [
-          'Intuição, empatia e sensibilidade acompanham você ao longo desta sexta.',
-          'Bom dia para arte, música, reflexão e atividades que acalmem a mente.',
-          'Estabeleça limites claros para não absorver o cansaço de outras pessoas.',
-          'Confira horários, valores e combinados por escrito para evitar confusão.',
-          'Um sonho ou insight traz boa inspiração para um projeto criativo.',
-          'Não fuja de uma conversa simples por receio de conflito.',
-          'Ambientes calmos e contato com água ou natureza ajudam a reequilibrar.',
-          'Evite idealizar demais uma pessoa ou situação antes de ver os fatos.',
-          'Gestos gentis hoje criam conexões sinceras e duradouras.',
-          'Divida tarefas grandes em passos pequenos para não se sentir sobrecarregado.',
-          'Acolha suas emoções sem se deixar arrastar por elas.',
-          'Bom momento para fechar a semana com compaixão por si mesmo.',
-          'Deixe espaço para o descanso e a serenidade no fim da noite.'
+          'Peixes: Intuição e sensibilidade ajudam a perceber o que está por trás das situações.',
+          'Peixes: Bom dia para tarefas criativas, artísticas ou que pedem empatia.',
+          'Peixes: Confirme horários, prazos e combinados por escrito para evitar confusão.',
+          'Peixes: Divida tarefas grandes em passos pequenos para não se sobrecarregar.',
+          'Peixes: Proteja seu foco de pedidos urgentes que invadem sua agenda.',
+          'Peixes: Um insight tranquilo pode destravar uma solução criativa hoje.',
+          'Peixes: Não adie decisões práticas simples por ficar divagando sobre cenários.',
+          'Peixes: Organize uma lista curta do que precisa ser feito hoje.',
+          'Peixes: Seja claro sobre o que você consegue entregar dentro do prazo.',
+          'Peixes: Evite absorver o estresse ou a pressa de outras pessoas no trabalho.',
+          'Peixes: Bom momento para dar acabamento sensível a um projeto em andamento.',
+          'Peixes: Foque no que está ao seu alcance e deixe de lado o que não dá para controlar.',
+          'Peixes: Faça pausas curtas para manter a mente clara e serena.',
+          'Peixes: Alinhe expectativas com objetividade para evitar mal-entendidos.',
+          'Peixes: Sua escuta atenta ajuda a resolver problemas com mais humanidade.',
+          'Peixes: Não deixe uma pendência prática se arrastar por distração.',
+          'Peixes: Bom dia para organizar espaços e limpar pequenas distrações.',
+          'Peixes: Confie na sua percepção, mas cheque os dados práticos antes de agir.',
+          'Peixes: Estabeleça limites gentis quando exigirem mais do que você pode dar.',
+          'Peixes: Conclua uma etapa simples para ganhar sensação de avanço hoje.',
+          'Peixes: Mantenha ritmo calmo e constante em vez de correr sem direção.',
+          'Peixes: Anote ideias boas para não perdê-las no meio da rotina.',
+          'Peixes: Encerre o expediente sem levar cargas extras para casa.',
+          'Peixes: O dia rende bem quando você alia sensibilidade e organização simples.',
+          'Peixes: Avance com suavidade e clareza.',
+          'Peixes: Empatia, ternura e escuta sensível marcam seus vínculos hoje.',
+          'Peixes: Expresse o que você sente com clareza, sem esperar que adivinhem.',
+          'Peixes: Evite idealizar demais uma pessoa ou situação antes de ver os fatos.',
+          'Peixes: Estabeleça limites claros para não absorver o cansaço de outros.',
+          'Peixes: No afeto, gestos sinceros e presença acolhedora falam mais alto.',
+          'Peixes: Não fuja de uma conversa simples por receio de desagradar.',
+          'Peixes: Fale sobre o que precisa com suavidade e firmeza ao mesmo tempo.',
+          'Peixes: Evite tirar conclusões por imaginação ou insegurança.',
+          'Peixes: Uma palavra gentil hoje pode confortar alguém próximo.',
+          'Peixes: Não se anule apenas para evitar conflito ou manter a paz aparente.',
+          'Peixes: Escute com atenção sem carregar a dor do outro como se fosse sua.',
+          'Peixes: Bom momento para fortalecer laços com afeto genuíno e simples.',
+          'Peixes: Seja claro sobre seus limites emocionais quando estiver cansado.',
+          'Peixes: Em família, calma e acolhimento ajudam a resolver pequenas tensões.',
+          'Peixes: Não guarde mágoas calado até perder a leveza da convivência.',
+          'Peixes: Valorize quem oferece cuidado real e reciprocidade.',
+          'Peixes: Combine planos com clareza para evitar desencontros.',
+          'Peixes: A sinceridade gentil cria confiança mais segura que silêncio evasivo.',
+          'Peixes: Aceite apoio quando precisar de um ombro amigo ou ajuda prática.',
+          'Peixes: Evite respostas confusas quando o outro pedir uma posição sua.',
+          'Peixes: Cultive proximidade tranquila com quem traz paz.',
+          'Peixes: Respeite o seu ritmo emocional sem se cobrar pressa.',
+          'Peixes: Pequenos gestos de carinho mantêm o vínculo vivo e leve.',
+          'Peixes: Não se culpe por precisar de recolhimento em alguns momentos.',
+          'Peixes: Encerre a noite em clima de afeto e serenidade.',
+          'Peixes: Evite compras por impulso, distração ou emoção momentânea.',
+          'Peixes: Bom dia para conferir contas, vencimentos e metas do mês.',
+          'Peixes: Veja os números e condições reais antes de fechar qualquer compra.',
+          'Peixes: Não assuma compromissos financeiros difusos ou mal explicados.',
+          'Peixes: Estabeleça um limite claro antes de gastar com lazer ou novidades.',
+          'Peixes: Organize recibos e faturas para evitar esquecimentos ou juros.',
+          'Peixes: Diga "não" com gentileza a pedidos financeiros que apertam seu orçamento.',
+          'Peixes: Compare opções com calma e pé no chão antes de decidir.',
+          'Peixes: Evite emprestar dinheiro sem combinar prazos e regras claras.',
+          'Peixes: Revise assinaturas e pequenos gastos que somam sem você perceber.',
+          'Peixes: Mantenha controle simples sobre entradas e saídas da semana.',
+          'Peixes: Não use gastos para aliviar tristeza, cansaço ou ansiedade.',
+          'Peixes: Priorize o que é necessário e sustentável para o seu bolso.',
+          'Peixes: Tenha clareza nas contas divididas para evitar mal-entendidos.',
+          'Peixes: Pequenos cuidados hoje evitam aperto financeiro mais adiante.',
+          'Peixes: Adie compras maiores se estiver se sentindo confuso ou pressionado.',
+          'Peixes: Valorize escolhas simples que trazem tranquilidade real.',
+          'Peixes: Não deixe de acompanhar prazos de pagamento por distração.',
+          'Peixes: Clareza financeira ajuda sua mente a descansar melhor.',
+          'Peixes: Bom dia para colocar ordem em documentos e registros.',
+          'Peixes: Escolha o que cabe com folga no seu orçamento atual.',
+          'Peixes: Decisões calmas e objetivas protegem sua paz.',
+          'Peixes: Feche as contas do dia com simplicidade e clareza.',
+          'Peixes: Limites claros no dinheiro também são forma de autocuidado.',
+          'Peixes: Encerre o assunto financeiro do dia com tranquilidade.',
+          'Peixes: Ambientes calmos, música suave e contato com água ou natureza ajudam.',
+          'Peixes: Acolha suas emoções sem se deixar arrastar por elas no dia a dia.',
+          'Peixes: Durma o suficiente para proteger sua sensibilidade e seu humor.',
+          'Peixes: Reduza telas e estímulos fortes antes de dormir para descansar melhor.',
+          'Peixes: Hidrate-se bem e faça refeições leves nos horários certos.',
+          'Peixes: Separe o que é seu sentimento do que é clima do ambiente ao redor.',
+          'Peixes: Um tempo de silêncio ou contemplação ajuda a reequilibrar a mente.',
+          'Peixes: Evite remoer o passado ou imaginar cenários que ainda não existem.',
+          'Peixes: Faça pausas curtas para não acumular cansaço silencioso.',
+          'Peixes: Um banho morno ou alongamento suave ajuda a soltar tensões.',
+          'Peixes: Seja gentil consigo mesmo quando errar ou precisar de pausa.',
+          'Peixes: Escrever algumas linhas ajuda a dar clareza ao que você sente.',
+          'Peixes: Permita-se descansar sem culpa nem cobrança de produtividade.',
+          'Peixes: Respire fundo e traga a atenção para o momento presente.',
+          'Peixes: Escolha um hábito simples de bem-estar para manter hoje.',
+          'Peixes: Reconheça sua sensibilidade como força quando acompanhada de limites.',
+          'Peixes: Deixe ir o que pesa e não nutre mais a sua paz.',
+          'Peixes: Cuide do sono como prioridade para amanhecer mais leve.',
+          'Peixes: Honre seus limites físicos e emocionais com serenidade.',
+          'Peixes: Um ritmo mais suave hoje faz bem ao corpo e à mente.',
+          'Peixes: Respire devagar e recupere seu centro interior.',
+          'Peixes: Não carregue o mundo nas costas antes de descansar.',
+          'Peixes: Feche o dia com compaixão por si mesmo.',
+          'Peixes: Respire com calma e confie no seu tempo.',
+          'Peixes: Tenha uma noite serena e reparadora.'
         ]
       }
     ];
 
     const MS_POR_DIA = 86400000;
-    const CACHE_TTL_MS = 3 * 60 * 1000;
 
     const elDias = document.getElementById('dias');
     const elHoras = document.getElementById('horas');
@@ -1654,165 +2536,10 @@
     const climaVento = document.getElementById('clima-vento');
     const gradePrevisaoDias = document.getElementById('grade-previsao-dias');
 
-    const selectCampeonato = document.getElementById('select-campeonato');
-    const inputTemporadaSports = document.getElementById('input-temporada-sports');
-    const btnAtualizarSports = document.getElementById('btn-atualizar-sports');
-    const erroSports = document.getElementById('erro-sports');
-    const tituloTabelaSports = document.getElementById('titulo-tabela-sports');
-    const corpoTabelaSports = document.getElementById('corpo-tabela-sports');
-    const tituloPartidasSports = document.getElementById('titulo-partidas-sports');
-    const listaPartidasSports = document.getElementById('lista-partidas-sports');
-
     let indiceFraseAtual = null;
     let ultimoCalculoVividos = null;
     let signoSelecionadoIdx = 0;
     let climaCarregado = false;
-    let sportsCarregado = false;
-
-    function lerCacheSports(chave) {
-      try {
-        const bruto = sessionStorage.getItem(chave);
-        if (!bruto) return null;
-        const parsed = JSON.parse(bruto);
-        if (!parsed || Date.now() - parsed.timestamp > CACHE_TTL_MS) {
-          sessionStorage.removeItem(chave);
-          return null;
-        }
-        return parsed.dados;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function salvarCacheSports(chave, dados) {
-      try {
-        sessionStorage.setItem(chave, JSON.stringify({
-          timestamp: Date.now(),
-          dados
-        }));
-      } catch (e) {}
-    }
-
-    async function sportsDbFetch(endpoint, ignorarCache = false) {
-      const cacheKey = `matheus_sports_tsdb_${endpoint}`;
-      if (!ignorarCache) {
-        const emCache = lerCacheSports(cacheKey);
-        if (emCache) return emCache;
-      }
-
-      const resp = await fetch(`${SPORTSDB_BASE_URL}${endpoint}`);
-      if (resp.status === 429) {
-        throw new Error('Limite de pedidos atingido. Aguarde um instante e clique em Atualizar.');
-      }
-      if (!resp.ok) {
-        throw new Error(`Falha ao consultar dados esportivos (${resp.status}).`);
-      }
-
-      const data = await resp.json();
-      salvarCacheSports(cacheKey, data);
-      return data;
-    }
-
-    function renderizarTabelaSportsTSDB(data) {
-      const linhas = (data && Array.isArray(data.table)) ? data.table : [];
-
-      if (!linhas.length) {
-        corpoTabelaSports.innerHTML = '<tr><td colspan="8">Tabela não disponível para esta liga/temporada na API gratuita.</td></tr>';
-        return;
-      }
-
-      if (linhas.length <= 5) {
-        erroSports.textContent = 'A API gratuita retornou apenas os primeiros colocados para esta consulta.';
-      }
-
-      corpoTabelaSports.innerHTML = linhas.map((item, idx) => {
-        const pos = item.intRank ?? (idx + 1);
-        const timeNome = item.strTeam || '-';
-        const pts = item.intPoints ?? 0;
-        const jogos = item.intPlayed ?? 0;
-        const vitorias = item.intWin ?? 0;
-        const empates = item.intDraw ?? 0;
-        const derrotas = item.intLoss ?? 0;
-        const saldo = item.intGoalDifference ?? 0;
-
-        return `
-          <tr>
-            <td><strong>${pos}</strong></td>
-            <td>${timeNome}</td>
-            <td><strong>${pts}</strong></td>
-            <td>${jogos}</td>
-            <td>${vitorias}</td>
-            <td>${empates}</td>
-            <td>${derrotas}</td>
-            <td>${saldo}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderizarPartidasSportsTSDB(data) {
-      const eventos = (data && Array.isArray(data.results))
-        ? data.results
-        : ((data && Array.isArray(data.events)) ? data.events.slice(0, 10) : []);
-
-      if (!eventos.length) {
-        listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Nenhuma partida encontrada para esta competição.</p></div>';
-        return;
-      }
-
-      listaPartidasSports.innerHTML = eventos.map((ev) => {
-        const mandante = ev.strHomeTeam || 'Mandante';
-        const visitante = ev.strAwayTeam || 'Visitante';
-        const gMandante = ev.intHomeScore !== null && ev.intHomeScore !== undefined && ev.intHomeScore !== '' ? ev.intHomeScore : '-';
-        const gVisitante = ev.intAwayScore !== null && ev.intAwayScore !== undefined && ev.intAwayScore !== '' ? ev.intAwayScore : '-';
-        const placar = `${gMandante} x ${gVisitante}`;
-        const dataJogo = ev.dateEvent ? formatarDataIsoCurta(ev.dateEvent) : '';
-        const status = ev.strStatus || '';
-        return `
-          <div class="match-box">
-            <p class="match-teams">${mandante} vs ${visitante}</p>
-            <p class="match-score">${placar}</p>
-            <p class="match-meta">${[status, dataJogo].filter(Boolean).join(' • ')}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function carregarMatheusSports(ignorarCache = false) {
-      const leagueId = selectCampeonato.value || '4328';
-      const temporada = String(inputTemporadaSports.value || '2026').trim();
-      const nomeLiga = selectCampeonato.options[selectCampeonato.selectedIndex]?.text || 'Competição';
-
-      erroSports.textContent = '';
-      tituloTabelaSports.textContent = `Classificação — ${nomeLiga} (${temporada})`;
-      tituloPartidasSports.textContent = `Últimas Partidas — ${nomeLiga}`;
-      corpoTabelaSports.innerHTML = '<tr><td colspan="8">Carregando classificação...</td></tr>';
-      listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Carregando partidas...</p></div>';
-
-      try {
-        const tabelaData = await sportsDbFetch(`/lookuptable.php?l=${encodeURIComponent(leagueId)}&s=${encodeURIComponent(temporada)}`, ignorarCache);
-        renderizarTabelaSportsTSDB(tabelaData);
-      } catch (errTabela) {
-        corpoTabelaSports.innerHTML = `<tr><td colspan="8">${errTabela.message}</td></tr>`;
-      }
-
-      try {
-        const partidasData = await sportsDbFetch(`/eventspastleague.php?id=${encodeURIComponent(leagueId)}`, ignorarCache);
-        renderizarPartidasSportsTSDB(partidasData);
-      } catch (errPartidas) {
-        listaPartidasSports.innerHTML = `<div class="match-box"><p class="match-meta">${errPartidas.message}</p></div>`;
-      }
-
-      sportsCarregado = true;
-    }
-
-    selectCampeonato.addEventListener('change', () => {
-      carregarMatheusSports(false);
-    });
-
-    btnAtualizarSports.addEventListener('click', () => {
-      carregarMatheusSports(true);
-    });
 
     function formatarDataIsoCurta(isoDate) {
       if (!isoDate) return '';
@@ -1956,10 +2683,6 @@
 
         if (alvoId === 'pagina-clima' && !climaCarregado) {
           buscarPrevisaoTempo(inputCidadeClima.value || CIDADE_PADRAO_CLIMA);
-        }
-
-        if (alvoId === 'pagina-sports' && !sportsCarregado) {
-          carregarMatheusSports(false);
         }
       });
     });
