@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva, Dias Vividos, Signos e Clima</title>
+  <title>Contagem Regressiva, Dias Vividos, Signos, Clima e Matheus Sports</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@
     }
 
     .lived-form {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto 12px;
       display: flex;
       align-items: center;
@@ -551,7 +551,6 @@
       flex-wrap: wrap;
     }
 
-    /* Página interna: Previsão do Tempo */
     .weather-quick-cities {
       display: flex;
       align-items: center;
@@ -682,6 +681,80 @@
       color: var(--text-muted);
     }
 
+    .sports-card {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      text-align: left;
+    }
+
+    .sports-section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .sports-table-wrap {
+      overflow-x: auto;
+    }
+
+    .sports-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .sports-table th,
+    .sports-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--box-border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .sports-table th {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .matches-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .match-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+    }
+
+    .match-teams {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .match-score {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .match-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .footer-info {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -792,6 +865,10 @@
       .zodiac-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+
+      .matches-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
@@ -870,6 +947,9 @@
       </button>
       <button type="button" class="nav-tab" id="tab-clima" data-target="pagina-clima">
         Previsão do Tempo
+      </button>
+      <button type="button" class="nav-tab" id="tab-sports" data-target="pagina-sports">
+        Matheus Sports
       </button>
     </nav>
 
@@ -1047,6 +1127,56 @@
       <section class="weather-forecast-grid" id="grade-previsao-dias" aria-label="Próximos dias"></section>
     </div>
 
+    <div class="page-section" id="pagina-sports">
+      <h1>Matheus Sports</h1>
+      <p class="subtitle">
+        Acompanhe campeonatos, tabela de classificação e partidas de futebol com dados da API Futebol.
+      </p>
+
+      <div class="lived-form">
+        <select id="select-campeonato" class="date-input" aria-label="Selecione o campeonato">
+          <option value="">Carregando campeonatos...</option>
+        </select>
+        <button type="button" class="calc-btn" id="btn-atualizar-sports">Atualizar</button>
+      </div>
+
+      <p class="lived-error" id="erro-sports" role="alert"></p>
+
+      <section class="sports-card" aria-live="polite">
+        <h2 class="sports-section-title" id="titulo-tabela-sports">Classificação</h2>
+        <div class="sports-table-wrap">
+          <table class="sports-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>PTS</th>
+                <th>J</th>
+                <th>V</th>
+                <th>E</th>
+                <th>D</th>
+                <th>SG</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-sports">
+              <tr>
+                <td colspan="8">Selecione ou aguarde o carregamento do campeonato.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sports-card" aria-live="polite">
+        <h2 class="sports-section-title" id="titulo-partidas-sports">Partidas da Rodada</h2>
+        <div class="matches-list" id="lista-partidas-sports">
+          <div class="match-box">
+            <p class="match-meta">Nenhuma partida carregada no momento.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
       <div class="author-profile">
         <img
@@ -1092,6 +1222,9 @@
   <script>
     const WEATHERAPI_KEY = 'e7c72bb28e3b4369ba7125850260712';
     const CIDADE_PADRAO_CLIMA = 'Florianopolis';
+
+    const API_FUTEBOL_BASE_URL = 'https://api.api-futebol.com.br/v1';
+    const API_FUTEBOL_TOKEN = 'live_ab062d48e4c812310e73d6c8860fc4';
 
     const FRASES_DO_DIA = [
       'Tenha Fé!',
@@ -1451,6 +1584,7 @@
     ];
 
     const MS_POR_DIA = 86400000;
+    const CACHE_TTL_MS = 3 * 60 * 1000;
 
     const elDias = document.getElementById('dias');
     const elHoras = document.getElementById('horas');
@@ -1504,10 +1638,207 @@
     const climaVento = document.getElementById('clima-vento');
     const gradePrevisaoDias = document.getElementById('grade-previsao-dias');
 
+    const selectCampeonato = document.getElementById('select-campeonato');
+    const btnAtualizarSports = document.getElementById('btn-atualizar-sports');
+    const erroSports = document.getElementById('erro-sports');
+    const tituloTabelaSports = document.getElementById('titulo-tabela-sports');
+    const corpoTabelaSports = document.getElementById('corpo-tabela-sports');
+    const tituloPartidasSports = document.getElementById('titulo-partidas-sports');
+    const listaPartidasSports = document.getElementById('lista-partidas-sports');
+
     let indiceFraseAtual = null;
     let ultimoCalculoVividos = null;
     let signoSelecionadoIdx = 0;
     let climaCarregado = false;
+    let sportsCarregado = false;
+    let campeonatosCache = [];
+
+    function lerCacheSports(chave) {
+      try {
+        const bruto = sessionStorage.getItem(chave);
+        if (!bruto) return null;
+        const parsed = JSON.parse(bruto);
+        if (!parsed || Date.now() - parsed.timestamp > CACHE_TTL_MS) {
+          sessionStorage.removeItem(chave);
+          return null;
+        }
+        return parsed.dados;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function salvarCacheSports(chave, dados) {
+      try {
+        sessionStorage.setItem(chave, JSON.stringify({
+          timestamp: Date.now(),
+          dados
+        }));
+      } catch (e) {}
+    }
+
+    async function apiFutebolFetch(endpoint, ignorarCache = false) {
+      const cacheKey = `matheus_sports_${endpoint}`;
+      if (!ignorarCache) {
+        const emCache = lerCacheSports(cacheKey);
+        if (emCache) return emCache;
+      }
+
+      const resp = await fetch(`${API_FUTEBOL_BASE_URL}${endpoint}`, {
+        headers: {
+          'Authorization': `Bearer ${API_FUTEBOL_TOKEN}`,
+          'Accept': 'application/json'
+        }
+      });
+
+      let data = null;
+      try {
+        data = await resp.json();
+      } catch (e) {
+        data = null;
+      }
+
+      if (resp.status === 429) {
+        throw new Error('Limite de pedidos da API Futebol atingido (429). Aguarde 1 minuto e clique em Atualizar.');
+      }
+
+      if (!resp.ok || (data && data.mensagem && !Array.isArray(data) && !data.tabela && !data.partidas)) {
+        throw new Error((data && data.mensagem) || `Falha na API Futebol (${resp.status}).`);
+      }
+
+      salvarCacheSports(cacheKey, data);
+      return data;
+    }
+
+    function renderizarTabelaSports(dadosTabela) {
+      const linhas = Array.isArray(dadosTabela)
+        ? dadosTabela
+        : (dadosTabela && Array.isArray(dadosTabela.tabela) ? dadosTabela.tabela : []);
+
+      if (!linhas.length) {
+        corpoTabelaSports.innerHTML = '<tr><td colspan="8">Tabela não disponível para este campeonato no momento.</td></tr>';
+        return;
+      }
+
+      corpoTabelaSports.innerHTML = linhas.map((item, idx) => {
+        const pos = item.posicao ?? (idx + 1);
+        const timeNome = (item.time && (item.time.nome_popular || item.time.nome)) || item.nome_popular || '-';
+        const pts = item.pontos ?? 0;
+        const jogos = item.jogos ?? 0;
+        const vitorias = item.vitorias ?? 0;
+        const empates = item.empates ?? 0;
+        const derrotas = item.derrotas ?? 0;
+        const saldo = item.saldo_gols ?? 0;
+
+        return `
+          <tr>
+            <td><strong>${pos}</strong></td>
+            <td>${timeNome}</td>
+            <td><strong>${pts}</strong></td>
+            <td>${jogos}</td>
+            <td>${vitorias}</td>
+            <td>${empates}</td>
+            <td>${derrotas}</td>
+            <td>${saldo}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderizarPartidasSports(dadosRodada) {
+      const partidas = Array.isArray(dadosRodada)
+        ? dadosRodada
+        : (dadosRodada && Array.isArray(dadosRodada.partidas) ? dadosRodada.partidas : []);
+
+      if (!partidas.length) {
+        listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Nenhuma partida encontrada para esta rodada.</p></div>';
+        return;
+      }
+
+      listaPartidasSports.innerHTML = partidas.map((p) => {
+        const mandante = (p.time_mandante && (p.time_mandante.nome_popular || p.time_mandante.nome)) || 'Mandante';
+        const visitante = (p.time_visitante && (p.time_visitante.nome_popular || p.time_visitante.nome)) || 'Visitante';
+        const placar = p.placar || `${p.placar_mandante ?? '-'} x ${p.placar_visitante ?? '-'}`;
+        const status = p.status || p.data_realizacao || '';
+        return `
+          <div class="match-box">
+            <p class="match-teams">${mandante} vs ${visitante}</p>
+            <p class="match-score">${placar}</p>
+            <p class="match-meta">${status}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function carregarDetalhesCampeonato(campeonatoId, ignorarCache = false) {
+      if (!campeonatoId) return;
+      erroSports.textContent = '';
+
+      const campObj = campeonatosCache.find((c) => String(c.campeonato_id) === String(campeonatoId));
+      const rodadaAtual = (campObj && campObj.rodada_atual && (campObj.rodada_atual.rodada || campObj.rodada_atual.nome)) || 1;
+
+      tituloTabelaSports.textContent = `Classificação — ${(campObj && campObj.nome) || 'Campeonato'}`;
+      tituloPartidasSports.textContent = `Partidas — Rodada ${rodadaAtual}`;
+      corpoTabelaSports.innerHTML = '<tr><td colspan="8">Carregando tabela...</td></tr>';
+      listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Carregando partidas...</p></div>';
+
+      try {
+        const tabelaData = await apiFutebolFetch(`/campeonatos/${campeonatoId}/tabela`, ignorarCache);
+        renderizarTabelaSports(tabelaData);
+      } catch (errTabela) {
+        corpoTabelaSports.innerHTML = `<tr><td colspan="8">${errTabela.message}</td></tr>`;
+        if (String(errTabela.message).includes('429')) {
+          erroSports.textContent = errTabela.message;
+          listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Aguarde o limite da API redefinir antes de nova consulta.</p></div>';
+          return;
+        }
+      }
+
+      try {
+        const rodadaData = await apiFutebolFetch(`/campeonatos/${campeonatoId}/rodadas/${encodeURIComponent(rodadaAtual)}`, ignorarCache);
+        renderizarPartidasSports(rodadaData);
+      } catch (errRodada) {
+        listaPartidasSports.innerHTML = `<div class="match-box"><p class="match-meta">${errRodada.message}</p></div>`;
+      }
+    }
+
+    async function carregarCampeonatosSports(ignorarCache = false) {
+      erroSports.textContent = '';
+      selectCampeonato.innerHTML = '<option value="">Carregando campeonatos...</option>';
+
+      try {
+        const lista = await apiFutebolFetch('/campeonatos', ignorarCache);
+        campeonatosCache = Array.isArray(lista) ? lista : [];
+
+        if (!campeonatosCache.length) {
+          selectCampeonato.innerHTML = '<option value="">Nenhum campeonato disponível</option>';
+          return;
+        }
+
+        sportsCarregado = true;
+        selectCampeonato.innerHTML = campeonatosCache.map((c) => (
+          `<option value="${c.campeonato_id}">${c.nome} (${c.edicao_atual?.nome || c.temporada || ''})</option>`
+        )).join('');
+
+        await carregarDetalhesCampeonato(selectCampeonato.value, ignorarCache);
+      } catch (err) {
+        erroSports.textContent = err.message || 'Erro ao carregar campeonatos da API Futebol.';
+        selectCampeonato.innerHTML = '<option value="">Falha ao carregar campeonatos</option>';
+      }
+    }
+
+    selectCampeonato.addEventListener('change', () => {
+      carregarDetalhesCampeonato(selectCampeonato.value, false);
+    });
+
+    btnAtualizarSports.addEventListener('click', () => {
+      sportsCarregado = false;
+      if (selectCampeonato.value && campeonatosCache.length) {
+        carregarDetalhesCampeonato(selectCampeonato.value, true);
+      } else {
+        carregarCampeonatosSports(true);
+      }
+    });
 
     function formatarDataIsoCurta(isoDate) {
       if (!isoDate) return '';
@@ -1651,6 +1982,10 @@
 
         if (alvoId === 'pagina-clima' && !climaCarregado) {
           buscarPrevisaoTempo(inputCidadeClima.value || CIDADE_PADRAO_CLIMA);
+        }
+
+        if (alvoId === 'pagina-sports' && !sportsCarregado) {
+          carregarCampeonatosSports();
         }
       });
     });
@@ -2015,8 +2350,7 @@
     function obterIndiceFraseDoDia(data) {
       const inicioAno = new Date(data.getFullYear(), 0, 0);
       const diff = (data - inicioAno) + ((inicioAno.getTimezoneOffset() - data.getTimezoneOffset()) * 60 * 1000);
-      const diaDoAno = Math.floor(diff / MS_POR_DIA);
-      return diaDoAno % FRASES_DO_DIA.length;
+      return Math.floor(diff / MS_POR_DIA) % FRASES_DO_DIA.length;
     }
 
     function mostrarFrase(indice) {
