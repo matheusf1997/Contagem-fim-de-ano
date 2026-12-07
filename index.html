@@ -358,7 +358,7 @@
     }
 
     .lived-form {
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto 12px;
       display: flex;
       align-items: center;
@@ -369,7 +369,7 @@
 
     .date-input {
       flex: 1;
-      min-width: 210px;
+      min-width: 190px;
       padding: 12px 16px;
       border-radius: 14px;
       border: 1px solid var(--btn-border);
@@ -380,6 +380,11 @@
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s ease;
+    }
+
+    .season-input {
+      max-width: 120px;
+      min-width: 96px;
     }
 
     .date-input:focus {
@@ -1130,13 +1135,25 @@
     <div class="page-section" id="pagina-sports">
       <h1>Matheus Sports</h1>
       <p class="subtitle">
-        Acompanhe campeonatos, tabela de classificação e partidas de futebol com dados da API Futebol.
+        Acompanhe campeonatos, tabela de classificação e partidas de futebol com dados da TheSportsDB.
       </p>
 
       <div class="lived-form">
-        <select id="select-campeonato" class="date-input" aria-label="Selecione o campeonato">
-          <option value="">Carregando campeonatos...</option>
+        <select id="select-campeonato" class="date-input" aria-label="Selecione a competição">
+          <option value="4328">English Premier League</option>
+          <option value="4335">Spanish La Liga</option>
+          <option value="4332">Italian Serie A</option>
+          <option value="4331">German Bundesliga</option>
+          <option value="4334">French Ligue 1</option>
+          <option value="4351">Brazilian Serie A</option>
         </select>
+        <input
+          type="text"
+          id="input-temporada-sports"
+          class="date-input season-input"
+          aria-label="Temporada"
+          value="2026"
+        />
         <button type="button" class="calc-btn" id="btn-atualizar-sports">Atualizar</button>
       </div>
 
@@ -1160,7 +1177,7 @@
             </thead>
             <tbody id="corpo-tabela-sports">
               <tr>
-                <td colspan="8">Selecione ou aguarde o carregamento do campeonato.</td>
+                <td colspan="8">Selecione ou aguarde o carregamento da competição.</td>
               </tr>
             </tbody>
           </table>
@@ -1168,7 +1185,7 @@
       </section>
 
       <section class="sports-card" aria-live="polite">
-        <h2 class="sports-section-title" id="titulo-partidas-sports">Partidas da Rodada</h2>
+        <h2 class="sports-section-title" id="titulo-partidas-sports">Últimas Partidas</h2>
         <div class="matches-list" id="lista-partidas-sports">
           <div class="match-box">
             <p class="match-meta">Nenhuma partida carregada no momento.</p>
@@ -1223,8 +1240,7 @@
     const WEATHERAPI_KEY = 'e7c72bb28e3b4369ba7125850260712';
     const CIDADE_PADRAO_CLIMA = 'Florianopolis';
 
-    const API_FUTEBOL_BASE_URL = 'https://api.api-futebol.com.br/v1';
-    const API_FUTEBOL_TOKEN = 'live_ab062d48e4c812310e73d6c8860fc4';
+    const SPORTSDB_BASE_URL = 'https://www.thesportsdb.com/api/v1/json/123';
 
     const FRASES_DO_DIA = [
       'Tenha Fé!',
@@ -1639,6 +1655,7 @@
     const gradePrevisaoDias = document.getElementById('grade-previsao-dias');
 
     const selectCampeonato = document.getElementById('select-campeonato');
+    const inputTemporadaSports = document.getElementById('input-temporada-sports');
     const btnAtualizarSports = document.getElementById('btn-atualizar-sports');
     const erroSports = document.getElementById('erro-sports');
     const tituloTabelaSports = document.getElementById('titulo-tabela-sports');
@@ -1651,7 +1668,6 @@
     let signoSelecionadoIdx = 0;
     let climaCarregado = false;
     let sportsCarregado = false;
-    let campeonatosCache = [];
 
     function lerCacheSports(chave) {
       try {
@@ -1677,58 +1693,43 @@
       } catch (e) {}
     }
 
-    async function apiFutebolFetch(endpoint, ignorarCache = false) {
-      const cacheKey = `matheus_sports_${endpoint}`;
+    async function sportsDbFetch(endpoint, ignorarCache = false) {
+      const cacheKey = `matheus_sports_tsdb_${endpoint}`;
       if (!ignorarCache) {
         const emCache = lerCacheSports(cacheKey);
         if (emCache) return emCache;
       }
 
-      const resp = await fetch(`${API_FUTEBOL_BASE_URL}${endpoint}`, {
-        headers: {
-          'Authorization': `Bearer ${API_FUTEBOL_TOKEN}`,
-          'Accept': 'application/json'
-        }
-      });
-
-      let data = null;
-      try {
-        data = await resp.json();
-      } catch (e) {
-        data = null;
-      }
-
+      const resp = await fetch(`${SPORTSDB_BASE_URL}${endpoint}`);
       if (resp.status === 429) {
-        throw new Error('Limite de pedidos da API Futebol atingido (429). Aguarde 1 minuto e clique em Atualizar.');
+        throw new Error('Limite de pedidos atingido. Aguarde um instante e clique em Atualizar.');
+      }
+      if (!resp.ok) {
+        throw new Error(`Falha ao consultar dados esportivos (${resp.status}).`);
       }
 
-      if (!resp.ok || (data && data.mensagem && !Array.isArray(data) && !data.tabela && !data.partidas)) {
-        throw new Error((data && data.mensagem) || `Falha na API Futebol (${resp.status}).`);
-      }
-
+      const data = await resp.json();
       salvarCacheSports(cacheKey, data);
       return data;
     }
 
-    function renderizarTabelaSports(dadosTabela) {
-      const linhas = Array.isArray(dadosTabela)
-        ? dadosTabela
-        : (dadosTabela && Array.isArray(dadosTabela.tabela) ? dadosTabela.tabela : []);
+    function renderizarTabelaSportsTSDB(data) {
+      const linhas = (data && Array.isArray(data.table)) ? data.table : [];
 
       if (!linhas.length) {
-        corpoTabelaSports.innerHTML = '<tr><td colspan="8">Tabela não disponível para este campeonato no momento.</td></tr>';
+        corpoTabelaSports.innerHTML = '<tr><td colspan="8">Tabela não disponível para esta temporada no momento.</td></tr>';
         return;
       }
 
       corpoTabelaSports.innerHTML = linhas.map((item, idx) => {
-        const pos = item.posicao ?? (idx + 1);
-        const timeNome = (item.time && (item.time.nome_popular || item.time.nome)) || item.nome_popular || '-';
-        const pts = item.pontos ?? 0;
-        const jogos = item.jogos ?? 0;
-        const vitorias = item.vitorias ?? 0;
-        const empates = item.empates ?? 0;
-        const derrotas = item.derrotas ?? 0;
-        const saldo = item.saldo_gols ?? 0;
+        const pos = item.intRank ?? (idx + 1);
+        const timeNome = item.strTeam || '-';
+        const pts = item.intPoints ?? 0;
+        const jogos = item.intPlayed ?? 0;
+        const vitorias = item.intWin ?? 0;
+        const empates = item.intDraw ?? 0;
+        const derrotas = item.intLoss ?? 0;
+        const saldo = item.intGoalDifference ?? 0;
 
         return `
           <tr>
@@ -1745,99 +1746,68 @@
       }).join('');
     }
 
-    function renderizarPartidasSports(dadosRodada) {
-      const partidas = Array.isArray(dadosRodada)
-        ? dadosRodada
-        : (dadosRodada && Array.isArray(dadosRodada.partidas) ? dadosRodada.partidas : []);
+    function renderizarPartidasSportsTSDB(data) {
+      const eventos = (data && Array.isArray(data.results))
+        ? data.results
+        : ((data && Array.isArray(data.events)) ? data.events.slice(0, 10) : []);
 
-      if (!partidas.length) {
-        listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Nenhuma partida encontrada para esta rodada.</p></div>';
+      if (!eventos.length) {
+        listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Nenhuma partida encontrada para esta competição.</p></div>';
         return;
       }
 
-      listaPartidasSports.innerHTML = partidas.map((p) => {
-        const mandante = (p.time_mandante && (p.time_mandante.nome_popular || p.time_mandante.nome)) || 'Mandante';
-        const visitante = (p.time_visitante && (p.time_visitante.nome_popular || p.time_visitante.nome)) || 'Visitante';
-        const placar = p.placar || `${p.placar_mandante ?? '-'} x ${p.placar_visitante ?? '-'}`;
-        const status = p.status || p.data_realizacao || '';
+      listaPartidasSports.innerHTML = eventos.map((ev) => {
+        const mandante = ev.strHomeTeam || 'Mandante';
+        const visitante = ev.strAwayTeam || 'Visitante';
+        const gMandante = ev.intHomeScore !== null && ev.intHomeScore !== undefined && ev.intHomeScore !== '' ? ev.intHomeScore : '-';
+        const gVisitante = ev.intAwayScore !== null && ev.intAwayScore !== undefined && ev.intAwayScore !== '' ? ev.intAwayScore : '-';
+        const placar = `${gMandante} x ${gVisitante}`;
+        const dataJogo = ev.dateEvent ? formatarDataIsoCurta(ev.dateEvent) : '';
+        const status = ev.strStatus || '';
         return `
           <div class="match-box">
             <p class="match-teams">${mandante} vs ${visitante}</p>
             <p class="match-score">${placar}</p>
-            <p class="match-meta">${status}</p>
+            <p class="match-meta">${[status, dataJogo].filter(Boolean).join(' • ')}</p>
           </div>
         `;
       }).join('');
     }
 
-    async function carregarDetalhesCampeonato(campeonatoId, ignorarCache = false) {
-      if (!campeonatoId) return;
+    async function carregarMatheusSports(ignorarCache = false) {
+      const leagueId = selectCampeonato.value || '4328';
+      const temporada = String(inputTemporadaSports.value || '2026').trim();
+      const nomeLiga = selectCampeonato.options[selectCampeonato.selectedIndex]?.text || 'Competição';
+
       erroSports.textContent = '';
-
-      const campObj = campeonatosCache.find((c) => String(c.campeonato_id) === String(campeonatoId));
-      const rodadaAtual = (campObj && campObj.rodada_atual && (campObj.rodada_atual.rodada || campObj.rodada_atual.nome)) || 1;
-
-      tituloTabelaSports.textContent = `Classificação — ${(campObj && campObj.nome) || 'Campeonato'}`;
-      tituloPartidasSports.textContent = `Partidas — Rodada ${rodadaAtual}`;
-      corpoTabelaSports.innerHTML = '<tr><td colspan="8">Carregando tabela...</td></tr>';
+      tituloTabelaSports.textContent = `Classificação — ${nomeLiga} (${temporada})`;
+      tituloPartidasSports.textContent = `Últimas Partidas — ${nomeLiga}`;
+      corpoTabelaSports.innerHTML = '<tr><td colspan="8">Carregando classificação...</td></tr>';
       listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Carregando partidas...</p></div>';
 
       try {
-        const tabelaData = await apiFutebolFetch(`/campeonatos/${campeonatoId}/tabela`, ignorarCache);
-        renderizarTabelaSports(tabelaData);
+        const tabelaData = await sportsDbFetch(`/lookuptable.php?l=${encodeURIComponent(leagueId)}&s=${encodeURIComponent(temporada)}`, ignorarCache);
+        renderizarTabelaSportsTSDB(tabelaData);
       } catch (errTabela) {
         corpoTabelaSports.innerHTML = `<tr><td colspan="8">${errTabela.message}</td></tr>`;
-        if (String(errTabela.message).includes('429')) {
-          erroSports.textContent = errTabela.message;
-          listaPartidasSports.innerHTML = '<div class="match-box"><p class="match-meta">Aguarde o limite da API redefinir antes de nova consulta.</p></div>';
-          return;
-        }
       }
 
       try {
-        const rodadaData = await apiFutebolFetch(`/campeonatos/${campeonatoId}/rodadas/${encodeURIComponent(rodadaAtual)}`, ignorarCache);
-        renderizarPartidasSports(rodadaData);
-      } catch (errRodada) {
-        listaPartidasSports.innerHTML = `<div class="match-box"><p class="match-meta">${errRodada.message}</p></div>`;
+        const partidasData = await sportsDbFetch(`/eventslast.php?id=${encodeURIComponent(leagueId)}`, ignorarCache);
+        renderizarPartidasSportsTSDB(partidasData);
+      } catch (errPartidas) {
+        listaPartidasSports.innerHTML = `<div class="match-box"><p class="match-meta">${errPartidas.message}</p></div>`;
       }
-    }
 
-    async function carregarCampeonatosSports(ignorarCache = false) {
-      erroSports.textContent = '';
-      selectCampeonato.innerHTML = '<option value="">Carregando campeonatos...</option>';
-
-      try {
-        const lista = await apiFutebolFetch('/campeonatos', ignorarCache);
-        campeonatosCache = Array.isArray(lista) ? lista : [];
-
-        if (!campeonatosCache.length) {
-          selectCampeonato.innerHTML = '<option value="">Nenhum campeonato disponível</option>';
-          return;
-        }
-
-        sportsCarregado = true;
-        selectCampeonato.innerHTML = campeonatosCache.map((c) => (
-          `<option value="${c.campeonato_id}">${c.nome} (${c.edicao_atual?.nome || c.temporada || ''})</option>`
-        )).join('');
-
-        await carregarDetalhesCampeonato(selectCampeonato.value, ignorarCache);
-      } catch (err) {
-        erroSports.textContent = err.message || 'Erro ao carregar campeonatos da API Futebol.';
-        selectCampeonato.innerHTML = '<option value="">Falha ao carregar campeonatos</option>';
-      }
+      sportsCarregado = true;
     }
 
     selectCampeonato.addEventListener('change', () => {
-      carregarDetalhesCampeonato(selectCampeonato.value, false);
+      carregarMatheusSports(false);
     });
 
     btnAtualizarSports.addEventListener('click', () => {
-      sportsCarregado = false;
-      if (selectCampeonato.value && campeonatosCache.length) {
-        carregarDetalhesCampeonato(selectCampeonato.value, true);
-      } else {
-        carregarCampeonatosSports(true);
-      }
+      carregarMatheusSports(true);
     });
 
     function formatarDataIsoCurta(isoDate) {
@@ -1985,7 +1955,7 @@
         }
 
         if (alvoId === 'pagina-sports' && !sportsCarregado) {
-          carregarCampeonatosSports();
+          carregarMatheusSports(false);
         }
       });
     });
