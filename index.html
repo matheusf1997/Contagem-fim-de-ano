@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva, Dias Vividos e Signos</title>
+  <title>Contagem Regressiva, Dias Vividos, Signos e Clima</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -11,46 +11,50 @@
     :root,
     [data-theme="dark"] {
       --bg-dark: #070b14;
-      --bg-card: rgba(255, 255, 255, 0.05);
-      --border-card: rgba(255, 255, 255, 0.12);
+      --bg-image: url("./background-champanhe.jpg");
+      --bg-overlay: linear-gradient(180deg, rgba(7, 11, 20, 0.52) 0%, rgba(7, 11, 20, 0.68) 100%);
+      --bg-card: rgba(15, 23, 42, 0.58);
+      --border-card: rgba(255, 255, 255, 0.16);
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-muted: #e2e8f0;
       --accent-gold: #fbbf24;
       --accent-rose: #fb7185;
       --accent-cyan: #38bdf8;
-      --box-bg: rgba(15, 23, 42, 0.72);
-      --box-border: rgba(255, 255, 255, 0.09);
-      --author-bg: rgba(15, 23, 42, 0.55);
-      --btn-bg: rgba(255, 255, 255, 0.06);
-      --btn-border: rgba(255, 255, 255, 0.14);
-      --glow-opacity: 0.45;
-      --shadow-card: 0 25px 80px rgba(0, 0, 0, 0.55);
+      --box-bg: rgba(15, 23, 42, 0.76);
+      --box-border: rgba(255, 255, 255, 0.12);
+      --author-bg: rgba(15, 23, 42, 0.68);
+      --btn-bg: rgba(255, 255, 255, 0.1);
+      --btn-border: rgba(255, 255, 255, 0.18);
+      --glow-opacity: 0.25;
+      --shadow-card: 0 25px 80px rgba(0, 0, 0, 0.65);
       --title-gradient: linear-gradient(135deg, #ffffff 15%, #fde68a 55%, #fda4af 100%);
-      --quote-bg: rgba(251, 191, 36, 0.08);
-      --quote-border: rgba(251, 191, 36, 0.28);
-      --input-bg: rgba(15, 23, 42, 0.85);
+      --quote-bg: rgba(251, 191, 36, 0.14);
+      --quote-border: rgba(251, 191, 36, 0.36);
+      --input-bg: rgba(15, 23, 42, 0.88);
     }
 
     [data-theme="light"] {
       --bg-dark: #f1f5f9;
+      --bg-image: url("./background-champanhe.jpg");
+      --bg-overlay: linear-gradient(180deg, rgba(241, 245, 249, 0.62) 0%, rgba(241, 245, 249, 0.76) 100%);
       --bg-card: rgba(255, 255, 255, 0.82);
-      --border-card: rgba(15, 23, 42, 0.1);
+      --border-card: rgba(15, 23, 42, 0.14);
       --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-muted: #1e293b;
       --accent-gold: #d97706;
       --accent-rose: #e11d48;
       --accent-cyan: #0284c7;
-      --box-bg: rgba(255, 255, 255, 0.92);
-      --box-border: rgba(15, 23, 42, 0.08);
+      --box-bg: rgba(255, 255, 255, 0.9);
+      --box-border: rgba(15, 23, 42, 0.1);
       --author-bg: rgba(248, 250, 252, 0.9);
-      --btn-bg: rgba(15, 23, 42, 0.04);
-      --btn-border: rgba(15, 23, 42, 0.14);
-      --glow-opacity: 0.25;
-      --shadow-card: 0 20px 60px rgba(15, 23, 42, 0.1);
+      --btn-bg: rgba(15, 23, 42, 0.06);
+      --btn-border: rgba(15, 23, 42, 0.16);
+      --glow-opacity: 0.18;
+      --shadow-card: 0 20px 60px rgba(15, 23, 42, 0.16);
       --title-gradient: linear-gradient(135deg, #0f172a 15%, #b45309 60%, #be123c 100%);
-      --quote-bg: rgba(217, 119, 6, 0.08);
-      --quote-border: rgba(217, 119, 6, 0.26);
-      --input-bg: rgba(255, 255, 255, 0.96);
+      --quote-bg: rgba(217, 119, 6, 0.12);
+      --quote-border: rgba(217, 119, 6, 0.3);
+      --input-bg: rgba(255, 255, 255, 0.95);
     }
 
     * {
@@ -63,6 +67,11 @@
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-dark);
+      background-image: var(--bg-overlay), var(--bg-image);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -144,8 +153,8 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.34);
       color: var(--accent-gold);
     }
 
@@ -175,7 +184,7 @@
     }
 
     .nav-tab.active {
-      background: rgba(251, 191, 36, 0.18);
+      background: rgba(251, 191, 36, 0.2);
       color: var(--text-main);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
@@ -210,12 +219,12 @@
     }
 
     .quote-btn {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.38);
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.4);
     }
 
     .quote-btn:hover {
-      background: rgba(251, 191, 36, 0.22);
+      background: rgba(251, 191, 36, 0.24);
     }
 
     .quote-box {
@@ -258,13 +267,13 @@
     }
 
     .story-btn {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(251, 113, 133, 0.22));
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.24));
       border-color: rgba(251, 113, 133, 0.45);
     }
 
     .story-btn:hover {
       border-color: var(--accent-rose);
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(251, 113, 133, 0.3));
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.32), rgba(251, 113, 133, 0.32));
     }
 
     .quote-feedback {
@@ -337,8 +346,8 @@
       margin-bottom: 24px;
       padding: 16px 20px;
       border-radius: 16px;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(251, 113, 133, 0.18));
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(251, 113, 133, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.42);
       color: var(--text-main);
       font-weight: 600;
       font-size: 1rem;
@@ -348,7 +357,6 @@
       display: block;
     }
 
-    /* Página interna: Dias Vividos */
     .lived-form {
       max-width: 480px;
       margin: 0 auto 12px;
@@ -469,7 +477,6 @@
       min-height: 20px;
     }
 
-    /* Página interna: Signos */
     .zodiac-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -499,7 +506,7 @@
     }
 
     .zodiac-btn.active {
-      background: rgba(251, 191, 36, 0.16);
+      background: rgba(251, 191, 36, 0.18);
       border-color: var(--accent-gold);
     }
 
@@ -542,6 +549,137 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    /* Página interna: Previsão do Tempo */
+    .weather-quick-cities {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .weather-current-card {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      padding: 24px 22px;
+      border-radius: 22px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      text-align: left;
+    }
+
+    .weather-current-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .weather-city-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .weather-region {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .weather-temp-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-temp-main {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-condition-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: capitalize;
+    }
+
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .weather-metric {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+    }
+
+    .weather-metric-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .weather-metric-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .weather-forecast-grid {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .weather-day-card {
+      padding: 16px 12px;
+      border-radius: 18px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      text-align: center;
+    }
+
+    .weather-day-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .weather-day-icon {
+      width: 44px;
+      height: 44px;
+      margin: 2px auto 6px;
+      display: block;
+    }
+
+    .weather-day-temps {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .weather-day-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     .footer-info {
@@ -675,6 +813,11 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .weather-metrics,
+      .weather-forecast-grid {
+        grid-template-columns: 1fr;
+      }
+
       .time-box {
         padding: 18px 10px;
       }
@@ -725,6 +868,9 @@
       <button type="button" class="nav-tab" id="tab-signos" data-target="pagina-signos">
         Signos
       </button>
+      <button type="button" class="nav-tab" id="tab-clima" data-target="pagina-clima">
+        Previsão do Tempo
+      </button>
     </nav>
 
     <div class="quote-box" id="caixa-frase" aria-live="polite">
@@ -743,7 +889,6 @@
       <span class="quote-feedback" id="feedback-frase"></span>
     </div>
 
-    <!-- Página 1: Contagem Regressiva -->
     <div class="page-section active" id="pagina-contagem">
       <h1 id="titulo-ano">Fim do Ano</h1>
       <p class="subtitle" id="subtitulo-contagem">
@@ -778,7 +923,6 @@
       </p>
     </div>
 
-    <!-- Página 2: Dias Vividos -->
     <div class="page-section" id="pagina-dias-vividos">
       <h1>Dias Vividos</h1>
       <p class="subtitle">
@@ -819,7 +963,6 @@
       </section>
     </div>
 
-    <!-- Página 3: Signos -->
     <div class="page-section" id="pagina-signos">
       <h1>Signos do Dia</h1>
       <p class="subtitle">
@@ -841,6 +984,67 @@
         </div>
         <span class="quote-feedback" id="feedback-signo"></span>
       </section>
+    </div>
+
+    <div class="page-section" id="pagina-clima">
+      <h1>Previsão do Tempo</h1>
+      <p class="subtitle">
+        Confira o clima em Florianópolis ou digite qualquer cidade para consultar a previsão atual e dos próximos dias.
+      </p>
+
+      <form class="lived-form" id="form-clima">
+        <input
+          type="text"
+          id="input-cidade-clima"
+          class="date-input"
+          placeholder="Ex.: Florianopolis, Sao Paulo, Curitiba..."
+          aria-label="Nome da cidade"
+          value="Florianopolis"
+        />
+        <button type="submit" class="calc-btn">Buscar cidade</button>
+      </form>
+
+      <div class="weather-quick-cities" aria-label="Cidades rápidas">
+        <button type="button" class="action-btn cidade-rapida" data-cidade="Florianopolis">Florianópolis</button>
+        <button type="button" class="action-btn cidade-rapida" data-cidade="Sao Paulo">São Paulo</button>
+        <button type="button" class="action-btn cidade-rapida" data-cidade="Rio de Janeiro">Rio de Janeiro</button>
+        <button type="button" class="action-btn cidade-rapida" data-cidade="Curitiba">Curitiba</button>
+      </div>
+
+      <p class="lived-error" id="erro-clima" role="alert"></p>
+
+      <section class="weather-current-card" id="cartao-clima-atual" aria-live="polite">
+        <div class="weather-current-top">
+          <div>
+            <h2 class="weather-city-name" id="clima-cidade">Florianópolis</h2>
+            <p class="weather-region" id="clima-regiao">Carregando previsão...</p>
+          </div>
+          <div class="weather-temp-box">
+            <img id="clima-icone" class="weather-day-icon" alt="" style="display:none;" />
+            <div>
+              <span class="weather-temp-main" id="clima-temp">--°C</span>
+              <p class="weather-condition-text" id="clima-condicao"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="weather-metrics">
+          <div class="weather-metric">
+            <span class="weather-metric-label">Sensação térmica</span>
+            <span class="weather-metric-value" id="clima-sensacao">--°C</span>
+          </div>
+          <div class="weather-metric">
+            <span class="weather-metric-label">Umidade</span>
+            <span class="weather-metric-value" id="clima-umidade">--%</span>
+          </div>
+          <div class="weather-metric">
+            <span class="weather-metric-label">Vento</span>
+            <span class="weather-metric-value" id="clima-vento">-- km/h</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="weather-forecast-grid" id="grade-previsao-dias" aria-label="Próximos dias"></section>
     </div>
 
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
@@ -886,6 +1090,9 @@
   </main>
 
   <script>
+    const WEATHERAPI_KEY = 'e7c72bb28e3b4369ba7125850260712';
+    const CIDADE_PADRAO_CLIMA = 'Florianopolis';
+
     const FRASES_DO_DIA = [
       'Tenha Fé!',
       'Tenha Esperança!',
@@ -1284,9 +1491,97 @@
     const btnCopiarSigno = document.getElementById('btn-copiar-signo');
     const feedbackSigno = document.getElementById('feedback-signo');
 
+    const formClima = document.getElementById('form-clima');
+    const inputCidadeClima = document.getElementById('input-cidade-clima');
+    const erroClima = document.getElementById('erro-clima');
+    const climaCidade = document.getElementById('clima-cidade');
+    const climaRegiao = document.getElementById('clima-regiao');
+    const climaIcone = document.getElementById('clima-icone');
+    const climaTemp = document.getElementById('clima-temp');
+    const climaCondicao = document.getElementById('clima-condicao');
+    const climaSensacao = document.getElementById('clima-sensacao');
+    const climaUmidade = document.getElementById('clima-umidade');
+    const climaVento = document.getElementById('clima-vento');
+    const gradePrevisaoDias = document.getElementById('grade-previsao-dias');
+
     let indiceFraseAtual = null;
     let ultimoCalculoVividos = null;
     let signoSelecionadoIdx = 0;
+    let climaCarregado = false;
+
+    function formatarDataIsoCurta(isoDate) {
+      if (!isoDate) return '';
+      const partes = isoDate.split('-');
+      if (partes.length !== 3) return isoDate;
+      return `${partes[2]}/${partes[1]}`;
+    }
+
+    async function buscarPrevisaoTempo(cidade) {
+      const consulta = String(cidade || '').trim() || CIDADE_PADRAO_CLIMA;
+      erroClima.textContent = '';
+
+      if (!WEATHERAPI_KEY || WEATHERAPI_KEY === 'SUA_CHAVE_WEATHERAPI_AQUI') {
+        erroClima.textContent = 'Adicione sua chave da WeatherAPI.com na constante WEATHERAPI_KEY dentro do código.';
+        climaRegiao.textContent = 'Chave da API não configurada';
+        return;
+      }
+
+      climaRegiao.textContent = 'Buscando previsão...';
+
+      try {
+        const url = `https://api.weatherapi.com/v1/forecast.json?key=${encodeURIComponent(WEATHERAPI_KEY)}&q=${encodeURIComponent(consulta)}&days=3&lang=pt`;
+        const resposta = await fetch(url);
+        const dados = await resposta.json();
+
+        if (!resposta.ok || dados.error) {
+          throw new Error((dados.error && dados.error.message) || 'Cidade não encontrada.');
+        }
+
+        climaCarregado = true;
+        climaCidade.textContent = dados.location.name;
+        climaRegiao.textContent = `${dados.location.region ? dados.location.region + ' • ' : ''}${dados.location.country}`;
+        climaTemp.textContent = `${Math.round(dados.current.temp_c)}°C`;
+        climaCondicao.textContent = dados.current.condition.text;
+        climaSensacao.textContent = `${Math.round(dados.current.feelslike_c)}°C`;
+        climaUmidade.textContent = `${dados.current.humidity}%`;
+        climaVento.textContent = `${Math.round(dados.current.wind_kph)} km/h`;
+
+        if (dados.current.condition.icon) {
+          climaIcone.src = `https:${dados.current.condition.icon}`;
+          climaIcone.alt = dados.current.condition.text;
+          climaIcone.style.display = 'block';
+        }
+
+        const forecastDays = (dados.forecast && dados.forecast.forecastday) || [];
+        gradePrevisaoDias.innerHTML = forecastDays.map((diaItem) => {
+          const iconeSrc = diaItem.day.condition.icon ? `https:${diaItem.day.condition.icon}` : '';
+          return `
+            <div class="weather-day-card">
+              <p class="weather-day-title">${formatarDataIsoCurta(diaItem.date)}</p>
+              ${iconeSrc ? `<img src="${iconeSrc}" alt="${diaItem.day.condition.text}" class="weather-day-icon" />` : ''}
+              <p class="weather-day-temps">${Math.round(diaItem.day.maxtemp_c)}° / ${Math.round(diaItem.day.mintemp_c)}°C</p>
+              <p class="weather-day-desc">${diaItem.day.condition.text}</p>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        erroClima.textContent = err.message || 'Não foi possível carregar a previsão do tempo.';
+        climaRegiao.textContent = 'Tente buscar outra cidade';
+      }
+    }
+
+    formClima.addEventListener('submit', (event) => {
+      event.preventDefault();
+      buscarPrevisaoTempo(inputCidadeClima.value);
+    });
+
+    document.querySelectorAll('.cidade-rapida').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nomeCidade = btn.getAttribute('data-cidade');
+        inputCidadeClima.value = nomeCidade;
+        buscarPrevisaoTempo(nomeCidade);
+      });
+    });
 
     function obterDiaDoAno(data) {
       const inicioAno = new Date(data.getFullYear(), 0, 0);
@@ -1352,6 +1647,10 @@
         const secaoAlvo = document.getElementById(alvoId);
         if (secaoAlvo) {
           secaoAlvo.classList.add('active');
+        }
+
+        if (alvoId === 'pagina-clima' && !climaCarregado) {
+          buscarPrevisaoTempo(inputCidadeClima.value || CIDADE_PADRAO_CLIMA);
         }
       });
     });
