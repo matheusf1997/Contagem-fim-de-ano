@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva, Dias Vividos, Signos e Clima</title>
+  <title>Contagem Regressiva, Dias Vividos, Signos, Clima e Moedas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@
     }
 
     .lived-form {
-      max-width: 520px;
+      max-width: 620px;
       margin: 0 auto 12px;
       display: flex;
       align-items: center;
@@ -369,7 +369,7 @@
 
     .date-input {
       flex: 1;
-      min-width: 210px;
+      min-width: 170px;
       padding: 12px 16px;
       border-radius: 14px;
       border: 1px solid var(--btn-border);
@@ -380,6 +380,14 @@
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s ease;
+    }
+
+    .amount-input {
+      max-width: 145px;
+    }
+
+    .currency-select {
+      max-width: 155px;
     }
 
     .date-input:focus {
@@ -681,6 +689,47 @@
       color: var(--text-muted);
     }
 
+    .rates-grid {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rate-card {
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      text-align: left;
+    }
+
+    .rate-code {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .rate-name {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .rate-value {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
     .footer-info {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -788,8 +837,9 @@
     }
 
     @media (max-width: 720px) {
-      .zodiac-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .zodiac-grid,
+      .rates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -808,8 +858,9 @@
         gap: 12px;
       }
 
-      .zodiac-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .zodiac-grid,
+      .rates-grid {
+        grid-template-columns: 1fr;
       }
 
       .weather-metrics,
@@ -869,6 +920,9 @@
       </button>
       <button type="button" class="nav-tab" id="tab-clima" data-target="pagina-clima">
         Previsão do Tempo
+      </button>
+      <button type="button" class="nav-tab" id="tab-moedas" data-target="pagina-moedas">
+        Moedas
       </button>
     </nav>
 
@@ -1046,6 +1100,55 @@
       <section class="weather-forecast-grid" id="grade-previsao-dias" aria-label="Próximos dias"></section>
     </div>
 
+    <div class="page-section" id="pagina-moedas">
+      <h1>Cotação de Moedas</h1>
+      <p class="subtitle">
+        Converta valores e acompanhe as taxas de câmbio de referência em tempo real pela API Frankfurter.
+      </p>
+
+      <form class="lived-form" id="form-moedas">
+        <input
+          type="number"
+          id="valor-moeda"
+          class="date-input amount-input"
+          aria-label="Valor para converter"
+          value="100"
+          step="any"
+          min="0"
+          required
+        />
+        <select id="moeda-origem" class="date-input currency-select" aria-label="Moeda de origem">
+          <option value="BRL">BRL — Real</option>
+          <option value="USD">USD — Dólar</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="GBP">GBP — Libra</option>
+          <option value="CAD">CAD — Dólar Can.</option>
+          <option value="JPY">JPY — Iene</option>
+        </select>
+        <button type="button" class="action-btn" id="btn-inverter-moedas" title="Inverter moedas">⇄</button>
+        <select id="moeda-destino" class="date-input currency-select" aria-label="Moeda de destino">
+          <option value="USD" selected>USD — Dólar</option>
+          <option value="BRL">BRL — Real</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="GBP">GBP — Libra</option>
+          <option value="CAD">CAD — Dólar Can.</option>
+          <option value="JPY">JPY — Iene</option>
+        </select>
+        <button type="submit" class="calc-btn">Converter</button>
+        <button type="button" class="action-btn" id="btn-atualizar-moedas">Atualizar</button>
+      </form>
+
+      <p class="lived-error" id="erro-moedas" role="alert"></p>
+
+      <section class="lived-result-card" id="resultado-moedas" aria-live="polite">
+        <span class="lived-days-number" id="valor-convertido">--</span>
+        <span class="lived-days-label" id="resumo-conversao">Selecione um valor e clique em Converter</span>
+        <p class="lived-meta" id="detalhes-moedas">Aguardando cotação...</p>
+      </section>
+
+      <section class="rates-grid" id="grade-cotacoes-moedas" aria-label="Principais cotações"></section>
+    </div>
+
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
       <div class="author-profile">
         <img
@@ -1091,6 +1194,18 @@
   <script>
     const WEATHERAPI_KEY = 'e7c72bb28e3b4369ba7125850260712';
     const CIDADE_PADRAO_CLIMA = 'Florianopolis';
+
+    const FRANKFURTER_BASE_URL = 'https://api.frankfurter.dev/v2';
+    const CACHE_MOEDAS_TTL_MS = 5 * 60 * 1000;
+
+    const NOMES_MOEDAS = {
+      BRL: 'Real Brasileiro',
+      USD: 'Dólar Americano',
+      EUR: 'Euro',
+      GBP: 'Libra Esterlina',
+      CAD: 'Dólar Canadense',
+      JPY: 'Iene Japonês'
+    };
 
     const FRASES_DO_DIA = [
       'Tenha Fé!',
@@ -2473,7 +2588,7 @@
           'Peixes: Cuide do sono como prioridade para amanhecer mais leve.',
           'Peixes: Honre seus limites físicos e emocionais com serenidade.',
           'Peixes: Um ritmo mais suave hoje faz bem ao corpo e à mente.',
-          'Peixes: Respire devagar e recupere seu centro interior.',
+          'Peixes: Respire devagar e recupere o centro interior.',
           'Peixes: Não carregue o mundo nas costas antes de descansar.',
           'Peixes: Feche o dia com compaixão por si mesmo.',
           'Peixes: Respire com calma e confie no seu tempo.',
@@ -2536,10 +2651,193 @@
     const climaVento = document.getElementById('clima-vento');
     const gradePrevisaoDias = document.getElementById('grade-previsao-dias');
 
+    const formMoedas = document.getElementById('form-moedas');
+    const valorMoedaInput = document.getElementById('valor-moeda');
+    const moedaOrigemSelect = document.getElementById('moeda-origem');
+    const moedaDestinoSelect = document.getElementById('moeda-destino');
+    const btnInverterMoedas = document.getElementById('btn-inverter-moedas');
+    const btnAtualizarMoedas = document.getElementById('btn-atualizar-moedas');
+    const erroMoedas = document.getElementById('erro-moedas');
+    const valorConvertidoEl = document.getElementById('valor-convertido');
+    const resumoConversaoEl = document.getElementById('resumo-conversao');
+    const detalhesMoedasEl = document.getElementById('detalhes-moedas');
+    const gradeCotacoesMoedas = document.getElementById('grade-cotacoes-moedas');
+
     let indiceFraseAtual = null;
     let ultimoCalculoVividos = null;
     let signoSelecionadoIdx = 0;
     let climaCarregado = false;
+    let moedasCarregadas = false;
+    let mapaTaxasAtual = {};
+    let baseTaxaAtual = '';
+
+    function formatarMoedaLocal(valor, codigoIso) {
+      try {
+        return new Intl.NumberFormat('pt-BR', {
+          style: 'currency',
+          currency: codigoIso
+        }).format(valor);
+      } catch (e) {
+        return `${valor.toFixed(2)} ${codigoIso}`;
+      }
+    }
+
+    function lerCacheMoedas(chave) {
+      try {
+        const bruto = sessionStorage.getItem(chave);
+        if (!bruto) return null;
+        const parsed = JSON.parse(bruto);
+        if (!parsed || Date.now() - parsed.timestamp > CACHE_MOEDAS_TTL_MS) {
+          sessionStorage.removeItem(chave);
+          return null;
+        }
+        return parsed.dados;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function salvarCacheMoedas(chave, dados) {
+      try {
+        sessionStorage.setItem(chave, JSON.stringify({
+          timestamp: Date.now(),
+          dados
+        }));
+      } catch (e) {}
+    }
+
+    function calcularEExibirConversao(dataReferencia) {
+      const quantia = parseFloat(valorMoedaInput.value);
+      const origem = moedaOrigemSelect.value;
+      const destino = moedaDestinoSelect.value;
+
+      if (Number.isNaN(quantia) || quantia < 0) {
+        erroMoedas.textContent = 'Digite um valor válido igual ou maior que zero.';
+        return;
+      }
+
+      erroMoedas.textContent = '';
+
+      if (origem === destino) {
+        valorConvertidoEl.textContent = formatarMoedaLocal(quantia, destino);
+        resumoConversaoEl.textContent = `${quantia} ${origem} = ${quantia} ${destino}`;
+        detalhesMoedasEl.textContent = dataReferencia ? `Taxa de referência: ${dataReferencia}` : 'Mesma moeda selecionada.';
+        return;
+      }
+
+      const taxa = mapaTaxasAtual[destino];
+      if (typeof taxa !== 'number') {
+        erroMoedas.textContent = 'Cotação não disponível para o par selecionado.';
+        return;
+      }
+
+      const convertido = quantia * taxa;
+      valorConvertidoEl.textContent = formatarMoedaLocal(convertido, destino);
+      resumoConversaoEl.textContent = `${formatarMoedaLocal(quantia, origem)} para ${destino}`;
+      detalhesMoedasEl.textContent =
+        `1 ${origem} = ${taxa.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} ${destino}` +
+        (dataReferencia ? ` • Referência: ${dataReferencia}` : '');
+    }
+
+    function renderizarCartoesMoedas(base, taxasMap) {
+      const codigos = Object.keys(NOMES_MOEDAS).filter((c) => c !== base && typeof taxasMap[c] === 'number');
+      gradeCotacoesMoedas.innerHTML = codigos.map((cod) => {
+        const taxa = taxasMap[cod];
+        return `
+          <div class="rate-card">
+            <span class="rate-code">1 ${base} → ${cod}</span>
+            <span class="rate-name">${NOMES_MOEDAS[cod]}</span>
+            <span class="rate-value">${formatarMoedaLocal(taxa, cod)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function carregarCotacoesMoedas(ignorarCache = false) {
+      const base = moedaOrigemSelect.value || 'BRL';
+      const alvos = Object.keys(NOMES_MOEDAS).filter((c) => c !== base);
+      const endpoint = `/rates?base=${encodeURIComponent(base)}&quotes=${encodeURIComponent(alvos.join(','))}`;
+      const cacheKey = `matheus_moedas_${endpoint}`;
+
+      erroMoedas.textContent = '';
+      if (!moedasCarregadas) {
+        detalhesMoedasEl.textContent = 'Buscando cotações atuais...';
+      }
+
+      try {
+        let registros = null;
+        if (!ignorarCache) {
+          registros = lerCacheMoedas(cacheKey);
+        }
+
+        if (!registros) {
+          const resp = await fetch(`${FRANKFURTER_BASE_URL}${endpoint}`);
+          if (!resp.ok) {
+            throw new Error(`Falha ao consultar cotações (${resp.status}).`);
+          }
+          const json = await resp.json();
+          registros = Array.isArray(json) ? json : [];
+          salvarCacheMoedas(cacheKey, registros);
+        }
+
+        const novoMapa = {};
+        let dataRef = '';
+        for (const item of registros) {
+          if (item && item.quote && typeof item.rate === 'number') {
+            novoMapa[item.quote] = item.rate;
+            if (!dataRef && item.date) {
+              dataRef = item.date;
+            }
+          }
+        }
+
+        mapaTaxasAtual = novoMapa;
+        baseTaxaAtual = base;
+        moedasCarregadas = true;
+
+        renderizarCartoesMoedas(base, mapaTaxasAtual);
+        calcularEExibirConversao(dataRef);
+      } catch (err) {
+        erroMoedas.textContent = err.message || 'Não foi possível carregar as cotações no momento.';
+        detalhesMoedasEl.textContent = 'Tente clicar em Atualizar novamente.';
+      }
+    }
+
+    formMoedas.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (baseTaxaAtual !== moedaOrigemSelect.value) {
+        carregarCotacoesMoedas(false);
+      } else {
+        calcularEExibirConversao('');
+      }
+    });
+
+    moedaOrigemSelect.addEventListener('change', () => {
+      if (moedaOrigemSelect.value === moedaDestinoSelect.value) {
+        const alternativa = Object.keys(NOMES_MOEDAS).find((c) => c !== moedaOrigemSelect.value) || 'USD';
+        moedaDestinoSelect.value = alternativa;
+      }
+      carregarCotacoesMoedas(false);
+    });
+
+    moedaDestinoSelect.addEventListener('change', () => {
+      if (baseTaxaAtual === moedaOrigemSelect.value) {
+        calcularEExibirConversao('');
+      } else {
+        carregarCotacoesMoedas(false);
+      }
+    });
+
+    btnInverterMoedas.addEventListener('click', () => {
+      const temp = moedaOrigemSelect.value;
+      moedaOrigemSelect.value = moedaDestinoSelect.value;
+      moedaDestinoSelect.value = temp;
+      carregarCotacoesMoedas(false);
+    });
+
+    btnAtualizarMoedas.addEventListener('click', () => {
+      carregarCotacoesMoedas(true);
+    });
 
     function formatarDataIsoCurta(isoDate) {
       if (!isoDate) return '';
@@ -2683,6 +2981,10 @@
 
         if (alvoId === 'pagina-clima' && !climaCarregado) {
           buscarPrevisaoTempo(inputCidadeClima.value || CIDADE_PADRAO_CLIMA);
+        }
+
+        if (alvoId === 'pagina-moedas' && !moedasCarregadas) {
+          carregarCotacoesMoedas(false);
         }
       });
     });
