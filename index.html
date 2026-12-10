@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva, Dias Vividos, Signos, Clima e Moedas</title>
+  <title>Contagem Regressiva, Dias Vividos, Signos, Clima, Moedas e Fórmula 1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -413,7 +413,7 @@
     }
 
     .lived-result-card {
-      max-width: 560px;
+      max-width: 620px;
       margin: 0 auto 28px;
       padding: 28px 22px;
       border-radius: 22px;
@@ -730,6 +730,21 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .f1-list {
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    .f1-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--box-border);
+      font-size: 0.92rem;
+    }
+
     .footer-info {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -923,6 +938,9 @@
       </button>
       <button type="button" class="nav-tab" id="tab-moedas" data-target="pagina-moedas">
         Moedas
+      </button>
+      <button type="button" class="nav-tab" id="tab-f1" data-target="pagina-f1">
+        Fórmula 1
       </button>
     </nav>
 
@@ -1149,6 +1167,28 @@
       <section class="rates-grid" id="grade-cotacoes-moedas" aria-label="Principais cotações"></section>
     </div>
 
+    <div class="page-section" id="pagina-f1">
+      <h1>Fórmula 1</h1>
+      <p class="subtitle">
+        Acompanhe pilotos e posições de sessões com dados da OpenF1 (atualização diária automática).
+      </p>
+
+      <div class="lived-form">
+        <select id="select-sessao-f1" class="date-input" aria-label="Selecione a sessão de F1">
+          <option value="latest">Sessão mais recente (latest)</option>
+        </select>
+        <button type="button" class="calc-btn" id="btn-atualizar-f1">Atualizar F1</button>
+      </div>
+
+      <p class="lived-error" id="erro-f1" role="alert"></p>
+
+      <section class="lived-result-card" aria-live="polite">
+        <span class="lived-days-label" id="titulo-sessao-f1">Classificação da Sessão</span>
+        <p class="lived-meta" id="detalhes-sessao-f1">Selecione ou aguarde o carregamento...</p>
+        <div class="f1-list" id="lista-f1"></div>
+      </section>
+    </div>
+
     <footer class="author-card" aria-label="Créditos do desenvolvedor">
       <div class="author-profile">
         <img
@@ -1197,6 +1237,9 @@
 
     const FRANKFURTER_BASE_URL = 'https://api.frankfurter.dev/v2';
     const CACHE_MOEDAS_TTL_MS = 5 * 60 * 1000;
+
+    const OPENF1_BASE_URL = 'https://api.openf1.org/v1';
+    const CACHE_F1_DIARIO_MS = 24 * 60 * 60 * 1000;
 
     const NOMES_MOEDAS = {
       BRL: 'Real Brasileiro',
@@ -2663,13 +2706,154 @@
     const detalhesMoedasEl = document.getElementById('detalhes-moedas');
     const gradeCotacoesMoedas = document.getElementById('grade-cotacoes-moedas');
 
+    const selectSessaoF1 = document.getElementById('select-sessao-f1');
+    const btnAtualizarF1 = document.getElementById('btn-atualizar-f1');
+    const erroF1 = document.getElementById('erro-f1');
+    const tituloSessaoF1 = document.getElementById('titulo-sessao-f1');
+    const detalhesSessaoF1 = document.getElementById('detalhes-sessao-f1');
+    const listaF1 = document.getElementById('lista-f1');
+
     let indiceFraseAtual = null;
     let ultimoCalculoVividos = null;
     let signoSelecionadoIdx = 0;
     let climaCarregado = false;
     let moedasCarregadas = false;
+    let f1Carregado = false;
     let mapaTaxasAtual = {};
     let baseTaxaAtual = '';
+
+    function lerCacheComTtl(chave, ttlMs) {
+      try {
+        const bruto = sessionStorage.getItem(chave);
+        if (!bruto) return null;
+        const parsed = JSON.parse(bruto);
+        if (!parsed || Date.now() - parsed.timestamp > ttlMs) {
+          sessionStorage.removeItem(chave);
+          return null;
+        }
+        return parsed.dados;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function salvarCacheComTtl(chave, dados) {
+      try {
+        sessionStorage.setItem(chave, JSON.stringify({
+          timestamp: Date.now(),
+          dados
+        }));
+      } catch (e) {}
+    }
+
+    async function openF1Fetch(endpoint, ignorarCache = false) {
+      const cacheKey = `matheus_f1_diario_${endpoint}`;
+      if (!ignorarCache) {
+        const emCache = lerCacheComTtl(cacheKey, CACHE_F1_DIARIO_MS);
+        if (emCache) return emCache;
+      }
+
+      const resp = await fetch(`${OPENF1_BASE_URL}${endpoint}`);
+      if (resp.status === 429) {
+        throw new Error('Limite de requisições da OpenF1 atingido. Aguarde um pouco e tente novamente.');
+      }
+      if (!resp.ok) {
+        throw new Error(`Falha ao consultar OpenF1 (${resp.status}).`);
+      }
+
+      const data = await resp.json();
+      salvarCacheComTtl(cacheKey, data);
+      return data;
+    }
+
+    async function carregarSessoesF1(ignorarCache = false) {
+      try {
+        const sessoes = await openF1Fetch('/sessions?year=2026', ignorarCache);
+        if (Array.isArray(sessoes) && sessoes.length) {
+          const recentes = sessoes.slice(-15).reverse();
+          selectSessaoF1.innerHTML =
+            '<option value="latest">Sessão mais recente (latest)</option>' +
+            recentes.map((s) => {
+              const nome = s.session_name || 'Sessão';
+              const local = s.location || s.country_name || '';
+              return `<option value="${s.session_key}">${local} — ${nome}</option>`;
+            }).join('');
+        }
+      } catch (e) {
+        // Mantém opção 'latest' se a lista de sessões não puder ser carregada
+      }
+    }
+
+    async function carregarDadosF1(ignorarCache = false) {
+      const sessionKey = selectSessaoF1.value || 'latest';
+      erroF1.textContent = '';
+      detalhesSessaoF1.textContent = 'Buscando dados de pilotos e posições...';
+      listaF1.innerHTML = '';
+
+      try {
+        const [drivers, positions] = await Promise.all([
+          openF1Fetch(`/drivers?session_key=${encodeURIComponent(sessionKey)}`, ignorarCache),
+          openF1Fetch(`/position?session_key=${encodeURIComponent(sessionKey)}`, ignorarCache)
+        ]);
+
+        const mapaPilotos = {};
+        if (Array.isArray(drivers)) {
+          for (const d of drivers) {
+            if (d && d.driver_number !== undefined) {
+              mapaPilotos[d.driver_number] = d;
+            }
+          }
+        }
+
+        const ultimaPosicaoPorPiloto = {};
+        if (Array.isArray(positions)) {
+          for (const p of positions) {
+            if (p && p.driver_number !== undefined && p.position !== undefined) {
+              ultimaPosicaoPorPiloto[p.driver_number] = p.position;
+            }
+          }
+        }
+
+        const ranking = Object.entries(ultimaPosicaoPorPiloto)
+          .map(([numStr, pos]) => {
+            const num = Number(numStr);
+            const piloto = mapaPilotos[num] || {};
+            return {
+              position: Number(pos),
+              driver_number: num,
+              full_name: piloto.full_name || piloto.broadcast_name || `Piloto #${num}`,
+              team_name: piloto.team_name || 'Equipe'
+            };
+          })
+          .sort((a, b) => a.position - b.position);
+
+        const nomeSessao = selectSessaoF1.options[selectSessaoF1.selectedIndex]?.text || `Sessão ${sessionKey}`;
+        tituloSessaoF1.textContent = nomeSessao;
+        detalhesSessaoF1.textContent = ranking.length
+          ? `${ranking.length} pilotos registados nesta sessão • Cache diário ativo (24h).`
+          : 'Nenhuma posição registada para esta sessão no momento.';
+
+        if (ranking.length) {
+                    listaF1.innerHTML = ranking.map((item) => `
+                  <div class="f1-row">
+                  <span><strong>P${item.position}</strong> • ${item.driver_number} ${item.full_name}</span>
+                  <span style="color:var(--text-muted);">${item.team_name}</span>
+                  </div>
+                    `).join('');
+                    }
+
+        f1Carregado = true;
+      } catch (err) {
+        erroF1.textContent = err.message || 'Erro ao carregar dados da OpenF1.';
+        detalhesSessaoF1.textContent = 'Tente novamente em alguns instantes.';
+      }
+    }
+
+    selectSessaoF1.addEventListener('change', () => carregarDadosF1(false));
+    btnAtualizarF1.addEventListener('click', () => {
+      carregarSessoesF1(true);
+      carregarDadosF1(true);
+    });
 
     function formatarMoedaLocal(valor, codigoIso) {
       try {
@@ -2680,30 +2864,6 @@
       } catch (e) {
         return `${valor.toFixed(2)} ${codigoIso}`;
       }
-    }
-
-    function lerCacheMoedas(chave) {
-      try {
-        const bruto = sessionStorage.getItem(chave);
-        if (!bruto) return null;
-        const parsed = JSON.parse(bruto);
-        if (!parsed || Date.now() - parsed.timestamp > CACHE_MOEDAS_TTL_MS) {
-          sessionStorage.removeItem(chave);
-          return null;
-        }
-        return parsed.dados;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function salvarCacheMoedas(chave, dados) {
-      try {
-        sessionStorage.setItem(chave, JSON.stringify({
-          timestamp: Date.now(),
-          dados
-        }));
-      } catch (e) {}
     }
 
     function calcularEExibirConversao(dataReferencia) {
@@ -2767,7 +2927,7 @@
       try {
         let registros = null;
         if (!ignorarCache) {
-          registros = lerCacheMoedas(cacheKey);
+          registros = lerCacheComTtl(cacheKey, CACHE_MOEDAS_TTL_MS);
         }
 
         if (!registros) {
@@ -2777,7 +2937,7 @@
           }
           const json = await resp.json();
           registros = Array.isArray(json) ? json : [];
-          salvarCacheMoedas(cacheKey, registros);
+          salvarCacheComTtl(cacheKey, registros);
         }
 
         const novoMapa = {};
@@ -2985,6 +3145,11 @@
 
         if (alvoId === 'pagina-moedas' && !moedasCarregadas) {
           carregarCotacoesMoedas(false);
+        }
+
+        if (alvoId === 'pagina-f1' && !f1Carregado) {
+          carregarSessoesF1(false);
+          carregarDadosF1(false);
         }
       });
     });
