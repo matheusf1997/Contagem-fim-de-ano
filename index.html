@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-PT" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -355,6 +355,14 @@
 
     .celebration-banner.active {
       display: block;
+    }
+
+    .countdown-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
     .lived-form {
@@ -748,7 +756,7 @@
     .footer-info {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .footer-info span {
@@ -963,7 +971,7 @@
     <div class="page-section active" id="pagina-contagem">
       <h1 id="titulo-ano">Fim do Ano</h1>
       <p class="subtitle" id="subtitulo-contagem">
-        Contagem regressiva em tempo real até a virada do ano. Quando o ciclo termina, o contador reinicia automaticamente para o próximo ano.
+        Contagem regressiva em tempo real até à virada do ano. Quando o ciclo termina, o contador reinicia automaticamente para o próximo ano.
       </p>
 
       <div class="celebration-banner" id="banner-virada">
@@ -992,12 +1000,18 @@
       <p class="footer-info" id="alvo-info">
         Próxima virada: <span id="data-alvo">31 de dezembro às 23:59:59</span>
       </p>
+
+      <div class="countdown-actions">
+        <button type="button" class="action-btn story-btn" id="btn-fogos">
+          <span>Fogos de artifício</span>
+        </button>
+      </div>
     </div>
 
     <div class="page-section" id="pagina-dias-vividos">
       <h1>Dias Vividos</h1>
       <p class="subtitle">
-        Informe sua data de nascimento para descobrir quantos dias exatos você já viveu até a data de hoje.
+        Informe a sua data de nascimento para descobrir quantos dias exatos já viveu até à data de hoje.
       </p>
 
       <form class="lived-form" id="form-dias-vividos">
@@ -1037,7 +1051,7 @@
     <div class="page-section" id="pagina-signos">
       <h1>Signos do Dia</h1>
       <p class="subtitle">
-        Descubra o que os astros reservam para você hoje. Selecione o seu signo abaixo e confira as previsões diárias para o amor, trabalho e bem-estar.
+        Descubra o que os astros reservam para si hoje. Selecione o seu signo abaixo e consulte as previsões diárias.
       </p>
 
       <div class="zodiac-grid" id="grade-signos" role="tablist" aria-label="Escolha o signo"></div>
@@ -1060,7 +1074,7 @@
     <div class="page-section" id="pagina-clima">
       <h1>Previsão do Tempo</h1>
       <p class="subtitle">
-        Confira o clima em Florianópolis ou digite qualquer cidade para consultar a previsão atual e dos próximos dias.
+        Consulte o clima em Florianópolis ou digite qualquer cidade para ver a previsão atual e dos próximos dias.
       </p>
 
       <form class="lived-form" id="form-clima">
@@ -1088,7 +1102,7 @@
         <div class="weather-current-top">
           <div>
             <h2 class="weather-city-name" id="clima-cidade">Florianópolis</h2>
-            <p class="weather-region" id="clima-regiao">Carregando previsão...</p>
+            <p class="weather-region" id="clima-regiao">A carregar previsão...</p>
           </div>
           <div class="weather-temp-box">
             <img id="clima-icone" class="weather-day-icon" alt="" style="display:none;" />
@@ -1105,7 +1119,7 @@
             <span class="weather-metric-value" id="clima-sensacao">--°C</span>
           </div>
           <div class="weather-metric">
-            <span class="weather-metric-label">Umidade</span>
+            <span class="weather-metric-label">Humidade</span>
             <span class="weather-metric-value" id="clima-umidade">--%</span>
           </div>
           <div class="weather-metric">
@@ -1121,7 +1135,7 @@
     <div class="page-section" id="pagina-moedas">
       <h1>Cotação de Moedas</h1>
       <p class="subtitle">
-        Converta valores e acompanhe as taxas de câmbio de referência em tempo real pela API Frankfurter.
+        Converta valores e acompanhe as taxas de câmbio de referência com a API Frankfurter.
       </p>
 
       <form class="lived-form" id="form-moedas">
@@ -1161,7 +1175,7 @@
       <section class="lived-result-card" id="resultado-moedas" aria-live="polite">
         <span class="lived-days-number" id="valor-convertido">--</span>
         <span class="lived-days-label" id="resumo-conversao">Selecione um valor e clique em Converter</span>
-        <p class="lived-meta" id="detalhes-moedas">Aguardando cotação...</p>
+        <p class="lived-meta" id="detalhes-moedas">A aguardar cotação...</p>
       </section>
 
       <section class="rates-grid" id="grade-cotacoes-moedas" aria-label="Principais cotações"></section>
@@ -2649,6 +2663,7 @@
     const elTitulo = document.getElementById('titulo-ano');
     const elDataAlvo = document.getElementById('data-alvo');
     const elBanner = document.getElementById('banner-virada');
+    const btnFogos = document.getElementById('btn-fogos');
 
     const btnFraseDia = document.getElementById('btn-frase-dia');
     const caixaFrase = document.getElementById('caixa-frase');
@@ -2722,6 +2737,105 @@
     let mapaTaxasAtual = {};
     let baseTaxaAtual = '';
 
+    // Efeito de fogos de artifício em canvas sobreposto
+    (() => {
+      if (!btnFogos) return;
+
+      let canvas = null;
+      let ctx = null;
+      let particulas = [];
+      let animacaoId = null;
+
+      const cores = ['#fbbf24', '#fb7185', '#38bdf8', '#34d399', '#a78bfa', '#f8fafc'];
+
+      function garantirCanvas() {
+        if (canvas) return;
+        canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.inset = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '9999';
+        document.body.appendChild(canvas);
+        ctx = canvas.getContext('2d');
+
+        const redimensionar = () => {
+          if (!canvas) return;
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        redimensionar();
+        window.addEventListener('resize', redimensionar);
+      }
+
+      function criarExplosao(x, y) {
+        const cor = cores[Math.floor(Math.random() * cores.length)];
+        const total = 48;
+        for (let i = 0; i < total; i++) {
+          const angulo = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+          const velocidade = 2 + Math.random() * 5.5;
+          particulas.push({
+            x,
+            y,
+            vx: Math.cos(angulo) * velocidade,
+            vy: Math.sin(angulo) * velocidade,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            cor,
+            tamanho: 2 + Math.random() * 2.5
+          });
+        }
+      }
+
+      function dispararFogos() {
+        garantirCanvas();
+        const w = canvas.width;
+        const h = canvas.height;
+
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            const x = w * (0.2 + Math.random() * 0.6);
+            const y = h * (0.18 + Math.random() * 0.35);
+            criarExplosao(x, y);
+            if (!animacaoId) animar();
+          }, i * 240);
+        }
+      }
+
+      function animar() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particulas = particulas.filter((p) => p.alpha > 0.02);
+
+        for (const p of particulas) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.07;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.cor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.tamanho, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (particulas.length > 0) {
+          animacaoId = requestAnimationFrame(animar);
+        } else {
+          animacaoId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      btnFogos.addEventListener('click', dispararFogos);
+    })();
+
     function lerCacheComTtl(chave, ttlMs) {
       try {
         const bruto = sessionStorage.getItem(chave);
@@ -2755,7 +2869,7 @@
 
       const resp = await fetch(`${OPENF1_BASE_URL}${endpoint}`);
       if (resp.status === 429) {
-        throw new Error('Limite de requisições da OpenF1 atingido. Aguarde um pouco e tente novamente.');
+        throw new Error('Limite de pedidos da OpenF1 atingido. Aguarde um pouco e tente novamente.');
       }
       if (!resp.ok) {
         throw new Error(`Falha ao consultar OpenF1 (${resp.status}).`);
@@ -2787,7 +2901,7 @@
     async function carregarDadosF1(ignorarCache = false) {
       const sessionKey = selectSessaoF1.value || 'latest';
       erroF1.textContent = '';
-      detalhesSessaoF1.textContent = 'Buscando dados de pilotos e posições...';
+      detalhesSessaoF1.textContent = 'A carregar dados de pilotos e posições...';
       listaF1.innerHTML = '';
 
       try {
@@ -2821,8 +2935,8 @@
             return {
               position: Number(pos),
               driver_number: num,
-              full_name: piloto.full_name || piloto.broadcast_name || `Piloto #${num}`,
-              team_name: piloto.team_name || 'Equipe'
+              full_name: piloto.full_name || piloto.broadcast_name || `Piloto ${num}`,
+              team_name: piloto.team_name || 'Equipa'
             };
           })
           .sort((a, b) => a.position - b.position);
@@ -2834,18 +2948,18 @@
           : 'Nenhuma posição registada para esta sessão no momento.';
 
         if (ranking.length) {
-                    listaF1.innerHTML = ranking.map((item) => `
-                  <div class="f1-row">
-                  <span><strong>P${item.position}</strong> • ${item.driver_number} ${item.full_name}</span>
-                  <span style="color:var(--text-muted);">${item.team_name}</span>
-                  </div>
-                    `).join('');
-                    }
+          listaF1.innerHTML = ranking.map((item) => `
+            <div class="f1-row">
+              <span><strong>P${item.position}</strong> • ${item.driver_number} ${item.full_name}</span>
+              <span style="color:var(--text-muted);">${item.team_name}</span>
+            </div>
+          `).join('');
+        }
 
         f1Carregado = true;
       } catch (err) {
         erroF1.textContent = err.message || 'Erro ao carregar dados da OpenF1.';
-        detalhesSessaoF1.textContent = 'Tente novamente em alguns instantes.';
+        detalhesSessaoF1.textContent = 'Tente novamente dentro de alguns instantes.';
       }
     }
 
@@ -2857,7 +2971,7 @@
 
     function formatarMoedaLocal(valor, codigoIso) {
       try {
-        return new Intl.NumberFormat('pt-BR', {
+        return new Intl.NumberFormat('pt-PT', {
           style: 'currency',
           currency: codigoIso
         }).format(valor);
@@ -2895,7 +3009,7 @@
       valorConvertidoEl.textContent = formatarMoedaLocal(convertido, destino);
       resumoConversaoEl.textContent = `${formatarMoedaLocal(quantia, origem)} para ${destino}`;
       detalhesMoedasEl.textContent =
-        `1 ${origem} = ${taxa.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} ${destino}` +
+        `1 ${origem} = ${taxa.toLocaleString('pt-PT', { maximumFractionDigits: 4 })} ${destino}` +
         (dataReferencia ? ` • Referência: ${dataReferencia}` : '');
     }
 
@@ -2921,7 +3035,7 @@
 
       erroMoedas.textContent = '';
       if (!moedasCarregadas) {
-        detalhesMoedasEl.textContent = 'Buscando cotações atuais...';
+        detalhesMoedasEl.textContent = 'A procurar cotações atuais...';
       }
 
       try {
@@ -3011,12 +3125,12 @@
       erroClima.textContent = '';
 
       if (!WEATHERAPI_KEY || WEATHERAPI_KEY === 'SUA_CHAVE_WEATHERAPI_AQUI') {
-        erroClima.textContent = 'Adicione sua chave da WeatherAPI.com na constante WEATHERAPI_KEY dentro do código.';
+        erroClima.textContent = 'Adicione a sua chave da WeatherAPI.com na constante WEATHERAPI_KEY dentro do código.';
         climaRegiao.textContent = 'Chave da API não configurada';
         return;
       }
 
-      climaRegiao.textContent = 'Buscando previsão...';
+      climaRegiao.textContent = 'A procurar previsão...';
 
       try {
         const url = `https://api.weatherapi.com/v1/forecast.json?key=${encodeURIComponent(WEATHERAPI_KEY)}&q=${encodeURIComponent(consulta)}&days=3&lang=pt`;
@@ -3056,7 +3170,7 @@
         }).join('');
       } catch (err) {
         erroClima.textContent = err.message || 'Não foi possível carregar a previsão do tempo.';
-        climaRegiao.textContent = 'Tente buscar outra cidade';
+        climaRegiao.textContent = 'Tente procurar outra cidade';
       }
     }
 
@@ -3201,7 +3315,7 @@
 
       const dias = Math.floor((utcHoje - utcNascimento) / MS_POR_DIA);
       const anosAproximados = Math.floor(dias / 365.2425);
-      const diasFormatados = dias.toLocaleString('pt-BR');
+      const diasFormatados = dias.toLocaleString('pt-PT');
 
       return {
         dias,
@@ -3414,7 +3528,7 @@
 
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(new Date().toLocaleDateString('pt-BR'), 540, 1395);
+        ctx.fillText(new Date().toLocaleDateString('pt-PT'), 540, 1395);
 
         canvas.toBlob((blob) => resolve(blob), 'image/png');
       });
@@ -3438,26 +3552,26 @@
         try {
           await navigator.share({
             files: [arquivo],
-            title: 'Compartilhar no Story',
+            title: 'Partilhar no Story',
             text: textoCompartilhamento
           });
-          feedbackEl.textContent = 'Pronto! Selecione o Instagram Stories no menu de compartilhamento.';
+          feedbackEl.textContent = 'Pronto! Selecione o Instagram Stories no menu de partilha.';
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') {
-            feedbackEl.textContent = 'Compartilhamento cancelado.';
+            feedbackEl.textContent = 'Partilha cancelada.';
             return;
           }
         }
       }
 
       baixarBlob(blob, nomeArquivo);
-      feedbackEl.textContent = 'Imagem do Story (1080x1920) baixada! Abra o Instagram e envie nos Stories.';
+      feedbackEl.textContent = 'Imagem do Story (1080x1920) transferida! Abra o Instagram e envie nos Stories.';
     }
 
     btnStorySigno.addEventListener('click', async () => {
       const { signo, mensagem } = obterHoroscopoAtual();
-      feedbackSigno.textContent = 'Preparando imagem para o Story...';
+      feedbackSigno.textContent = 'A preparar imagem para o Story...';
       const blob = await gerarImagemSignoStoryBlob(signo, mensagem);
       if (!blob) {
         feedbackSigno.textContent = 'Não foi possível gerar a imagem do Story.';
@@ -3485,7 +3599,7 @@
 
     btnStoryVividos.addEventListener('click', async () => {
       if (!ultimoCalculoVividos) return;
-      feedbackVividos.textContent = 'Preparando imagem para o Story...';
+      feedbackVividos.textContent = 'A preparar imagem para o Story...';
       const blob = await gerarImagemVividosStoryBlob(ultimoCalculoVividos);
       if (!blob) {
         feedbackVividos.textContent = 'Não foi possível gerar a imagem do Story.';
@@ -3548,7 +3662,7 @@
       const frase = textoFrase.textContent;
       if (!frase) return;
 
-      feedbackFrase.textContent = 'Preparando imagem para o Story...';
+      feedbackFrase.textContent = 'A preparar imagem para o Story...';
       const blob = await gerarImagemStoryBlob(frase);
       if (!blob) {
         feedbackFrase.textContent = 'Não foi possível gerar a imagem do Story.';
