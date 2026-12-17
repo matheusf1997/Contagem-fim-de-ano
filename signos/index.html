@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signos do Dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-dark: #070b14; --bg-image: url("../background-champanhe.jpg");
+      --bg-overlay: linear-gradient(180deg, rgba(7, 11, 20, 0.52) 0%, rgba(7, 11, 20, 0.68) 100%);
+      --bg-card: rgba(15, 23, 42, 0.58); --border-card: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc; --text-muted: #e2e8f0; --accent-gold: #fbbf24;
+      --box-bg: rgba(15, 23, 42, 0.76); --box-border: rgba(255, 255, 255, 0.12);
+      --author-bg: rgba(15, 23, 42, 0.68); --btn-bg: rgba(255, 255, 255, 0.1); --btn-border: rgba(255, 255, 255, 0.18);
+      --title-gradient: linear-gradient(135deg, #ffffff 15%, #fde68a 55%, #fda4af 100%);
+    }
+    [data-theme="light"] {
+      --bg-dark: #f1f5f9; --bg-image: url("../background-champanhe.jpg");
+      --bg-overlay: linear-gradient(180deg, rgba(241, 245, 249, 0.62) 0%, rgba(241, 245, 249, 0.76) 100%);
+      --bg-card: rgba(255, 255, 255, 0.82); --border-card: rgba(15, 23, 42, 0.14);
+      --text-main: #0f172a; --text-muted: #1e293b; --accent-gold: #d97706;
+      --box-bg: rgba(255, 255, 255, 0.9); --box-border: rgba(15, 23, 42, 0.1);
+      --author-bg: rgba(248, 250, 252, 0.9); --btn-bg: rgba(15, 23, 42, 0.06); --btn-border: rgba(15, 23, 42, 0.16);
+      --title-gradient: linear-gradient(135deg, #0f172a 15%, #b45309 60%, #be123c 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-dark); background-image: var(--bg-overlay), var(--bg-image);
+      background-size: cover; background-position: center; background-attachment: fixed;
+      color: var(--text-main); display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .container {
+      width: 100%; max-width: 860px; text-align: center; background: var(--bg-card);
+      border: 1px solid var(--border-card); backdrop-filter: blur(20px); border-radius: 28px; padding: 36px 28px 44px;
+    }
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+    .nav-tabs { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--box-bg); border: 1px solid var(--box-border); gap: 4px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center; }
+    .nav-link { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text-muted); font-size: 0.88rem; font-weight: 700; }
+    .nav-link.active { background: rgba(251, 191, 36, 0.2); color: var(--text-main); }
+    .action-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-family: inherit; font-weight: 600; cursor: pointer; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; margin-bottom: 12px; background: var(--title-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--text-muted); max-width: 560px; margin: 0 auto 28px; line-height: 1.6; }
+    .zodiac-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .zodiac-btn { padding: 14px 10px; border-radius: 16px; border: 1px solid var(--box-border); background: var(--box-bg); color: var(--text-main); font-family: inherit; cursor: pointer; }
+    .zodiac-btn.active { background: rgba(251, 191, 36, 0.18); border-color: var(--accent-gold); }
+    .horoscope-card { max-width: 620px; margin: 0 auto 28px; padding: 24px 22px; border-radius: 22px; background: var(--box-bg); border: 1px solid var(--box-border); text-align: left; }
+    .horoscope-sign-title { font-size: 1.25rem; font-weight: 800; color: var(--accent-gold); margin-bottom: 10px; }
+    .horoscope-message { font-size: 1.02rem; line-height: 1.65; }
+    .author-card { margin: 0 auto; max-width: 540px; padding: 18px 20px; border-radius: 22px; background: var(--author-bg); border: 1px solid var(--box-border); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .author-profile { display: flex; align-items: center; gap: 14px; text-align: left; }
+    .author-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(251, 191, 36, 0.55); }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-link { padding: 9px 14px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--text-main); background: var(--btn-bg); border: 1px solid var(--btn-border); }
+    @media (max-width: 640px) { .zodiac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar"><button type="button" class="action-btn" id="btn-tema"><span id="texto-tema">Modo claro</span></button></div>
+    <nav class="nav-tabs" aria-label="Páginas do site">
+      <a class="nav-link" href="../">Contagem Regressiva</a>
+      <a class="nav-link" href="../dias-vividos/">Dias Vividos</a>
+      <a class="nav-link active" href="./">Signos</a>
+      <a class="nav-link" href="../clima/">Previsão do Tempo</a>
+      <a class="nav-link" href="../moedas/">Moedas</a>
+      <a class="nav-link" href="../f1/">Fórmula 1</a>
+    </nav>
+    <h1>Signos do Dia</h1>
+    <p class="subtitle">Selecione seu signo para ver a previsão do dia.</p>
+    <div class="zodiac-grid" id="grade-signos"></div>
+    <section class="horoscope-card">
+      <h2 class="horoscope-sign-title" id="horoscopo-titulo">Áries</h2>
+      <p class="horoscope-message" id="horoscopo-texto"></p>
+    </section>
+    <footer class="author-card">
+      <div class="author-profile">
+        <img src="../foto-matheus.png" alt="Foto de Matheus Fernandes" class="author-avatar" onerror="this.style.display='none'" />
+        <div><span style="display:block;font-size:0.78rem;color:var(--text-muted);">Desenvolvido por</span><strong>Matheus Fernandes</strong></div>
+      </div>
+      <div class="social-links">
+        <a class="social-link" href="https://www.instagram.com/mattheusf1997/" target="_blank" rel="noopener noreferrer">@mattheusf1997</a>
+        <a class="social-link" href="https://www.linkedin.com/in/matheus-fernandes-b9a105157/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const SIGNOS = [
+      { nome: 'Áries', simbolo: '♈', msg: 'Áries: Hoje é dia de assumir a frente e definir prioridades claras.' },
+      { nome: 'Touro', simbolo: '♉', msg: 'Touro: Sua constância entrega resultados sólidos hoje.' },
+      { nome: 'Gêmeos', simbolo: '♊', msg: 'Gêmeos: Conversas e novas ideias ganham destaque hoje.' },
+      { nome: 'Câncer', simbolo: '♋', msg: 'Câncer: Cuide da sua energia e fortaleça vínculos próximos.' },
+      { nome: 'Leão', simbolo: '♌', msg: 'Leão: Liderança e criatividade abrem bons caminhos hoje.' },
+      { nome: 'Virgem', simbolo: '♍', msg: 'Virgem: Organização e foco nos detalhes facilitam o dia.' },
+      { nome: 'Libra', simbolo: '♎', msg: 'Libra: Diálogo e equilíbrio ajudam a resolver pendências.' },
+      { nome: 'Escorpião', simbolo: '♏', msg: 'Escorpião: Foco profundo favorece decisões estratégicas.' },
+      { nome: 'Sagitário', simbolo: '♐', msg: 'Sagitário: Curiosidade e otimismo impulsionam seus planos.' },
+      { nome: 'Capricórnio', simbolo: '♑', msg: 'Capricórnio: Disciplina e planejamento trazem avanços reais.' },
+      { nome: 'Aquário', simbolo: '♒', msg: 'Aquário: Ideias originais ganham espaço em projetos coletivos.' },
+      { nome: 'Peixes', simbolo: '♓', msg: 'Peixes: Intuição e sensibilidade guiam boas escolhas hoje.' }
+    ];
+    let idxAtivo = 0;
+    document.getElementById('btn-tema').addEventListener('click', () => {
+      const atual = document.documentElement.getAttribute('data-theme') || 'dark';
+      const proximo = atual === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', proximo);
+      document.getElementById('texto-tema').textContent = proximo === 'dark' ? 'Modo claro' : 'Modo escuro';
+      try { localStorage.setItem('tema_site', proximo); } catch (e) {}
+    });
+    try {
+      const salvo = localStorage.getItem('tema_site');
+      if (salvo === 'light' || salvo === 'dark') {
+        document.documentElement.setAttribute('data-theme', salvo);
+        document.getElementById('texto-tema').textContent = salvo === 'dark' ? 'Modo claro' : 'Modo escuro';
+      }
+    } catch (e) {}
+    const grade = document.getElementById('grade-signos');
+    function render() {
+      document.getElementById('horoscopo-titulo').textContent = `${SIGNOS[idxAtivo].simbolo} ${SIGNOS[idxAtivo].nome}`;
+      document.getElementById('horoscopo-texto').textContent = SIGNOS[idxAtivo].msg;
+      grade.querySelectorAll('.zodiac-btn').forEach((b, i) => b.classList.toggle('active', i === idxAtivo));
+    }
+    SIGNOS.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'zodiac-btn' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<div style="font-size:1.3rem;">${s.simbolo}</div><div style="font-weight:700;">${s.nome}</div>`;
+      btn.addEventListener('click', () => { idxAtivo = i; render(); });
+      grade.appendChild(btn);
+    });
+    render();
+  </script>
+</body>
+</html>
