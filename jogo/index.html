@@ -145,15 +145,15 @@
     }
 
     .hud {
-      max-width: 620px;
+      max-width: 660px;
       margin: 0 auto 16px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .hud-box {
-      padding: 14px;
+      padding: 14px 10px;
       border-radius: 16px;
       background: var(--box-bg);
       border: 1px solid var(--box-border);
@@ -161,7 +161,7 @@
 
     .hud-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
@@ -169,7 +169,7 @@
     }
 
     .hud-val {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--accent-gold);
       font-variant-numeric: tabular-nums;
@@ -177,7 +177,7 @@
 
     .arena {
       position: relative;
-      max-width: 620px;
+      max-width: 660px;
       height: 320px;
       margin: 0 auto 12px;
       border-radius: 22px;
@@ -252,7 +252,7 @@
 
     .game-feedback {
       min-height: 20px;
-      max-width: 620px;
+      max-width: 660px;
       margin: 0 auto 14px;
       font-size: 0.85rem;
       color: var(--text-muted);
@@ -278,6 +278,7 @@
     .social-link { padding: 9px 14px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--text-main); background: var(--btn-bg); border: 1px solid var(--btn-border); }
 
     @media (max-width: 640px) {
+      .hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arena { height: 280px; }
       .author-card { justify-content: center; text-align: center; }
       .author-profile { flex-direction: column; text-align: center; }
@@ -311,6 +312,10 @@
       <div class="hud-box">
         <span class="hud-label">Tempo</span>
         <span class="hud-val" id="tempo">30s</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Média / s</span>
+        <span class="hud-val" id="media-seg">0.00/s</span>
       </div>
       <div class="hud-box">
         <span class="hud-label">Recorde</span>
@@ -362,11 +367,13 @@
     const feedbackJogo = document.getElementById('feedback-jogo');
     const elPontos = document.getElementById('pontos');
     const elTempo = document.getElementById('tempo');
+    const elMediaSeg = document.getElementById('media-seg');
     const elRecorde = document.getElementById('recorde');
 
     const skinsOnca = ['🐆', '🐯'];
     let pontos = 0;
     let ultimaPontuacao = 0;
+    let ultimaMediaSeg = 0;
     let tempoRestante = DURACAO_SEGUNDOS;
     let recorde = 0;
     let timerContagem = null;
@@ -377,6 +384,17 @@
       recorde = Number(localStorage.getItem(CHAVE_RECORDE) || '0') || 0;
     } catch (e) {}
     elRecorde.textContent = String(recorde);
+
+    function calcularMediaPorSegundo(qtdPontos, segundosDecorridos) {
+      if (segundosDecorridos <= 0) return 0;
+      return qtdPontos / segundosDecorridos;
+    }
+
+    function atualizarHudMedia(segundosDecorridos) {
+      const media = calcularMediaPorSegundo(pontos, segundosDecorridos);
+      elMediaSeg.textContent = `${media.toFixed(2)}/s`;
+      return media;
+    }
 
     function posicionarOnca() {
       const margemX = 42;
@@ -398,14 +416,15 @@
       clearInterval(timerMover);
       oncaAlvo.classList.remove('ativo');
       ultimaPontuacao = pontos;
+      ultimaMediaSeg = atualizarHudMedia(DURACAO_SEGUNDOS);
 
       if (pontos > recorde) {
         recorde = pontos;
         elRecorde.textContent = String(recorde);
         try { localStorage.setItem(CHAVE_RECORDE, String(recorde)); } catch (e) {}
-        textoStatusJogo.textContent = `Novo recorde! Você pegou ${pontos} onças!`;
+        textoStatusJogo.textContent = `Novo recorde! ${pontos} onças (${ultimaMediaSeg.toFixed(2)}/s).`;
       } else {
-        textoStatusJogo.textContent = `Fim de jogo! Você pegou ${pontos} onças.`;
+        textoStatusJogo.textContent = `Fim de jogo! ${pontos} onças (${ultimaMediaSeg.toFixed(2)}/s).`;
       }
       btnJogar.textContent = 'Jogar novamente';
       acoesFim.classList.add('visivel');
@@ -419,6 +438,7 @@
       feedbackJogo.textContent = '';
       elPontos.textContent = '0';
       elTempo.textContent = `${tempoRestante}s`;
+      elMediaSeg.textContent = '0.00/s';
       acoesFim.classList.remove('visivel');
       overlayJogo.classList.add('oculto');
       posicionarOnca();
@@ -432,13 +452,15 @@
       timerContagem = setInterval(() => {
         tempoRestante -= 1;
         elTempo.textContent = `${Math.max(0, tempoRestante)}s`;
+        const decorridos = Math.max(1, DURACAO_SEGUNDOS - Math.max(0, tempoRestante));
+        atualizarHudMedia(decorridos);
         if (tempoRestante <= 0) {
           encerrarPartida();
         }
       }, 1000);
     }
 
-    function gerarStoryPontuacaoBlob(pontuacaoFinal, recordeAtual) {
+    function gerarStoryPontuacaoBlob(pontuacaoFinal, mediaFinal, recordeAtual) {
       return new Promise((resolve) => {
         const canvas = document.createElement('canvas');
         canvas.width = 1080;
@@ -467,11 +489,15 @@
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = '800 132px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${pontuacaoFinal} pts`, 540, 760);
+        ctx.fillText(`${pontuacaoFinal} pts`, 540, 740);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 44px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Média: ${mediaFinal.toFixed(2)} onças/s`, 540, 825);
 
         ctx.fillStyle = '#e2e8f0';
-        ctx.font = '600 38px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`Recorde: ${recordeAtual} onças`, 540, 860);
+        ctx.font = '600 36px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Recorde: ${recordeAtual} onças`, 540, 895);
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
@@ -498,13 +524,13 @@
 
     btnStoryPontuacao.addEventListener('click', async () => {
       feedbackJogo.textContent = 'Preparando imagem da pontuação para o Story...';
-      const blob = await gerarStoryPontuacaoBlob(ultimaPontuacao, recorde);
+      const blob = await gerarStoryPontuacaoBlob(ultimaPontuacao, ultimaMediaSeg, recorde);
       if (!blob) {
         feedbackJogo.textContent = 'Não foi possível gerar a imagem do Story.';
         return;
       }
 
-      const textoShare = `Fiz ${ultimaPontuacao} pontos no Jogo de Pegue a Onça (Recorde: ${recorde}) — @mattheusf1997`;
+      const textoShare = `Fiz ${ultimaPontuacao} pts (${ultimaMediaSeg.toFixed(2)}/s) no Jogo de Pegue a Onça — @mattheusf1997`;
       const arquivo = new File([blob], 'pegue-a-onca-story.png', { type: 'image/png' });
 
       if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
@@ -533,6 +559,8 @@
       if (!jogando) return;
       pontos += 1;
       elPontos.textContent = String(pontos);
+      const decorridos = Math.max(1, DURACAO_SEGUNDOS - Math.max(0, tempoRestante));
+      atualizarHudMedia(decorridos);
       posicionarOnca();
     });
 
