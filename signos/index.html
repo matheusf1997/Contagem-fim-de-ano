@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signos do Dia</title>
+  <title>Horóscopo do Dia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -109,14 +109,23 @@
     }
 
     .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--btn-border);
       background: var(--btn-bg);
       color: var(--text-main);
       font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .story-btn {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.24));
+      border-color: rgba(251, 113, 133, 0.45);
     }
 
     h1 {
@@ -162,15 +171,8 @@
       border-color: var(--accent-gold);
     }
 
-    .zodiac-symbol {
-      font-size: 1.35rem;
-      line-height: 1.1;
-    }
-
-    .zodiac-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
+    .zodiac-symbol { font-size: 1.35rem; line-height: 1.1; }
+    .zodiac-name { font-size: 0.9rem; font-weight: 700; }
 
     .horoscope-card {
       max-width: 620px;
@@ -193,12 +195,22 @@
       font-size: 1.02rem;
       line-height: 1.65;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
-    .horoscope-meta {
+    .horoscope-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quote-feedback {
+      display: block;
+      margin-top: 10px;
       font-size: 0.82rem;
       color: var(--text-muted);
+      min-height: 18px;
     }
 
     .author-card {
@@ -215,37 +227,10 @@
       flex-wrap: wrap;
     }
 
-    .author-profile {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-    }
-
-    .author-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(251, 191, 36, 0.55);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .social-link {
-      padding: 9px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-main);
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-    }
+    .author-profile { display: flex; align-items: center; gap: 14px; text-align: left; }
+    .author-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(251, 191, 36, 0.55); }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-link { padding: 9px 14px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--text-main); background: var(--btn-bg); border: 1px solid var(--btn-border); }
 
     @media (max-width: 640px) {
       .zodiac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -263,13 +248,13 @@
     <nav class="nav-tabs" aria-label="Páginas do site">
       <a class="nav-link" href="../">Contagem Regressiva</a>
       <a class="nav-link" href="../dias-vividos/">Dias Vividos</a>
-      <a class="nav-link active" href="./">Signos</a>
+      <a class="nav-link active" href="./">Horóscopo do Dia</a>
       <a class="nav-link" href="../clima/">Previsão do Tempo</a>
       <a class="nav-link" href="../moedas/">Moedas</a>
       <a class="nav-link" href="../f1/">Fórmula 1</a>
     </nav>
 
-    <h1>Signos do Dia</h1>
+    <h1>Horóscopo do Dia</h1>
     <p class="subtitle">Selecione seu signo e confira a mensagem diária que gira automaticamente conforme o dia do ano.</p>
 
     <div class="zodiac-grid" id="grade-signos" role="tablist" aria-label="Escolha o signo"></div>
@@ -277,7 +262,15 @@
     <section class="horoscope-card" aria-live="polite">
       <h2 class="horoscope-sign-title" id="horoscopo-titulo">Áries</h2>
       <p class="horoscope-message" id="horoscopo-texto"></p>
-      <p class="horoscope-meta" id="horoscopo-dia-info"></p>
+      <div class="horoscope-actions">
+        <button type="button" class="action-btn story-btn" id="btn-story-signo">
+          <span>Compartilhar no Story</span>
+        </button>
+        <button type="button" class="action-btn" id="btn-copiar-signo">
+          <span>Copiar horóscopo</span>
+        </button>
+      </div>
+      <span class="quote-feedback" id="feedback-signo"></span>
     </section>
 
     <footer class="author-card">
@@ -1598,28 +1591,134 @@
       const agora = new Date();
       const diaDoAno = obterDiaDoAno(agora);
       const indice = ((diaDoAno % total) + total) % total;
-      return {
-        mensagem: signo.horoscopos[indice],
-        diaDoAno,
-        indice
-      };
+      return signo.horoscopos[indice];
     }
 
     const gradeSignos = document.getElementById('grade-signos');
     const elTitulo = document.getElementById('horoscopo-titulo');
     const elTexto = document.getElementById('horoscopo-texto');
-    const elDiaInfo = document.getElementById('horoscopo-dia-info');
+    const elFeedback = document.getElementById('feedback-signo');
 
     function renderizarHoroscopo() {
       const signo = SIGNOS_DADOS[indiceSignoAtivo];
-      const { mensagem, diaDoAno, indice } = obterHoroscopoDoDia(signo);
       elTitulo.textContent = `${signo.simbolo} ${signo.nome}`;
-      elTexto.textContent = mensagem;
-      elDiaInfo.textContent = `Dia do ano: ${diaDoAno} • Mensagem ${indice + 1} de ${signo.horoscopos.length}`;
+      elTexto.textContent = obterHoroscopoDoDia(signo);
+      elFeedback.textContent = '';
       gradeSignos.querySelectorAll('.zodiac-btn').forEach((btn, idx) => {
         btn.classList.toggle('active', idx === indiceSignoAtivo);
       });
     }
+
+    function quebrarLinhas(ctx, texto, larguraMax) {
+      const palavras = texto.split(' ');
+      const linhas = [];
+      let atual = '';
+      for (const palavra of palavras) {
+        const teste = atual ? `${atual} ${palavra}` : palavra;
+        if (ctx.measureText(teste).width <= larguraMax) {
+          atual = teste;
+        } else {
+          if (atual) linhas.push(atual);
+          atual = palavra;
+        }
+      }
+      if (atual) linhas.push(atual);
+      return linhas;
+    }
+
+    function gerarStorySignoBlob(signo, mensagem) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+        grad.addColorStop(0, '#070b14');
+        grad.addColorStop(0.5, '#0f172a');
+        grad.addColorStop(1, '#111827');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('HORÓSCOPO DO DIA', 540, 520);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 72px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${signo.simbolo} ${signo.nome}`, 540, 640);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 42px "Plus Jakarta Sans", sans-serif';
+        const linhas = quebrarLinhas(ctx, mensagem, 780);
+        let y = 810;
+        for (const linha of linhas) {
+          ctx.fillText(linha, 540, y);
+          y += 60;
+        }
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Matheus Fernandes', 540, 1265);
+
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('@mattheusf1997', 540, 1317);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
+      });
+    }
+
+    async function compartilharStory(blob, nomeArquivo, textoShare) {
+      const arquivo = new File([blob], nomeArquivo, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({
+            files: [arquivo],
+            title: 'Compartilhar no Story',
+            text: textoShare
+          });
+          elFeedback.textContent = 'Pronto! Selecione o Instagram Stories no menu de compartilhamento.';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            elFeedback.textContent = 'Compartilhamento cancelado.';
+            return;
+          }
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nomeArquivo;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      elFeedback.textContent = 'Imagem do Story (1080x1920) baixada! Abra o Instagram e envie nos Stories.';
+    }
+
+    document.getElementById('btn-story-signo').addEventListener('click', async () => {
+      const signo = SIGNOS_DADOS[indiceSignoAtivo];
+      const msg = obterHoroscopoDoDia(signo);
+      elFeedback.textContent = 'Preparando imagem para o Story...';
+      const blob = await gerarStorySignoBlob(signo, msg);
+      if (!blob) return;
+      await compartilharStory(blob, `signo-${signo.id}-story.png`, `${msg} — @mattheusf1997`);
+    });
+
+    document.getElementById('btn-copiar-signo').addEventListener('click', async () => {
+      const signo = SIGNOS_DADOS[indiceSignoAtivo];
+      const msg = obterHoroscopoDoDia(signo);
+      const texto = `${msg} — @mattheusf1997`;
+      try {
+        await navigator.clipboard.writeText(texto);
+        elFeedback.textContent = 'Horóscopo copiado! Cole no seu Story do Instagram.';
+      } catch (e) {
+        elFeedback.textContent = `Copie manualmente: ${texto}`;
+      }
+    });
 
     SIGNOS_DADOS.forEach((signo, idx) => {
       const btn = document.createElement('button');
