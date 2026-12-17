@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jogo dos ETs</title>
+  <title>Jogo de Pegue a Onça</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -109,14 +109,23 @@
     }
 
     .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--btn-border);
       background: var(--btn-bg);
       color: var(--text-main);
       font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .story-btn {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.24));
+      border-color: rgba(251, 113, 133, 0.45);
     }
 
     h1 {
@@ -170,7 +179,7 @@
       position: relative;
       max-width: 620px;
       height: 320px;
-      margin: 0 auto 18px;
+      margin: 0 auto 12px;
       border-radius: 22px;
       background: var(--box-bg);
       border: 1px solid var(--box-border);
@@ -178,7 +187,7 @@
       user-select: none;
     }
 
-    .et-btn {
+    .onca-btn {
       position: absolute;
       width: 58px;
       height: 58px;
@@ -194,11 +203,11 @@
       transition: transform 0.1s ease;
     }
 
-    .et-btn.ativo {
+    .onca-btn.ativo {
       display: flex;
     }
 
-    .et-btn:active {
+    .onca-btn:active {
       transform: translate(-50%, -50%) scale(0.9);
     }
 
@@ -217,6 +226,18 @@
       display: none;
     }
 
+    .end-actions {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .end-actions.visivel {
+      display: flex;
+    }
+
     .start-btn {
       padding: 12px 24px;
       border-radius: 14px;
@@ -229,8 +250,16 @@
       cursor: pointer;
     }
 
+    .game-feedback {
+      min-height: 20px;
+      max-width: 620px;
+      margin: 0 auto 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
     .author-card {
-      margin: 24px auto 0;
+      margin: 20px auto 0;
       max-width: 540px;
       padding: 18px 20px;
       border-radius: 22px;
@@ -268,11 +297,11 @@
       <a class="nav-link" href="../clima/">Previsão do Tempo</a>
       <a class="nav-link" href="../moedas/">Moedas</a>
       <a class="nav-link" href="../f1/">Fórmula 1</a>
-      <a class="nav-link active" href="./">Jogo dos ETs</a>
+      <a class="nav-link active" href="./">Jogo de Pegue a Onça</a>
     </nav>
 
-    <h1>Jogo dos ETs</h1>
-    <p class="subtitle">Toque ou clique nos ETs que aparecem na arena antes que o tempo de 30 segundos acabe!</p>
+    <h1>Jogo de Pegue a Onça</h1>
+    <p class="subtitle">Toque ou clique nas onças que aparecem na arena antes que o tempo de 30 segundos acabe!</p>
 
     <div class="hud">
       <div class="hud-box">
@@ -290,12 +319,19 @@
     </div>
 
     <div class="arena" id="arena">
-      <button type="button" class="et-btn" id="et-alvo" aria-label="Capturar ET">🛸</button>
+      <button type="button" class="onca-btn" id="onca-alvo" aria-label="Pegar a onça">🐆</button>
       <div class="arena-msg" id="overlay-jogo">
-        <p id="texto-status-jogo" style="font-weight:700;font-size:1.05rem;">Pronto para capturar os ETs?</p>
+        <p id="texto-status-jogo" style="font-weight:700;font-size:1.05rem;">Pronto para jogar Pegue a Onça?</p>
         <button type="button" class="start-btn" id="btn-jogar">Iniciar partida</button>
+        <div class="end-actions" id="acoes-fim">
+          <button type="button" class="action-btn story-btn" id="btn-story-pontuacao">
+            <span>Compartilhar no Story</span>
+          </button>
+        </div>
       </div>
     </div>
+
+    <p class="game-feedback" id="feedback-jogo" aria-live="polite"></p>
 
     <footer class="author-card">
       <div class="author-profile">
@@ -314,19 +350,23 @@
 
   <script>
     const DURACAO_SEGUNDOS = 30;
-    const CHAVE_RECORDE = 'recorde_jogo_ets_matheus';
+    const CHAVE_RECORDE = 'recorde_jogo_pegue_a_onca_matheus';
 
     const arena = document.getElementById('arena');
-    const etAlvo = document.getElementById('et-alvo');
+    const oncaAlvo = document.getElementById('onca-alvo');
     const overlayJogo = document.getElementById('overlay-jogo');
     const textoStatusJogo = document.getElementById('texto-status-jogo');
     const btnJogar = document.getElementById('btn-jogar');
+    const acoesFim = document.getElementById('acoes-fim');
+    const btnStoryPontuacao = document.getElementById('btn-story-pontuacao');
+    const feedbackJogo = document.getElementById('feedback-jogo');
     const elPontos = document.getElementById('pontos');
     const elTempo = document.getElementById('tempo');
     const elRecorde = document.getElementById('recorde');
 
-    const skinsEt = ['🛸', '👽', '👾'];
+    const skinsOnca = ['🐆', '🐯'];
     let pontos = 0;
+    let ultimaPontuacao = 0;
     let tempoRestante = DURACAO_SEGUNDOS;
     let recorde = 0;
     let timerContagem = null;
@@ -338,7 +378,7 @@
     } catch (e) {}
     elRecorde.textContent = String(recorde);
 
-    function posicionarEt() {
+    function posicionarOnca() {
       const margemX = 42;
       const margemY = 42;
       const largura = Math.max(100, arena.clientWidth - margemX * 2);
@@ -346,27 +386,29 @@
       const x = margemX + Math.random() * largura;
       const y = margemY + Math.random() * altura;
 
-      etAlvo.textContent = skinsEt[Math.floor(Math.random() * skinsEt.length)];
-      etAlvo.style.left = `${x}px`;
-      etAlvo.style.top = `${y}px`;
-      etAlvo.classList.add('ativo');
+      oncaAlvo.textContent = skinsOnca[Math.floor(Math.random() * skinsOnca.length)];
+      oncaAlvo.style.left = `${x}px`;
+      oncaAlvo.style.top = `${y}px`;
+      oncaAlvo.classList.add('ativo');
     }
 
     function encerrarPartida() {
       jogando = false;
       clearInterval(timerContagem);
       clearInterval(timerMover);
-      etAlvo.classList.remove('ativo');
+      oncaAlvo.classList.remove('ativo');
+      ultimaPontuacao = pontos;
 
       if (pontos > recorde) {
         recorde = pontos;
         elRecorde.textContent = String(recorde);
         try { localStorage.setItem(CHAVE_RECORDE, String(recorde)); } catch (e) {}
-        textoStatusJogo.textContent = `Novo recorde! Você capturou ${pontos} ETs!`;
+        textoStatusJogo.textContent = `Novo recorde! Você pegou ${pontos} onças!`;
       } else {
-        textoStatusJogo.textContent = `Fim de jogo! Você capturou ${pontos} ETs.`;
+        textoStatusJogo.textContent = `Fim de jogo! Você pegou ${pontos} onças.`;
       }
       btnJogar.textContent = 'Jogar novamente';
+      acoesFim.classList.add('visivel');
       overlayJogo.classList.remove('oculto');
     }
 
@@ -374,14 +416,16 @@
       pontos = 0;
       tempoRestante = DURACAO_SEGUNDOS;
       jogando = true;
+      feedbackJogo.textContent = '';
       elPontos.textContent = '0';
       elTempo.textContent = `${tempoRestante}s`;
+      acoesFim.classList.remove('visivel');
       overlayJogo.classList.add('oculto');
-      posicionarEt();
+      posicionarOnca();
 
       clearInterval(timerMover);
       timerMover = setInterval(() => {
-        if (jogando) posicionarEt();
+        if (jogando) posicionarOnca();
       }, 950);
 
       clearInterval(timerContagem);
@@ -394,12 +438,102 @@
       }, 1000);
     }
 
-    etAlvo.addEventListener('pointerdown', (e) => {
+    function gerarStoryPontuacaoBlob(pontuacaoFinal, recordeAtual) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+        grad.addColorStop(0, '#070b14');
+        grad.addColorStop(0.5, '#0f172a');
+        grad.addColorStop(1, '#111827');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(84, 380, 912, 1160, 44);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('JOGO DE PEGUE A ONÇA', 540, 520);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 132px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${pontuacaoFinal} pts`, 540, 760);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 38px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Recorde: ${recordeAtual} onças`, 540, 860);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Matheus Fernandes', 540, 1220);
+
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('@mattheusf1997', 540, 1272);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
+      });
+    }
+
+    function baixarBlob(blob, nomeArquivo) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nomeArquivo;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    btnStoryPontuacao.addEventListener('click', async () => {
+      feedbackJogo.textContent = 'Preparando imagem da pontuação para o Story...';
+      const blob = await gerarStoryPontuacaoBlob(ultimaPontuacao, recorde);
+      if (!blob) {
+        feedbackJogo.textContent = 'Não foi possível gerar a imagem do Story.';
+        return;
+      }
+
+      const textoShare = `Fiz ${ultimaPontuacao} pontos no Jogo de Pegue a Onça (Recorde: ${recorde}) — @mattheusf1997`;
+      const arquivo = new File([blob], 'pegue-a-onca-story.png', { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({
+            files: [arquivo],
+            title: 'Compartilhar pontuação no Story',
+            text: textoShare
+          });
+          feedbackJogo.textContent = 'Pronto! Selecione o Instagram Stories no menu de compartilhamento.';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            feedbackJogo.textContent = 'Compartilhamento cancelado.';
+            return;
+          }
+        }
+      }
+
+      baixarBlob(blob, 'pegue-a-onca-story.png');
+      feedbackJogo.textContent = 'Imagem do Story (1080x1920) baixada! Abra o Instagram e envie nos Stories.';
+    });
+
+    oncaAlvo.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (!jogando) return;
       pontos += 1;
       elPontos.textContent = String(pontos);
-      posicionarEt();
+      posicionarOnca();
     });
 
     btnJogar.addEventListener('click', iniciarPartida);
