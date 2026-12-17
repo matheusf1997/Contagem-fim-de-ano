@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -745,6 +746,17 @@
     }
 
     function obterFraseDoDia(data = new Date()) {
+      const mes = data.getMonth(); // 0 = jan, 11 = dez
+      const dia = data.getDate();
+
+      if (mes === 11 && dia === 25) {
+        return 'Tenha um Feliz Natal!';
+      }
+
+      if (mes === 0 && dia === 1) {
+        return 'Tenha um Feliz Ano Novo!';
+      }
+
       const diaDoAno = obterDiaDoAno(data);
       const indice = ((diaDoAno % FRASES_DO_DIA.length) + FRASES_DO_DIA.length) % FRASES_DO_DIA.length;
       return FRASES_DO_DIA[indice];
